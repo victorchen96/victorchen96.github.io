@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Generation Surplus to Epistemic Scarcity - Deli Chen</title>
+<meta name="description" content="The verification bottleneck, the completeness tax, and human compression in the age of AI agents. A working report on the AI productivity paradox. 从生成过剩到认知稀缺：Agent 时代的验收瓶颈、完备性税与人类压缩。">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0c0f; --surface: #16161a; --surface-2: #1e1e24;
+  --text: #e8e8ed; --text-dim: #94949e; --accent: #4fc3f7;
+  --accent-warm: #ff8a65; --accent-green: #66bb6a; --accent-gold: #ffd54f;
+  --accent-red: #ef5350;
+  --border: #2a2a32; --glow: rgba(79, 195, 247, 0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.85; min-height: 100vh; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+a:hover { opacity: 0.8; }
+
+.container { max-width: 760px; margin: 0 auto; padding: 60px 32px 80px; }
+
+.blog-header { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.blog-back { font-size: 0.85em; color: var(--text-dim); margin-bottom: 24px; display: inline-block; }
+.blog-back:hover { color: var(--accent); }
+.blog-kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.72em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.blog-title { font-size: 2.3em; font-weight: 700; line-height: 1.25; margin-bottom: 14px; letter-spacing: -0.02em; }
+.blog-subtitle { font-size: 1.08em; color: var(--text-dim); margin-bottom: 18px; line-height: 1.6; }
+.blog-meta { font-size: 0.85em; color: var(--text-dim); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.blog-meta span + span::before { content: '\00B7'; margin-right: 12px; color: var(--border); }
+
+.lang-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-left: auto; flex-shrink: 0; }
+.lang-btn {
+  padding: 5px 14px; font-size: 0.82em; cursor: pointer; transition: all 0.2s;
+  background: transparent; color: var(--text-dim); border: none; font-family: inherit;
+}
+.lang-btn.active { background: var(--accent); color: #000; font-weight: 600; }
+.lang-btn:hover:not(.active) { color: var(--text); }
+
+.blog-content { font-size: 1.02em; }
+.blog-content h2 {
+  font-size: 1.32em; font-weight: 700; margin: 52px 0 18px; line-height: 1.4;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.blog-content h2 .sec-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7em; font-weight: 700;
+  color: var(--accent); letter-spacing: 0.08em; display: block; margin-bottom: 4px;
+}
+.blog-content h3 { font-size: 1.02em; font-weight: 700; margin: 28px 0 12px; color: var(--accent); }
+.blog-content p { margin-bottom: 16px; }
+.blog-content ul, .blog-content ol { margin-bottom: 16px; padding-left: 24px; }
+.blog-content .stack, .blog-content .mech, .blog-content .refs { padding-left: 0; }
+.blog-content li { margin-bottom: 8px; }
+.blog-content strong { color: var(--text); }
+.blog-content em { color: var(--text); }
+.blog-content code {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.88em;
+  background: var(--surface-2); padding: 2px 6px; border-radius: 4px;
+}
+
+.disclaimer { font-size: 0.82rem; color: #8b949e; padding: 0.6rem 1rem; border-left: 3px solid #2a2a32; margin: 1rem 0 1.6rem; }
+
+/* Epigraph */
+.epigraph {
+  margin: 8px 0 36px; padding: 26px 30px; text-align: center;
+  background: linear-gradient(135deg, rgba(79,195,247,0.07), rgba(255,213,79,0.04));
+  border: 1px solid var(--border); border-radius: 12px; position: relative;
+}
+.epigraph::before {
+  content: '\201C'; position: absolute; top: -6px; left: 18px; font-size: 3.6em; line-height: 1;
+  color: var(--accent); opacity: 0.35; font-family: Georgia, serif;
+}
+.epigraph p { font-size: 1.08em; line-height: 1.75; margin: 0; color: var(--text); }
+.epigraph p + p { margin-top: 12px; color: var(--text-dim); font-size: 0.98em; }
+.epigraph.closing { margin: 40px 0 8px; }
+.epigraph.closing p { font-weight: 500; }
+.epigraph.closing p + p { font-weight: 400; }
+
+/* Judgment grid */
+.judgment-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0 8px; }
+.judgment-card {
+  padding: 18px 20px 16px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; position: relative; overflow: hidden; transition: border-color 0.2s;
+}
+.judgment-card:hover { border-color: var(--accent); }
+.judgment-card .jc-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 2.1em; font-weight: 700; line-height: 1;
+  color: var(--accent); opacity: 0.22; position: absolute; right: 14px; top: 10px;
+}
+.judgment-card .jc-title { font-weight: 700; margin-bottom: 6px; color: var(--text); font-size: 0.98em; padding-right: 36px; }
+.judgment-card .jc-body { font-size: 0.86em; color: var(--text-dim); line-height: 1.65; }
+
+/* Formula callout */
+.formula {
+  margin: 24px 0; padding: 18px 22px; text-align: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.92em; line-height: 1.9; color: var(--text);
+}
+.formula .op { color: var(--accent); }
+.formula .neg { color: var(--accent-warm); }
+.formula .hl { color: var(--accent-gold); font-weight: 700; }
+.formula .dim { color: var(--text-dim); }
+.formula.split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; overflow: hidden; }
+.formula.split > div { padding: 16px 18px; }
+.formula.split > div + div { border-left: 1px solid var(--border); }
+.formula.split .who { display: block; font-size: 0.72em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; }
+.formula .arrow-chain { font-size: 1.05em; font-weight: 700; letter-spacing: 0.02em; }
+
+/* Verification stack */
+.stack { list-style: none; padding: 0; margin: 20px 0 8px; counter-reset: st; position: relative; }
+.stack li {
+  counter-increment: st; position: relative; padding: 12px 16px 12px 58px; margin: 0 0 8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 0.95em;
+}
+.stack li::before {
+  content: counter(st, decimal-leading-zero); position: absolute; left: 16px; top: 12px;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--accent); font-size: 0.9em;
+}
+.stack li.human { border-color: rgba(255,213,79,0.4); background: linear-gradient(135deg, rgba(255,213,79,0.05), var(--surface)); }
+.stack li.human::before { color: var(--accent-gold); }
+.stack li .st-tag { float: right; font-family: 'JetBrains Mono', monospace; font-size: 0.72em; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-left: 12px; }
+
+/* Comparison table */
+.comparison-table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 0.88em; }
+.comparison-table th {
+  background: var(--surface-2); padding: 10px 12px; text-align: left;
+  border-bottom: 2px solid var(--accent); font-weight: 600; font-size: 0.82em;
+  text-transform: uppercase; letter-spacing: 0.03em;
+}
+.comparison-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.comparison-table td:first-child { color: var(--text-dim); font-weight: 600; white-space: nowrap; }
+.comparison-table tr:hover td { background: var(--surface); }
+
+/* Tax grid */
+.tax-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0 8px; }
+.tax-card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; border-top: 3px solid var(--accent-warm); }
+.tax-card .tc-title { font-weight: 700; font-size: 0.95em; margin-bottom: 4px; }
+.tax-card .tc-body { font-size: 0.85em; color: var(--text-dim); line-height: 1.6; }
+
+/* Definition list (compression output) */
+.deflist { margin: 18px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.deflist .dl-row { display: grid; grid-template-columns: 120px 1fr; }
+.deflist .dl-row + .dl-row { border-top: 1px solid var(--border); }
+.deflist .dl-k { padding: 12px 16px; background: var(--surface-2); font-weight: 700; color: var(--accent); font-size: 0.92em; }
+.deflist .dl-v { padding: 12px 16px; font-size: 0.92em; color: var(--text); background: var(--surface); }
+
+/* Mechanism list */
+.mech { list-style: none; padding: 0; margin: 20px 0; counter-reset: mc; }
+.mech li { counter-increment: mc; padding: 14px 0 14px 44px; position: relative; border-bottom: 1px solid var(--border); margin: 0; }
+.mech li:last-child { border-bottom: none; }
+.mech li::before {
+  content: counter(mc); position: absolute; left: 0; top: 14px; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--glow); border: 1px solid var(--accent); color: var(--accent);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.8em; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.mech .m-title { font-weight: 700; display: block; margin-bottom: 3px; }
+.mech .m-body { font-size: 0.9em; color: var(--text-dim); line-height: 1.65; }
+
+.note-box {
+  margin: 24px 0; padding: 16px 20px; background: var(--surface);
+  border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+}
+.note-box.warn { border-left-color: var(--accent-warm); }
+.note-box .nb-title { font-weight: 700; margin-bottom: 6px; color: var(--text); }
+.note-box .nb-body { font-size: 0.9em; color: var(--text-dim); line-height: 1.65; }
+
+.cta-box {
+  margin: 36px 0 8px; padding: 20px 24px; background: linear-gradient(135deg, rgba(79,195,247,0.05), var(--surface));
+  border: 1px solid var(--accent); border-radius: 10px; text-align: center;
+}
+.cta-box p { margin: 0; }
+.cta-box a.btn {
+  display: inline-block; margin-top: 12px; padding: 10px 24px;
+  background: var(--accent); color: #000; border-radius: 6px;
+  font-weight: 600; font-size: 0.92em;
+}
+.cta-box .cta-sub { display: block; margin-top: 10px; font-size: 0.8em; color: var(--text-dim); }
+
+.refs { font-size: 0.85em; color: var(--text-dim); padding-left: 0; list-style: none; }
+.refs li { margin-bottom: 10px; padding-left: 30px; position: relative; word-break: break-word; }
+.refs li .rn { position: absolute; left: 0; font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+.refs-note { font-size: 0.82em; color: var(--text-dim); margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+
+.lang-en, .lang-zh { display: none; }
+.lang-en.active, .lang-zh.active { display: block; }
+
+footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); font-size: 0.82em; }
+
+@media (max-width: 640px) {
+  .container { padding: 40px 20px 60px; }
+  .blog-title { font-size: 1.65em; }
+  .judgment-grid, .tax-grid { grid-template-columns: 1fr; }
+  .formula.split { grid-template-columns: 1fr; }
+  .formula.split > div + div { border-left: none; border-top: 1px solid var(--border); }
+  .deflist .dl-row { grid-template-columns: 90px 1fr; }
+  .comparison-table { font-size: 0.8em; }
+  .comparison-table td:first-child { white-space: normal; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="blog-header">
+  <a href="index.html" class="blog-back">&larr; Back to Homepage</a>
+  <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:12px;">
+    <div style="flex:1; min-width: 240px;">
+      <div class="blog-kicker lang-en active">Working Report &middot; The AI Productivity Paradox</div>
+      <div class="blog-kicker lang-zh">工作报告 &middot; AI 生产力悖论</div>
+      <h1 class="blog-title lang-en active">From Generation Surplus to Epistemic Scarcity</h1>
+      <h1 class="blog-title lang-zh">从生成过剩到认知稀缺</h1>
+      <p class="blog-subtitle lang-en active">The verification bottleneck, the completeness tax, and human compression in the age of agents</p>
+      <p class="blog-subtitle lang-zh">Agent 时代的验收瓶颈、完备性税与人类压缩</p>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en" onclick="switchLang('en')">EN</button>
+      <button class="lang-btn" data-lang="zh" onclick="switchLang('zh')">ZH</button>
+    </div>
+  </div>
+  <div class="blog-meta lang-en active">
+    <span>Deli Chen</span>
+    <span>September 14, 2026</span>
+    <span>10 min read</span>
+  </div>
+  <div class="blog-meta lang-zh">
+    <span>陈德里</span>
+    <span>2026 年 9 月 14 日</span>
+    <span>约 10 分钟</span>
+  </div>
+</div>
+
+<!-- ==================== English Version ==================== -->
+<div class="blog-content lang-en active">
+
+<div class="epigraph">
+  <p>The biggest problem with AI may not be that it <em>can't</em> do things &mdash; it's that it does too much and says too much.</p>
+  <p>As the cost of generation approaches zero, the truly scarce resources become judgment, verification, understanding, and compression.</p>
+</div>
+
+<p class="disclaimer"><em>Disclaimer: This is a personal essay based on my own recent experience working with agents and on the public discussion in the mathematics community. All opinions are my own and do not represent any organization.</em></p>
+
+<h2><span class="sec-num">Executive Summary</span>Generation is cheap. Verification, understanding, and judgment are not.</h2>
+
+<p>Generative AI and agents are pushing the <strong>output bandwidth</strong> of knowledge work to a level that was hard to imagine only recently. Code, analyses, reports, research leads, proposals, and documents can now be produced cheaply, in parallel, and continuously. Yet organizations do not automatically gain a proportional lift in productivity, because the human bandwidth for review, understanding, judgment, and communication has not expanded at the same pace.</p>
+
+<p>This creates two interlocking problems. The first is the <strong>verification bottleneck</strong>: machines generate faster than humans can verify, and the review queue keeps growing. The second is the <strong>completeness tax</strong>: AI is naturally good at producing output that is structurally complete, comprehensive in coverage, and polished in language &mdash; but all that extra material raises the cost of reading, filtering, verifying, and, worse, of misplaced confidence. Prettier documents do not mean clearer thinking.</p>
+
+<p>On September 11, 2026, Terence Tao and 24 other Fields Medalists published <em>A Severe Misalignment of AI in Mathematics</em>. They argue that solving famous problems is only a tool and a proxy for the real goal &mdash; conceptual understanding and insight. If AI mass-produces conclusions at ever-increasing speed without the accompanying organization, extraction of methods, attribution, and transmission to human mathematicians, the tool can end up eroding the goal it was meant to serve. [1][2] The structure is the same in agent work: <strong>the number of tasks completed is a proxy for useful work, not the goal itself.</strong></p>
+
+<p>This report argues that the core scarcity of the agent era is shifting from <em>generation</em> to <em>verification, understanding, judgment, and compression</em>. The most valuable human work is no longer filling things in but actively cutting things out; not restating what the model <em>can</em> say, but stating clearly <em>what I believe, why, where I'm uncertain, and what to do next</em>.</p>
+
+<h3>Four core judgments</h3>
+<div class="judgment-grid">
+  <div class="judgment-card"><div class="jc-num">01</div><div class="jc-title">Generation is no longer scarce</div><div class="jc-body">AI can quickly produce large volumes of work that <em>looks</em> finished. Output itself is no longer a reliable signal of value.</div></div>
+  <div class="judgment-card"><div class="jc-num">02</div><div class="jc-title">Verification is the bottleneck</div><div class="jc-body">If every AI output still depends on a human reading and confirming it item by item, system throughput is ultimately bounded by the human, not the agent.</div></div>
+  <div class="judgment-card"><div class="jc-num">03</div><div class="jc-title">Completeness is a burden</div><div class="jc-body">More complete does not mean more useful. Cheap expansion creates information inflation, misunderstanding, and organizational cognitive debt.</div></div>
+  <div class="judgment-card"><div class="jc-num">04</div><div class="jc-title">Human value shifts to compression</div><div class="jc-body">High-value work is selecting, cutting, ranking, owning the judgment, and compressing complexity into conclusions that are actionable and accountable.</div></div>
+</div>
+
+<h2><span class="sec-num">01 &middot; The Paradigm Shift</span>From too little output to too much</h2>
+
+<p>The default premise of traditional knowledge work is that producing one high-quality result is expensive. Writing a twenty-page report, landing a complex PR, or completing a thorough survey takes significant human time, so the question <em>"is this worth producing?"</em> acts as a natural filter.</p>
+
+<p>Agents change this cost structure. The cost of generation keeps falling while parallelism keeps rising. One person can delegate multiple agents at once to generate code, analyses, research, proposals, and documents. So the first thing an organization gets is not "the knowledge shortage is gone" but <strong>"a flood of candidate outputs."</strong></p>
+
+<p>The key asymmetry: production costs are falling fast, but consumption costs are not. A model can generate a long report in minutes, but understanding it, checking it, and forming a judgment still require real human attention.</p>
+
+<div class="formula">Generation Throughput <span class="op">&Gt;</span> Human Verification / Comprehension Throughput</div>
+
+<p>This means the real throughput of an agent system should not be measured by how many tasks it completed, but by how many of those results can be trusted, understood, and turned into action at an acceptable human cost. A metric closer to real productivity is:</p>
+
+<div class="formula"><span class="hl">Human Verification Cost per Successful Task</span></div>
+
+<p>If an agent raises the task success rate from 90% to 95% but pushes the human review time per result from 30 seconds to 20 minutes, organizational productivity may actually go <em>down</em>.</p>
+
+<h2><span class="sec-num">02 &middot; The Verification Bottleneck</span>What's missing is often not an agent, but a verifier</h2>
+
+<p>As agents grow more capable at execution, humans shift from "the person who does the work" to "the person who accepts it, decides, and is accountable." This role change moves the organization's main bottleneck to the verification layer.</p>
+
+<p>Code is the most visible case: an agent can submit dozens of PRs overnight, but the team cannot review them all the next morning. In research, an agent can generate hundreds of leads, but experts have no time to check each one. In management, AI can produce a full analysis for every question, but what the decision-maker actually needs may be <strong>one judgment, two supporting facts, and one risk</strong>.</p>
+
+<p>So a reliable agent system must upgrade from "outputting answers" to <strong>"outputting verifiable evidence."</strong> A good deliverable is not the sentence "task complete." It is a structured account of: what changed, which automated tests passed, where the key differences are, which parts remain uncertain, and which matters must be decided by a human.</p>
+
+<h3>A better verification stack</h3>
+<ol class="stack">
+  <li>Agent produces the result <span class="st-tag">generate</span></li>
+  <li>Verifier agent cross-checks <span class="st-tag">cross-check</span></li>
+  <li>Automated tests / constraints / baseline diffs <span class="st-tag">automate</span></li>
+  <li>Risk tiering and evidence compression <span class="st-tag">compress</span></li>
+  <li class="human">Humans handle only high-risk, high-uncertainty, high-value items <span class="st-tag">human</span></li>
+</ol>
+
+<p>The most important design principle here is to move humans from "checking every output" to <strong>"checking invariants, evidence, and anomalies."</strong> Verification must be made as programmatic as possible &mdash; otherwise, the stronger the agents get, the longer the human backlog grows.</p>
+
+<h2><span class="sec-num">03 &middot; A Warning from Mathematics</span>Don't mistake the proxy for the goal</h2>
+
+<p>On September 11, 2026, Terence Tao and 24 other Fields Medalists published a joint declaration, <em>A Severe Misalignment of AI in Mathematics</em>. The statement acknowledges that the mathematical capabilities of large models have jumped dramatically in recent months, but argues that the push by AI companies to "solve famous problems" as a capability showcase and benchmark is severely misaligned with what the mathematical community actually pursues. [1]</p>
+
+<p>Famous problems, the statement stresses, have long functioned as <em>landmarks</em> on the map of mathematics: solving them matters because it typically brings new insights, methods, and concepts, which then go through discussion, simplification, writing, teaching, and transmission across generations before they enter the community's body of knowledge. [1][2]</p>
+
+<p>They offer a judgment that speaks to all knowledge work: <strong>solving problems is a tool and a proxy for conceptual understanding and insight.</strong> Forget that, and AI mass-producing true/false verdicts at ever greater speed may damage the very soil in which new ideas grow. [1][2]</p>
+
+<h3>Structural isomorphism: mathematics and agent work</h3>
+<table class="comparison-table">
+  <thead><tr><th>Layer</th><th>Mathematical research</th><th>Agent work</th></tr></thead>
+  <tbody>
+    <tr><td>Proxy metric</td><td>Solving famous problems</td><td>Completing tasks / producing deliverables</td></tr>
+    <tr><td>Real goal</td><td>Understanding, methods, and new questions</td><td>Usable, trustworthy work that supports decisions</td></tr>
+    <tr><td>Where AI excels</td><td>Rapidly generating proofs and conclusions</td><td>Rapidly generating code, reports, proposals, analyses</td></tr>
+    <tr><td>New bottleneck</td><td>Verification, organization, attribution, teaching</td><td>Acceptance, understanding, compression, accountability</td></tr>
+  </tbody>
+</table>
+
+<p>This reveals a more general problem: when AI can directly produce the "final artifacts" that used to require years of training, it is easy to assume that the intermediate processes &mdash; training, understanding, discussion, forming judgment &mdash; no longer matter. But those processes are often exactly where real capability accumulates.</p>
+
+<h2><span class="sec-num">04 &middot; The AI Completeness Tax</span>Why polished reports create cognitive debt</h2>
+
+<p>An increasingly common scene at work: everyone uses AI to write reports. The reports are structurally complete, professionally worded, nicely formatted, and appear to "cover everything" &mdash; yet hardly anyone actually wants to read them. More dangerously, the authors themselves may overestimate how well they understand the subject, simply because the document looks finished enough.</p>
+
+<p>Call this the <strong>AI Completeness Tax</strong>: because models tend to fill in every part that might be useful &mdash; background, definitions, risks, cases, recommendations, summaries &mdash; the organization has to pay for all that extra material in reading, filtering, verification, and attention.</p>
+
+<p>AI's completeness is not malicious verbosity; it is a natural consequence of the objective. When you don't know what the reader really needs, "cover more" is usually safer than "cut boldly." But in human communication, value comes precisely from the trade-offs.</p>
+
+<h3>Four components of the completeness tax</h3>
+<div class="tax-grid">
+  <div class="tax-card"><div class="tc-title">Reading cost</div><div class="tc-body">Recipients must process large amounts of low-marginal-value text; attention gets diluted.</div></div>
+  <div class="tax-card"><div class="tc-title">Filtering cost</div><div class="tc-body">The judgments that actually matter are buried inside "comprehensive coverage" and need to be compressed a second time.</div></div>
+  <div class="tax-card"><div class="tc-title">Verification cost</div><div class="tc-body">The more content, the more facts, assumptions, and reasoning chains there are to check.</div></div>
+  <div class="tax-card"><div class="tc-title">False-confidence cost</div><div class="tc-body">A complete, polished document creates the illusion of "I've already thought this through."</div></div>
+</div>
+
+<div class="formula">Document Clarity <span class="neg">&ne;</span> Mental Clarity<br>More Tokens <span class="neg">&ne;</span> More Information</div>
+
+<p>The essence of information inflation is that AI has slashed the marginal cost of <em>producing</em> a page of text, while the marginal cost of <em>understanding</em> one has not fallen. In the past, a long document at least implied that its author had invested considerable effort in selecting and organizing; today, length no longer carries that signal. Text inflates, and high-density judgment becomes scarcer.</p>
+
+<h2><span class="sec-num">05 &middot; Epistemic Compression</span>The core of future human work is cutting, not filling</h2>
+
+<p>If AI is good at expanding, humans should be good at contracting. The value of high-quality knowledge work will increasingly show up as <strong>lossy compression</strong>: deliberately discarding low-value information and keeping only what would change a judgment, a decision, or an action.</p>
+
+<p>This "compression" is not traditional summarization. A summary just turns ten pages into two. <strong>Epistemic compression</strong> asks the author to take on epistemic responsibility: out of all the evidence, what do I actually believe? What matters most? What is still uncertain? Which judgments am I willing to act on?</p>
+
+<p>So the most expensive sentence of the AI era may not be a complete report but: <em>"Only the second question matters."</em> Behind that sentence lie selection, exclusion, ranking, and responsibility.</p>
+
+<p>A competent human compression output answers at least four things:</p>
+<div class="deflist">
+  <div class="dl-row"><div class="dl-k">Conclusion</div><div class="dl-v">What I think should be done / what happened.</div></div>
+  <div class="dl-row"><div class="dl-k">Evidence</div><div class="dl-v">The two or three key facts that support this judgment.</div></div>
+  <div class="dl-row"><div class="dl-k">Uncertainty</div><div class="dl-v">Where it could be wrong, and what information would change the conclusion.</div></div>
+  <div class="dl-row"><div class="dl-k">Action</div><div class="dl-v">Who does what next, and what requires a human decision.</div></div>
+</div>
+
+<div class="formula split">
+  <div><span class="who">AI's job</span>What <em>can</em> be said?</div>
+  <div><span class="who">Human's job</span>What do I <em>believe</em>, and what should we <em>do</em>?</div>
+</div>
+
+<h2><span class="sec-num">06 &middot; Organizational Mechanisms</span>From "rewarding output" to "controlling cognitive entropy"</h2>
+
+<p>If we keep pre-AI management habits &mdash; measuring work by document count, tasks completed, PR count, or survey coverage &mdash; agents will push organizations into a state of <strong>high output and low understanding</strong>. New organizational mechanisms should actively limit the growth of information entropy.</p>
+
+<ol class="mech">
+  <li><span class="m-title">Default to short, not to complete</span><span class="m-body">Internal communication should favor one-pagers, decision memos, or diff reports. Detailed material is expanded on demand, not pushed to everyone by default.</span></li>
+  <li><span class="m-title">Evidence before prose</span><span class="m-body">Agent deliverables lead with evidence &mdash; test results, diffs, data sources, confidence levels, anomalies &mdash; and only then the explanatory text.</span></li>
+  <li><span class="m-title">Review by exception</span><span class="m-body">Humans focus on failures, conflicts, anomalies, and high-risk items rather than confirming every normal result one by one.</span></li>
+  <li><span class="m-title">Force a distinction between "model opinion" and "my judgment"</span><span class="m-body">Reports must state clearly which parts are AI-generated candidate analysis and which are conclusions the author has filtered and is willing to stand behind.</span></li>
+  <li><span class="m-title">Price the cost of reading</span><span class="m-body">Generating 20 pages is nearly free, but asking 10 people to each spend 20 minutes on it costs the organization 200 minutes. Account for consumption cost before sending a long document.</span></li>
+  <li><span class="m-title">Treat compression as a senior skill</span><span class="m-body">The truly senior employee is not the one who gets AI to write more, but the one who compresses a complex system into a small number of correct, actionable, transferable judgments.</span></li>
+</ol>
+
+<h2><span class="sec-num">07 &middot; Redefining AI Productivity</span>Don't just count how much was done</h2>
+
+<p>The agent era needs new productivity metrics. Traditional metrics are closer to <em>volume</em>; new ones must account for human attention, trustworthiness, and the cost of cognitive integration. A simple framework:</p>
+
+<div class="formula">
+  <span class="hl">Net Productivity</span><br>
+  <span class="op">=</span> Useful Work Created<br>
+  <span class="neg">&minus;</span> Verification Cost<br>
+  <span class="neg">&minus;</span> Reading / Filtering Cost<br>
+  <span class="neg">&minus;</span> Rework Cost<br>
+  <span class="neg">&minus;</span> False-understanding Cost
+</div>
+
+<p>Metrics worth watching:</p>
+<ul>
+  <li>Human review minutes per successful task;</li>
+  <li>The fraction of agent outputs that actually enter a decision or production process;</li>
+  <li>The rate and depth of human rework required;</li>
+  <li>The time from "generated" to "genuinely understood and adopted by the organization";</li>
+  <li>The improvement in decision quality per unit of human attention.</li>
+</ul>
+
+<h2><span class="sec-num">08 &middot; Conclusion</span>AI makes execution cheap &mdash; and judgment expensive</h2>
+
+<p>The bottleneck of knowledge work used to be "who can actually build the thing." Agents are rapidly dissolving that bottleneck. The harder questions that follow are: <strong>who can confirm it is right, who can understand why it is right, who can judge what matters, and who is willing to be accountable for the final conclusion.</strong></p>
+
+<p>This is the deepest point of agreement between the Fields Medalists' declaration and real-world agent work: when machines can directly produce the final artifacts that used to count as "proof of capability," we must re-identify the goals that are truly worth protecting. In mathematics, it is not "more theorems" per se, but understanding, ideas, and transmission. In organizations, it is not "more documents and tasks" per se, but trustworthy judgment, effective communication, and correct action.</p>
+
+<p>The core capability stack of the agent era can therefore be summarized as:</p>
+
+<div class="formula"><span class="arrow-chain">Judgment <span class="op">&rarr;</span> Verification <span class="op">&rarr;</span> Compression</span><br><span class="dim">AI expands the space of possibilities. Humans converge on reality.</span></div>
+
+<p>A truly mature way of working with AI is not giving everyone more output, but letting the organization reach clearer, more reliable, more actionable judgments with <em>less</em> cognitive burden.</p>
+
+<div class="epigraph closing">
+  <p>The biggest problem with AI may not be that it talks nonsense, but that it talks too well; not too little information, but too much.</p>
+  <p>The core of high-quality human work in the future is not to keep filling in, but to compress the machine's completeness into judgments we truly understand, are willing to communicate, and can be accountable for.</p>
+</div>
+
+<h2><span class="sec-num">Appendix</span>A recommended "one-page human work" template</h2>
+
+<p>Once AI has provided abundant background material, the final human output for colleagues, managers, or decision-makers can be forced into this structure:</p>
+
+<div class="deflist">
+  <div class="dl-row"><div class="dl-k">Conclusion</div><div class="dl-v">State your judgment in one sentence.</div></div>
+  <div class="dl-row"><div class="dl-k">Evidence</div><div class="dl-v">At most 3 facts or pieces of evidence that genuinely change the conclusion.</div></div>
+  <div class="dl-row"><div class="dl-k">Uncertainty</div><div class="dl-v">At most 2 factors most likely to overturn the judgment.</div></div>
+  <div class="dl-row"><div class="dl-k">Action</div><div class="dl-v">The clear next step; who needs to decide what.</div></div>
+  <div class="dl-row"><div class="dl-k">Attachments</div><div class="dl-v">The long AI report, raw data, and full analysis &mdash; available on demand, not occupying the main communication bandwidth.</div></div>
+</div>
+
+<div class="cta-box">
+  <p><strong>Prefer the original?</strong></p>
+  <a class="btn" href="epistemic_scarcity_report_zh.pdf" target="_blank">Download the report (PDF, Chinese) &rarr;</a>
+  <span class="cta-sub">8 pages &middot; September 2026</span>
+</div>
+
+<h2><span class="sec-num">References</span>Sources</h2>
+<ul class="refs">
+  <li><span class="rn">[1]</span>Terence Tao, <em>"A Severe Misalignment of AI in Mathematics"</em>, 11 Sep 2026. <a href="https://terrytao.wordpress.com/2026/09/11/a-severe-misalignment-of-ai-in-mathematics/" target="_blank" rel="noopener">terrytao.wordpress.com</a></li>
+  <li><span class="rn">[2]</span>25 Fields Medalists, <em>"The goals of the AI companies and the goals of the mathematical community are severely misaligned"</em>, Le Monde, 11 Sep 2026. <a href="https://www.lemonde.fr/en/opinion/article/2026/09/11/25-fields-medalists-warn-the-goals-of-the-ai-companies-and-the-goals-of-the-mathematical-community-are-severely-misaligned_6757433_23.html" target="_blank" rel="noopener">lemonde.fr</a></li>
+  <li><span class="rn">[3]</span>Axios, <em>"AI is changing math"</em>, 8 Sep 2026 &mdash; on the recent jump in AI mathematical research capability, and Tao's view that mathematics is moving from proof scarcity to proof abundance. <a href="https://www.axios.com/2026/09/08/ai-math-anthropic-openai-google" target="_blank" rel="noopener">axios.com</a></li>
+</ul>
+<p class="refs-note">Note: terms such as "AI Completeness Tax" and "Epistemic Compression" are coined here to name this report's analytical framework; they are not original terms from the public statements cited above.</p>
+
+</div>
+
+<!-- ==================== Chinese Version ==================== -->
+<div class="blog-content lang-zh">
+
+<div class="epigraph">
+  <p>AI 最大的问题可能不是“不会做”，而是“太会做、太会说”。</p>
+  <p>当生成成本趋近于零，真正稀缺的资源将变成：判断、验证、理解与压缩。</p>
+</div>
+
+<p class="disclaimer"><em>声明：本文基于近期 Agent 工作实践与数学界关于 AI 的公开讨论整理，为个人观点，不代表任何组织的立场。</em></p>
+
+<h2><span class="sec-num">执行摘要</span>生成变得便宜，验证、理解与判断没有</h2>
+
+<p>生成式 AI 与 Agent 正在把知识工作的<strong>“产出带宽”</strong>推向一个过去难以想象的水平。代码、分析、报告、研究线索、方案和文档可以被低成本、并行、持续地产生。但组织并没有因此自动获得同等比例的生产力提升，因为人类的验收、理解、判断和沟通带宽并没有同步扩张。</p>
+
+<p>这带来两个相互连接的核心问题。第一是<strong>“验收瓶颈”</strong>：机器的生成速度超过人类验证速度，形成不断扩大的 review queue。第二是<strong>“完备性税”</strong>：AI 天然擅长给出结构完整、覆盖全面、语言精致的输出，但这些额外内容会增加阅读、筛选、验证和错误自信的成本。文档越来越漂亮，不等于认知越来越清晰。</p>
+
+<p>2026 年 9 月 11 日，陶哲轩等 25 位菲尔兹奖得主发布《A Severe Misalignment of AI in Mathematics》。他们指出，解出著名问题只是通往“概念理解与洞见”的工具和代理指标；如果 AI 以越来越快的速度批量产生结论，而缺乏整理、方法抽离、归因和人类传承，工具就可能反过来侵蚀原本的目标。[1][2] 这与 Agent 工作中的问题具有同构性：<strong>任务完成数只是“有用工作”的代理指标，而不是最终目标。</strong></p>
+
+<p>本报告主张：Agent 时代的核心稀缺性正在从 Generation 转向 Verification、Understanding、Judgment 与 Compression。真正高价值的人类工作，不再是继续补全，而是主动删减；不是复述模型“能说什么”，而是明确“我相信什么、为什么、哪里不确定、下一步做什么”。</p>
+
+<h3>四个核心判断</h3>
+<div class="judgment-grid">
+  <div class="judgment-card"><div class="jc-num">01</div><div class="jc-title">生成不再稀缺</div><div class="jc-body">AI 可以快速产生大量“看起来完成”的工作，产出本身不再是可靠的价值信号。</div></div>
+  <div class="judgment-card"><div class="jc-num">02</div><div class="jc-title">验收成为瓶颈</div><div class="jc-body">如果每份 AI 产出仍依赖人类逐项阅读与确认，系统吞吐最终受限于人，而不是 Agent。</div></div>
+  <div class="judgment-card"><div class="jc-num">03</div><div class="jc-title">完备性产生负担</div><div class="jc-body">内容越完整，并不一定越有用；低成本扩写会制造信息通胀、错误理解和组织认知负债。</div></div>
+  <div class="judgment-card"><div class="jc-num">04</div><div class="jc-title">人类价值转向压缩</div><div class="jc-body">高价值工作是选择、删减、排序、承担判断，并把复杂性压缩为可执行、可负责的结论。</div></div>
+</div>
+
+<h2><span class="sec-num">一 &middot; 范式变化</span>从“缺少产出”到“产出过剩”</h2>
+
+<p>传统知识工作的默认前提是：产生一份高质量结果很贵。写一份二十页报告、完成一个复杂 PR、做一次完整调研，需要显著的人力时间，因此“是否值得产出”本身构成天然过滤器。</p>
+
+<p>Agent 改变了这个成本结构。生成成本持续下降，并行度持续上升。一个人可以同时委派多个 Agent 生成代码、分析、调研、方案和文档。于是组织首先得到的不是“知识短缺被消除”，而是<strong>“候选输出激增”</strong>。</p>
+
+<p>关键不对称是：生产成本快速下降，而消费成本没有同步下降。模型可以在数分钟内生成一份长报告，但读者理解、校验、形成判断仍然需要真实的人类注意力。</p>
+
+<div class="formula">Generation Throughput <span class="op">&Gt;</span> Human Verification / Comprehension Throughput</div>
+
+<p>这意味着 Agent 系统的实际吞吐不应只看“完成了多少任务”，而要看这些任务有多少能以可接受的人类成本被信任、理解并转化为行动。一个更接近真实生产力的指标是：</p>
+
+<div class="formula"><span class="hl">Human Verification Cost per Successful Task</span></div>
+
+<p>如果 Agent 把任务成功率从 90% 提升到 95%，却让每个结果的人工验收从 30 秒变成 20 分钟，组织生产力可能反而<em>下降</em>。</p>
+
+<h2><span class="sec-num">二 &middot; 验收瓶颈</span>真正缺的往往不是 Agent，而是 Verifier</h2>
+
+<p>当 Agent 的执行能力不断增强，人类从“亲自做事的人”逐渐转变为“验收人、决策人和责任承担者”。这个角色变化会把组织的主要瓶颈迁移到验证层。</p>
+
+<p>代码场景最直观：Agent 可以一夜提交几十个 PR，但团队第二天无法逐个审阅；研究场景中，Agent 可以生成几百条线索，但专家没有时间逐条核查；管理场景中，AI 可以为每个问题生成完整分析，但负责人真正需要的可能只是<strong>一个判断、两个依据和一个风险</strong>。</p>
+
+<p>因此，可靠 Agent 系统必须从“输出答案”升级为<strong>“输出可验收的证据”</strong>。好的交付物不是一句“任务完成”，而是结构化地给出：发生了什么变化、哪些自动测试通过、关键差异在哪里、哪些部分仍然不确定、哪些事项必须由人决定。</p>
+
+<h3>一个更合理的验收栈</h3>
+<ol class="stack">
+  <li>Agent 生成结果 <span class="st-tag">generate</span></li>
+  <li>Verifier Agent 交叉检查 <span class="st-tag">cross-check</span></li>
+  <li>自动化测试 / 约束 / 基线差异 <span class="st-tag">automate</span></li>
+  <li>风险分级与证据压缩 <span class="st-tag">compress</span></li>
+  <li class="human">人类只处理高风险、高不确定、高价值事项 <span class="st-tag">human</span></li>
+</ol>
+
+<p>这里最重要的设计原则，是把人类从“逐项检查输出”转移到<strong>“检查不变量、证据和异常”</strong>。验证过程必须尽可能程序化，否则 Agent 越强，人类 backlog 越大。</p>
+
+<h2><span class="sec-num">三 &middot; 数学界的警告</span>不要把 Proxy 当成 Goal</h2>
+
+<p>2026 年 9 月 11 日，Terence Tao 等 25 位菲尔兹奖得主发布联名声明《A Severe Misalignment of AI in Mathematics》。声明承认大模型数学能力在最近数月显著跃升，但认为 AI 公司把“解决著名数学问题”作为能力展示和 benchmark，会与数学共同体真正追求的目标发生严重错位。[1]</p>
+
+<p>声明强调，著名问题长期以来更像数学版图上的<em>“地标”</em>：解决它们之所以重要，是因为通常伴随新的洞见、方法和概念，随后还要经过讨论、简化、写作、教学和代际传递，最终才能进入数学共同体的知识体系。[1][2]</p>
+
+<p>他们给出了一句对所有知识工作都极具启发性的判断：<strong>解决问题只是实现“概念理解与洞见”的工具和代理指标。</strong>若忘记这一点，AI 以更快速度批量产生 true/false 结论，反而可能损伤孕育新思想的土壤。[1][2]</p>
+
+<h3>数学界与 Agent 工作的结构同构</h3>
+<table class="comparison-table">
+  <thead><tr><th>层面</th><th>数学研究</th><th>Agent 工作</th></tr></thead>
+  <tbody>
+    <tr><td>代理指标</td><td>解出著名问题</td><td>完成任务 / 生成交付物</td></tr>
+    <tr><td>真正目标</td><td>形成理解、方法与新问题</td><td>产生可用、可信、能支持决策的工作</td></tr>
+    <tr><td>AI 的优势</td><td>高速生成证明与结论</td><td>高速生成代码、报告、方案、分析</td></tr>
+    <tr><td>新增瓶颈</td><td>验证、整理、归因、教学</td><td>验收、理解、压缩、责任承担</td></tr>
+  </tbody>
+</table>
+
+<p>这揭示了一个更普遍的问题：当 AI 能直接生成过去只有经过多年训练才能产生的“最终产物”时，我们很容易误以为训练、理解、讨论和形成判断这些中间过程已经不再重要。但这些过程往往恰恰承载着真正的能力积累。</p>
+
+<h2><span class="sec-num">四 &middot; AI 完备性税</span>为什么精致报告反而制造认知负债</h2>
+
+<p>在日常工作中，一个越来越常见的现象是：大家都用 AI 生成报告。报告通常结构完整、措辞专业、格式漂亮，看起来“什么都覆盖了”，但很少有人真正愿意读。更危险的是，作者自己也可能因为文档已经足够像样，而高估了自己的理解程度。</p>
+
+<p>这可以称为<strong>“AI 完备性税”（AI Completeness Tax）</strong>：由于模型倾向于补齐背景、定义、风险、案例、建议、总结等所有可能有用的部分，组织必须为这些额外内容支付阅读、筛选、验证和注意力成本。</p>
+
+<p>AI 的完备性并不是恶意冗长，而是目标函数上的自然结果：在不清楚读者真正需要什么时，“覆盖更多”通常比“大胆删除”更安全。但在人类沟通中，价值恰恰来自取舍。</p>
+
+<h3>完备性税的四个组成部分</h3>
+<div class="tax-grid">
+  <div class="tax-card"><div class="tc-title">阅读成本</div><div class="tc-body">接收者必须处理大量低边际价值文字，注意力被摊薄。</div></div>
+  <div class="tax-card"><div class="tc-title">筛选成本</div><div class="tc-body">真正重要的判断被埋在“全面覆盖”之中，需要二次压缩。</div></div>
+  <div class="tax-card"><div class="tc-title">验证成本</div><div class="tc-body">内容越多，需要核验的事实、假设和推理链越多。</div></div>
+  <div class="tax-card"><div class="tc-title">错误自信成本</div><div class="tc-body">文档的完整与精致，会制造“我已经想清楚”的错觉。</div></div>
+</div>
+
+<div class="formula">Document Clarity <span class="neg">&ne;</span> Mental Clarity<br>More Tokens <span class="neg">&ne;</span> More Information</div>
+
+<p>信息通胀的本质，是“生产一页文字”的边际成本被 AI 大幅压低，但“读懂一页文字”的边际成本没有同步下降。过去，长文档至少隐含作者投入了相当多的筛选和组织成本；现在，长度本身不再携带这种信号。文字因此发生“通胀”，而高密度判断变得更稀缺。</p>
+
+<h2><span class="sec-num">五 &middot; 认知压缩</span>未来人类工作的核心不是补全，而是删减</h2>
+
+<p>如果 AI 擅长展开，人类就应该擅长收束。未来高质量知识工作的价值，很可能越来越体现为<strong>“有损压缩”</strong>：主动丢弃低价值信息，只保留会改变判断、决策和行动的部分。</p>
+
+<p>这里的“压缩”不是传统 summarization。摘要只是把十页变成两页；<strong>认知压缩（Epistemic Compression）</strong>要求作者承担认识论责任：在全部证据中，我到底相信什么？什么最重要？什么仍然不确定？我愿意基于哪些判断采取行动？</p>
+
+<p>因此，AI 时代最昂贵的一句话，可能不是一篇完整报告，而是<em>“只有第二个问题重要”</em>。这句话背后包含了选择、排除、排序和责任。</p>
+
+<p>一个合格的人类压缩输出，至少应回答四件事：</p>
+<div class="deflist">
+  <div class="dl-row"><div class="dl-k">结论</div><div class="dl-v">我认为应该做什么 / 发生了什么。</div></div>
+  <div class="dl-row"><div class="dl-k">依据</div><div class="dl-v">支撑这个判断的两三个关键事实是什么。</div></div>
+  <div class="dl-row"><div class="dl-k">不确定性</div><div class="dl-v">哪里可能错，什么信息会改变结论。</div></div>
+  <div class="dl-row"><div class="dl-k">行动</div><div class="dl-v">下一步由谁做什么，什么需要人类决策。</div></div>
+</div>
+
+<div class="formula split">
+  <div><span class="who">AI 负责</span>What <em>can</em> be said?</div>
+  <div><span class="who">人类负责</span>What do I <em>believe</em>, and what should we <em>do</em>?</div>
+</div>
+
+<h2><span class="sec-num">六 &middot; 组织机制</span>从“鼓励产出”转向“控制认知熵”</h2>
+
+<p>如果继续沿用前 AI 时代的管理习惯——用文档数量、任务完成数、PR 数量、调研覆盖度衡量工作——Agent 会把组织推向<strong>“高产出、低理解”</strong>的局面。新的组织机制应该主动限制信息熵增。</p>
+
+<ol class="mech">
+  <li><span class="m-title">默认短，而不是默认全</span><span class="m-body">内部沟通优先一页纸、决策摘要或差异报告。详细材料按需展开，而不是默认推给所有人。</span></li>
+  <li><span class="m-title">Evidence before prose</span><span class="m-body">Agent 交付先给证据：测试结果、diff、数据来源、置信度、异常，再给解释性文字。</span></li>
+  <li><span class="m-title">Review by exception</span><span class="m-body">人类重点看失败、冲突、异常和高风险项，不逐项确认所有正常结果。</span></li>
+  <li><span class="m-title">强制区分“模型观点”和“我的判断”</span><span class="m-body">报告必须明确哪些是 AI 生成的候选分析，哪些是作者筛选后愿意负责的结论。</span></li>
+  <li><span class="m-title">为阅读成本定价</span><span class="m-body">生成 20 页几乎免费，但要求 10 个人各读 20 分钟，就是 200 分钟组织成本。发出长文档前应把消费成本算进去。</span></li>
+  <li><span class="m-title">将压缩作为高级能力评价</span><span class="m-body">真正高级的员工不是能让 AI 写更多，而是能把复杂系统压缩成少量正确、可执行、可传递的判断。</span></li>
+</ol>
+
+<h2><span class="sec-num">七 &middot; 重新定义 AI 生产力</span>不要只统计“做了多少”</h2>
+
+<p>Agent 时代需要新的生产力指标。传统指标更接近<em>“产量”</em>；新指标必须把人类注意力、可信度和认知整合成本纳入。可以用一个简单框架理解：</p>
+
+<div class="formula">
+  <span class="hl">Net Productivity</span><br>
+  <span class="op">=</span> Useful Work Created<br>
+  <span class="neg">&minus;</span> Verification Cost<br>
+  <span class="neg">&minus;</span> Reading / Filtering Cost<br>
+  <span class="neg">&minus;</span> Rework Cost<br>
+  <span class="neg">&minus;</span> False-understanding Cost
+</div>
+
+<p>更值得关注的指标包括：</p>
+<ul>
+  <li>每个成功任务所需的人类验收分钟数；</li>
+  <li>最终进入决策或生产流程的 Agent 输出比例；</li>
+  <li>需要人工返工的比例与返工深度；</li>
+  <li>一份输出从“生成”到“被组织真正理解并采用”的时间；</li>
+  <li>每单位人类注意力带来的决策质量提升。</li>
+</ul>
+
+<h2><span class="sec-num">八 &middot; 结论</span>AI 让执行变便宜，也让判断变昂贵</h2>
+
+<p>过去，知识工作的瓶颈主要是“谁能把东西做出来”。Agent 正在快速削弱这个瓶颈。接下来更难的问题是：<strong>谁能确认它是对的，谁能理解它为什么对，谁能判断什么重要，谁愿意为最终结论负责。</strong></p>
+
+<p>这就是菲尔兹奖得主联名声明与现实 Agent 工作之间最深的一致：当机器能够直接生产过去被当作“能力证明”的最终产物时，我们必须重新识别那些真正值得保护的目标。数学里不是“更多定理”本身，而是理解、思想和传承；组织里不是“更多文档和任务”本身，而是可信判断、有效沟通和正确行动。</p>
+
+<p>因此，Agent 时代最核心的能力栈可以概括为：</p>
+
+<div class="formula"><span class="arrow-chain">Judgment <span class="op">&rarr;</span> Verification <span class="op">&rarr;</span> Compression</span><br><span class="dim">AI 负责扩展可能性，人类负责收敛现实。</span></div>
+
+<p>真正成熟的 AI 工作方式，不是让每个人拥有更多输出，而是让组织用<em>更少</em>的认知负担获得更清楚、更可靠、更可执行的判断。</p>
+
+<div class="epigraph closing">
+  <p>AI 最大的问题可能不是胡说，而是太会说；不是信息不足，而是信息过剩。</p>
+  <p>未来高质量的人类工作，核心不是继续补全，而是把机器的完备性压缩成我们真正理解、愿意沟通、能够负责的判断。</p>
+</div>
+
+<h2><span class="sec-num">附录</span>推荐的“一页式人类工作”模板</h2>
+
+<p>当 AI 已经提供了大量背景材料后，面向同事、老板或决策者的最终人类输出，可以强制压缩为以下结构：</p>
+
+<div class="deflist">
+  <div class="dl-row"><div class="dl-k">结论</div><div class="dl-v">一句话说清楚你的判断。</div></div>
+  <div class="dl-row"><div class="dl-k">依据</div><div class="dl-v">最多 3 个真正改变结论的事实或证据。</div></div>
+  <div class="dl-row"><div class="dl-k">不确定性</div><div class="dl-v">最多 2 个最可能推翻判断的因素。</div></div>
+  <div class="dl-row"><div class="dl-k">行动</div><div class="dl-v">明确下一步；需要谁决定什么。</div></div>
+  <div class="dl-row"><div class="dl-k">附件</div><div class="dl-v">AI 长报告、原始数据、完整分析作为按需材料，不占主沟通带宽。</div></div>
+</div>
+
+<div class="cta-box">
+  <p><strong>想看原始报告？</strong></p>
+  <a class="btn" href="epistemic_scarcity_report_zh.pdf" target="_blank">下载报告 PDF（中文）&rarr;</a>
+  <span class="cta-sub">8 页 &middot; 2026 年 9 月</span>
+</div>
+
+<h2><span class="sec-num">参考资料</span>References</h2>
+<ul class="refs">
+  <li><span class="rn">[1]</span>Terence Tao, <em>“A Severe Misalignment of AI in Mathematics”</em>, 11 Sep 2026. <a href="https://terrytao.wordpress.com/2026/09/11/a-severe-misalignment-of-ai-in-mathematics/" target="_blank" rel="noopener">terrytao.wordpress.com</a></li>
+  <li><span class="rn">[2]</span>25 Fields Medalists, <em>“The goals of the AI companies and the goals of the mathematical community are severely misaligned”</em>, Le Monde, 11 Sep 2026. <a href="https://www.lemonde.fr/en/opinion/article/2026/09/11/25-fields-medalists-warn-the-goals-of-the-ai-companies-and-the-goals-of-the-mathematical-community-are-severely-misaligned_6757433_23.html" target="_blank" rel="noopener">lemonde.fr</a></li>
+  <li><span class="rn">[3]</span>Axios, <em>“AI is changing math”</em>, 8 Sep 2026. 报道了近期 AI 数学研究能力跃升，以及 Tao 关于数学从 proof scarcity 走向 proof abundance 的判断。 <a href="https://www.axios.com/2026/09/08/ai-math-anthropic-openai-google" target="_blank" rel="noopener">axios.com</a></li>
+</ul>
+<p class="refs-note">说明：本文中的“AI 完备性税”“认知压缩”等术语用于概括本报告提出的分析框架，并非上述公开声明中的原始术语。</p>
+
+</div>
+
+</div>
+
+<footer>
+  <div class="container" style="padding-top:0; padding-bottom:0;">
+    <p>&copy; 2026 Deli Chen &middot; <a href="index.html">Homepage</a></p>
+  </div>
+</footer>
+
+<script>
+function switchLang(lang) {
+  document.querySelectorAll('.lang-en, .lang-zh').forEach(function (el) { el.classList.remove('active'); });
+  document.querySelectorAll('.lang-' + lang).forEach(function (el) { el.classList.add('active'); });
+  document.querySelectorAll('.lang-btn').forEach(function (btn) { btn.classList.toggle('active', btn.getAttribute('data-lang') === lang); });
+  document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+  if (history.replaceState) { history.replaceState(null, '', '#' + lang); }
+}
+(function () {
+  var h = (location.hash || '').replace('#', '');
+  var lang = (h === 'zh' || h === 'en') ? h
+    : ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  switchLang(lang);
+})();
+</script>
+
+</body>
+</html>
