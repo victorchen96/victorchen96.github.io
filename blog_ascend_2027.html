@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>昇腾与 DeepSeek：中国 AI 全栈的结构性转折 — Deli Chen</title>
+<meta name="description" content="昇腾 950/960 与 DeepSeek 的全栈分析：比较优势、HBM 瓶颈、互联拓扑、产业闭环与 2027 年三情景推演。">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0c0f; --surface: #16161a; --surface-2: #1e1e24;
+  --text: #e8e8ed; --text-dim: #94949e; --accent: #4fc3f7;
+  --accent-warm: #ff8a65; --accent-green: #66bb6a; --accent-gold: #ffd54f;
+  --accent-red: #ef5350;
+  --border: #2a2a32; --glow: rgba(79, 195, 247, 0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.85; min-height: 100vh; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+a:hover { opacity: 0.8; }
+
+.container { max-width: 760px; margin: 0 auto; padding: 60px 32px 80px; }
+
+.blog-header { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.blog-back { font-size: 0.85em; color: var(--text-dim); margin-bottom: 24px; display: inline-block; }
+.blog-back:hover { color: var(--accent); }
+.blog-kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.72em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.blog-title { font-size: 2.3em; font-weight: 700; line-height: 1.25; margin-bottom: 14px; letter-spacing: -0.02em; }
+.blog-subtitle { font-size: 1.08em; color: var(--text-dim); margin-bottom: 18px; line-height: 1.6; }
+.blog-meta { font-size: 0.85em; color: var(--text-dim); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.blog-meta span + span::before { content: '\00B7'; margin-right: 12px; color: var(--border); }
+
+.lang-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-left: auto; flex-shrink: 0; }
+.lang-btn {
+  padding: 5px 14px; font-size: 0.82em; cursor: pointer; transition: all 0.2s;
+  background: transparent; color: var(--text-dim); border: none; font-family: inherit;
+}
+.lang-btn.active { background: var(--accent); color: #000; font-weight: 600; }
+.lang-btn:hover:not(.active) { color: var(--text); }
+
+.blog-content { font-size: 1.02em; }
+.blog-content h2 {
+  font-size: 1.32em; font-weight: 700; margin: 52px 0 18px; line-height: 1.4;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.blog-content h2 .sec-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7em; font-weight: 700;
+  color: var(--accent); letter-spacing: 0.08em; display: block; margin-bottom: 4px;
+}
+.blog-content h3 { font-size: 1.02em; font-weight: 700; margin: 28px 0 12px; color: var(--accent); }
+.blog-content p { margin-bottom: 16px; }
+.blog-content ul, .blog-content ol { margin-bottom: 16px; padding-left: 24px; }
+.blog-content .stack, .blog-content .mech, .blog-content .refs { padding-left: 0; }
+.blog-content li { margin-bottom: 8px; }
+.blog-content strong { color: var(--text); }
+.blog-content em { color: var(--text); }
+.blog-content code {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.88em;
+  background: var(--surface-2); padding: 2px 6px; border-radius: 4px;
+}
+
+.disclaimer { font-size: 0.82rem; color: #8b949e; padding: 0.6rem 1rem; border-left: 3px solid #2a2a32; margin: 1rem 0 1.6rem; }
+
+/* Epigraph */
+.epigraph {
+  margin: 8px 0 36px; padding: 26px 30px; text-align: center;
+  background: linear-gradient(135deg, rgba(79,195,247,0.07), rgba(255,213,79,0.04));
+  border: 1px solid var(--border); border-radius: 12px; position: relative;
+}
+.epigraph::before {
+  content: '\201C'; position: absolute; top: -6px; left: 18px; font-size: 3.6em; line-height: 1;
+  color: var(--accent); opacity: 0.35; font-family: Georgia, serif;
+}
+.epigraph p { font-size: 1.08em; line-height: 1.75; margin: 0; color: var(--text); }
+.epigraph p + p { margin-top: 12px; color: var(--text-dim); font-size: 0.98em; }
+.epigraph.closing { margin: 40px 0 8px; }
+.epigraph.closing p { font-weight: 500; }
+.epigraph.closing p + p { font-weight: 400; }
+
+/* Judgment grid */
+.judgment-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0 8px; }
+.judgment-card {
+  padding: 18px 20px 16px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; position: relative; overflow: hidden; transition: border-color 0.2s;
+}
+.judgment-card:hover { border-color: var(--accent); }
+.judgment-card .jc-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 2.1em; font-weight: 700; line-height: 1;
+  color: var(--accent); opacity: 0.22; position: absolute; right: 14px; top: 10px;
+}
+.judgment-card .jc-title { font-weight: 700; margin-bottom: 6px; color: var(--text); font-size: 0.98em; padding-right: 36px; }
+.judgment-card .jc-body { font-size: 0.86em; color: var(--text-dim); line-height: 1.65; }
+
+/* Formula callout */
+.formula {
+  margin: 24px 0; padding: 18px 22px; text-align: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.92em; line-height: 1.9; color: var(--text);
+}
+.formula .op { color: var(--accent); }
+.formula .neg { color: var(--accent-warm); }
+.formula .hl { color: var(--accent-gold); font-weight: 700; }
+.formula .dim { color: var(--text-dim); }
+.formula.split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; overflow: hidden; }
+.formula.split > div { padding: 16px 18px; }
+.formula.split > div + div { border-left: 1px solid var(--border); }
+.formula.split .who { display: block; font-size: 0.72em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; }
+.formula .arrow-chain { font-size: 1.05em; font-weight: 700; letter-spacing: 0.02em; }
+
+/* Verification stack */
+.stack { list-style: none; padding: 0; margin: 20px 0 8px; counter-reset: st; position: relative; }
+.stack li {
+  counter-increment: st; position: relative; padding: 12px 16px 12px 58px; margin: 0 0 8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 0.95em;
+}
+.stack li::before {
+  content: counter(st, decimal-leading-zero); position: absolute; left: 16px; top: 12px;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--accent); font-size: 0.9em;
+}
+.stack li.human { border-color: rgba(255,213,79,0.4); background: linear-gradient(135deg, rgba(255,213,79,0.05), var(--surface)); }
+.stack li.human::before { color: var(--accent-gold); }
+.stack li .st-tag { float: right; font-family: 'JetBrains Mono', monospace; font-size: 0.72em; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-left: 12px; }
+
+/* Comparison table */
+.comparison-table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 0.88em; }
+.comparison-table th {
+  background: var(--surface-2); padding: 10px 12px; text-align: left;
+  border-bottom: 2px solid var(--accent); font-weight: 600; font-size: 0.82em;
+  text-transform: uppercase; letter-spacing: 0.03em;
+}
+.comparison-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.comparison-table td:first-child { color: var(--text-dim); font-weight: 600; white-space: nowrap; }
+.comparison-table tr:hover td { background: var(--surface); }
+
+/* Tax grid */
+.tax-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0 8px; }
+.tax-card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; border-top: 3px solid var(--accent-warm); }
+.tax-card .tc-title { font-weight: 700; font-size: 0.95em; margin-bottom: 4px; }
+.tax-card .tc-body { font-size: 0.85em; color: var(--text-dim); line-height: 1.6; }
+
+/* Definition list (compression output) */
+.deflist { margin: 18px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.deflist .dl-row { display: grid; grid-template-columns: 120px 1fr; }
+.deflist .dl-row + .dl-row { border-top: 1px solid var(--border); }
+.deflist .dl-k { padding: 12px 16px; background: var(--surface-2); font-weight: 700; color: var(--accent); font-size: 0.92em; }
+.deflist .dl-v { padding: 12px 16px; font-size: 0.92em; color: var(--text); background: var(--surface); }
+
+/* Mechanism list */
+.mech { list-style: none; padding: 0; margin: 20px 0; counter-reset: mc; }
+.mech li { counter-increment: mc; padding: 14px 0 14px 44px; position: relative; border-bottom: 1px solid var(--border); margin: 0; }
+.mech li:last-child { border-bottom: none; }
+.mech li::before {
+  content: counter(mc); position: absolute; left: 0; top: 14px; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--glow); border: 1px solid var(--accent); color: var(--accent);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.8em; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.mech .m-title { font-weight: 700; display: block; margin-bottom: 3px; }
+.mech .m-body { font-size: 0.9em; color: var(--text-dim); line-height: 1.65; }
+
+.note-box {
+  margin: 24px 0; padding: 16px 20px; background: var(--surface);
+  border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+}
+.note-box.warn { border-left-color: var(--accent-warm); }
+.note-box .nb-title { font-weight: 700; margin-bottom: 6px; color: var(--text); }
+.note-box .nb-body { font-size: 0.9em; color: var(--text-dim); line-height: 1.65; }
+
+.cta-box {
+  margin: 36px 0 8px; padding: 20px 24px; background: linear-gradient(135deg, rgba(79,195,247,0.05), var(--surface));
+  border: 1px solid var(--accent); border-radius: 10px; text-align: center;
+}
+.cta-box p { margin: 0; }
+.cta-box a.btn {
+  display: inline-block; margin-top: 12px; padding: 10px 24px;
+  background: var(--accent); color: #000; border-radius: 6px;
+  font-weight: 600; font-size: 0.92em;
+}
+.cta-box .cta-sub { display: block; margin-top: 10px; font-size: 0.8em; color: var(--text-dim); }
+
+.refs { font-size: 0.85em; color: var(--text-dim); padding-left: 0; list-style: none; }
+.refs li { margin-bottom: 10px; padding-left: 30px; position: relative; word-break: break-word; }
+.refs li .rn { position: absolute; left: 0; font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+.refs-note { font-size: 0.82em; color: var(--text-dim); margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+
+.lang-en, .lang-zh { display: none; }
+.lang-en.active, .lang-zh.active { display: block; }
+
+footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); font-size: 0.82em; }
+
+@media (max-width: 640px) {
+  .container { padding: 40px 20px 60px; }
+  .blog-title { font-size: 1.65em; }
+  .judgment-grid, .tax-grid { grid-template-columns: 1fr; }
+  .formula.split { grid-template-columns: 1fr; }
+  .formula.split > div + div { border-left: none; border-top: 1px solid var(--border); }
+  .deflist .dl-row { grid-template-columns: 90px 1fr; }
+  .comparison-table { font-size: 0.8em; }
+  .comparison-table td:first-child { white-space: normal; }
+}
+
+/* ====== report components ====== */
+.blog-content h4 { font-size:0.98em; font-weight:700; margin:22px 0 10px; color:var(--text); }
+.blog-content p { text-align:justify; }
+.rtable { width:100%; border-collapse:collapse; margin:20px 0; font-size:0.84em; }
+.rtable caption { text-align:left; font-size:0.78em; color:var(--text-dim); padding-bottom:8px; letter-spacing:0.02em; }
+.rtable th { background:var(--surface-2); padding:9px 10px; border-bottom:2px solid var(--accent); font-weight:600; font-size:0.92em; }
+.rtable td { padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+.rtable tr:hover td { background:var(--surface); }
+.rtable td.n, .rtable th.n { text-align:right; font-variant-numeric:tabular-nums; }
+.rtable td.c, .rtable th.c { text-align:center; }
+.hi { color:var(--accent); font-weight:700; }
+.warn { color:var(--accent-warm); font-weight:700; }
+.ok { color:var(--accent-green); font-weight:700; }
+.callout { margin:22px 0; padding:16px 20px; background:var(--surface); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; }
+.callout.warn { border-left-color:var(--accent-warm); }
+.callout.ok { border-left-color:var(--accent-green); }
+.callout.amber { border-left-color:var(--accent-gold); }
+.callout .tag { display:block; font-family:'JetBrains Mono',monospace; font-size:0.7em; letter-spacing:0.14em; color:var(--text-dim); margin-bottom:6px; }
+.callout p { margin:0; font-size:0.92em; color:var(--text-dim); }
+.callout p + p { margin-top:8px; }
+.verdict { margin:28px 0; padding:22px 24px; background:linear-gradient(135deg, rgba(79,195,247,0.08), var(--surface)); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:10px; font-size:0.95em; line-height:1.8; }
+.verdict .tag { display:block; font-family:'JetBrains Mono',monospace; font-size:0.68em; letter-spacing:0.2em; color:var(--accent); margin-bottom:8px; }
+.verdict b { color:var(--text); }
+.kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0; }
+.kpi > div { background:var(--surface); border:1px solid var(--border); border-top:2px solid var(--accent); border-radius:8px; padding:14px; }
+.kpi .v { font-family:'JetBrains Mono',monospace; font-size:1.45em; font-weight:700; color:var(--accent); line-height:1.2; }
+.kpi .l { font-size:0.78em; color:var(--text-dim); margin-top:6px; line-height:1.55; }
+.kpi .u { font-size:0.7em; color:var(--text); }
+.src { font-size:0.78em; color:var(--text-dim); margin:-6px 0 20px; line-height:1.6; }
+.note { font-size:0.78em; color:var(--text-dim); border-top:1px dashed var(--border); padding-top:10px; margin-top:14px; line-height:1.6; }
+.lead { font-size:1.02em; color:var(--text-dim); }
+.divider { text-align:center; color:var(--border); letter-spacing:0.6em; margin:34px 0; }
+.dl-row-top { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+.dl-btn { display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border:1px solid var(--accent); border-radius:8px; font-size:0.84em; color:var(--accent); }
+.dl-btn:hover { background:var(--glow); }
+@media (max-width:640px) {
+  .kpi { grid-template-columns:repeat(2,1fr); }
+  .rtable { font-size:0.78em; }
+  .blog-content p { text-align:left; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+
+<div class="blog-header">
+  <a href="index.html" class="blog-back">&larr; 返回首页 / Back to Homepage</a>
+  <div class="blog-kicker">Industry Report &middot; 全栈产业研究</div>
+  <h1 class="blog-title">昇腾与 DeepSeek：中国 AI 全栈的结构性转折</h1>
+  <p class="blog-subtitle">现有形势分析与 2027 年展望 —— 技术层 &middot; 产业层 &middot; 政策层</p>
+  <div class="blog-meta">
+    <span>陈德里</span>
+    <span>2026 年 12 月 3 日</span>
+    <span>约 40 分钟</span>
+    <span>21 页 PDF</span>
+  </div>
+  <div class="dl-row-top">
+    <a class="dl-btn" href="ascend_2027_report_zh.pdf" target="_blank">&#11015; 下载完整报告 PDF（21 页 / 3.6 MB）</a>
+    <a class="dl-btn" href="#00" >开始阅读</a>
+  </div>
+  <p class="disclaimer">本报告为技术与产业分析，基于公开信息与结构化推演编制，部分数据为第三方机构测算或媒体转述，已在正文标注。情景概率为主观赋值，不是统计预测。<strong>不构成任何投资建议。</strong>文中涉及的上市公司仅作为产业链环节举例，未做基本面与估值评估。</p>
+</div>
+
+
+<div class="blog-content">
+<!-- ============ 摘要 ============ -->
+<div class="chapter summary-page">
+  <h2 id="00"><span class="sec-num">CHAPTER 00 &middot; Executive Summary</span>摘要：十条核心判断</h2>
+
+  <p class="lead">2026 年 12 月初，DeepSeek 公布昇腾 950DT 上的生产级推理数据：单卡 decode 吞吐从 2469 tok/s 提升至约 6800 tok/s，提升 2.75 倍，而每用户速度几乎不变（5 ms → 4.7 ms TPOT）。这一数字把此前“昇腾大约等于四分之一张 Blackwell”的判断推翻，也把一条更长的因果链暴露出来：<strong>当算力被锁死，架构会向“内存与互连富集”演化，而这种演化在宽 EP 的 MoE 推理上具有比较优势。</strong></p>
+
+  <h3>0.1　技术层</h3>
+  <ol class="tight">
+    <li><b>绝对落后，相对富集。</b>950DT 的 FP8 峰值约为 GB200 的 17%，HBM 带宽为 50%，单向互连为 44.4%；但换算成“每单位算力的带宽 / 互连 / 容量”，分别是 GB200 的 <span class="hi">2.9× / 2.6× / 4.3×</span>。</li>
+    <li><b>赢在配比，不赢在性能。</b>在带宽受限的 MoE decode 上，950DT 可达 GB200 单卡吞吐的约 30%；但在算力受限的 prefill 与训练上，它仍只有约三分之一。</li>
+    <li><b>硬件额度需要软件兑现。</b>9 月底的糟糕数据与 11 月 28 日的优化之间，隔的不是新芯片，是 EP32→EP64 与 combine 的实现。同一批卡，2.75 倍。</li>
+    <li><b>真正的护城河是域大小。</b>8 卡 → 128 卡全对等域 → 1024 卡 SuperPoD → 4096 卡 SuperCluster。128 卡刚好装下 EP64 并留一倍余量，这是宽 EP 的物理前提。</li>
+    <li><b>HBM 是最脆的一环。</b>制程是斜坡，HBM 是台阶。长鑫 HBM3E 良率 20–30%，而三巨头已在 HBM4 上打价格战。</li>
+  </ol>
+
+  <h3>0.2　产业层</h3>
+  <ol class="tight" start="6">
+    <li><b>纵向整合、横向分家。</b>昇腾与 DeepSeek 构成“Google TPU 模式的跨公司版本”：华为造底板，DeepSeek 写驱动并定义负载形状。它不是联盟，是制裁逼出的共生。</li>
+    <li><b>资本已成闭环。</b>两轮融资约 1500 亿元，投后估值约 6155 亿元；<b>长鑫与中芯出现在股东名单中</b>——供应商用股权绑定客户，“公益”获得了“对价”。</li>
+    <li><b>瓶颈后移。</b>约束已从“逻辑制程”转移到“HBM + 先进封装 + 电力”。乌兰察布 1 GW / 16 万张 950DT 的布局，本质是买“可得的电”，而非“便宜的电”。</li>
+  </ol>
+
+  <h3>0.3　政策层</h3>
+  <ol class="tight" start="9">
+    <li><b>能造需求，造不出良率。</b>举国体制擅长资本、需求与协调，不擅长单点深科技的良率与工艺诀窍。历史证据：高铁、面板、光伏成功；大飞机发动机、EDA、光刻机反复。</li>
+    <li><b>从“不可能”到“又贵又晚”。</b>2027 年最可能的结果不是追平，而是把“中国训不出前沿模型”这个判断，改写成“中国能训，但更贵、更晚”。<b>“不可能”是最强的护城河，“又贵又晚”是弱的。</b></li>
+  </ol>
+
+  <div class="verdict">
+    <span class="tag">CORE THESIS</span>
+    昇腾的问题从来不是硬件，而是<b>软件兑现与产能约束</b>；DeepSeek 的问题从来不是模型，而是<b>算力规模与训练闭环</b>。两者的结合，把中国 AI 的约束条件从“买不到”改写为“造得出但造不快”。<b>这不是胜利，是把牌桌保留了下来。</b>
+  </div>
+
+  <div class="note">
+    数据口径说明：本报告中的“GB200”对比基准采用原文口径（FP8 约 6 PFLOPS、HBM 8 TB/s、NVLink 5 双向 1.8 TB/s、HBM 192 GB），该口径下 950DT 的 FP8 约为其 17%，与公开报道一致。若改用其他口径（如按 B200 单 die 4.5 PFLOPS），比例会变化，但“相对富集”的结论不变。
+  </div>
+</div>
+
+<!-- ============ 第一章 ============ -->
+<div class="chapter">
+  <h2><span class="sec-num">CHAPTER 01 &middot; Technology Layer — Comparative, Not Absolute</span>技术层：比较优势而非绝对优势</h2>
+
+  <p class="lead">把昇腾 950 与 GB200 逐项对比，会得到一张“全线落后”的表。但这张表用的是绝对坐标。真正决定利用率的不是任何单项，而是<strong>各项资源之间的配比</strong>——这正是比较优势的语法：不是谁更强，而是谁的机会成本更低。</p>
+
+  <h3>1.1　事实基线：950 / 960 / 970 规格</h3>
+
+  <table class="rtable">
+    <caption>表 1-1　昇腾路线图关键规格（厂商口径，部分为媒体转述）</caption>
+    <thead>
+      <tr><th>项目</th><th class="n">950PR</th><th class="n">950DT</th><th class="n">960DT</th><th class="n">970（2028）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>上市</td><td class="n">2026 Q1</td><td class="n">2026 Q4</td><td class="n"><b>2027 Q1</b></td><td class="n">2028</td></tr>
+      <tr><td>微架构</td><td class="n" colspan="2">SIMD / SIMT</td><td class="n">SIMD / SIMT</td><td class="n">SIMD / SIMT</td></tr>
+      <tr><td>FP8（PFLOPS）</td><td class="n">0.92</td><td class="n">1.03</td><td class="n hi">2.0</td><td class="n">3.6–4.0</td></tr>
+      <tr><td>MXFP4（PFLOPS）</td><td class="n">1.78–2.0</td><td class="n">2.01</td><td class="n hi">4.0</td><td class="n">8–14</td></tr>
+      <tr><td>HBM 容量</td><td class="n">128 GB</td><td class="n">144 GB</td><td class="n hi">288 GB</td><td class="n">288 GB</td></tr>
+      <tr><td>HBM 带宽</td><td class="n">1.6 TB/s</td><td class="n">4 TB/s</td><td class="n hi">9.6 TB/s</td><td class="n">14.4 TB/s</td></tr>
+      <tr><td>互连带宽</td><td class="n">2.0 TB/s</td><td class="n">2.0 TB/s</td><td class="n">2.2 TB/s</td><td class="n">4.0–4.4 TB/s</td></tr>
+      <tr><td>超节点规模</td><td class="n" colspan="2">1024 卡</td><td class="n hi">4096 卡</td><td class="n">—</td></tr>
+      <tr><td>HBM 型号</td><td class="n">HiBL 1.0</td><td class="n">HiZQ 2.0</td><td class="n">自研（超宽接口）</td><td class="n">—</td></tr>
+    </tbody>
+  </table>
+  <div class="src">来源：华为全联接大会 2025 / 2026、CANN 950 平台规格卡、TrendForce、路透与彭博转述。970 的 FP4 在不同来源间存在 8 与 14 PFLOPS 两种口径。</div>
+
+  <p>这张表最值得注意的不是数字，而是<strong>两条曲线的斜率不同</strong>：从 950DT 到 960DT，算力翻倍（×1.93），HBM 带宽涨得更多（×2.4），互连几乎不动（×1.1）。这意味着 960 正在从“互连富集型”转向“均衡型”，为训练而非推理准备。</p>
+
+  <h3>1.2　三组比值：把“落后”换算成“富集”</h3>
+
+  <p>把每一项资源除以算力，就得到“每单位算力能分到多少”。这个比值才决定负载能不能被喂饱。</p>
+
+  <table class="rtable">
+    <caption>表 1-2　资源/算力比（FP8 口径）</caption>
+    <thead>
+      <tr><th>比值</th><th class="n">950DT</th><th class="n">GB200（原文口径 6 PFLOPS）</th><th class="n">倍数</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>HBM 带宽 / 算力（TB/s per PFLOPS）</td><td class="n">3.87</td><td class="n">1.33</td><td class="n hi">2.9×</td></tr>
+      <tr><td>互连带宽 / 算力（TB/s per PFLOPS）</td><td class="n">0.77</td><td class="n">0.30</td><td class="n hi">2.6×</td></tr>
+      <tr><td>HBM 容量 / 算力（GB per PFLOPS）</td><td class="n">139</td><td class="n">32</td><td class="n hi">4.3×</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <span class="tag">关键读法</span>
+    <p>“2.6 倍互连优势”不是“带宽富余”，而是<strong>分子除以分母</strong>：44.4% ÷ 17% ≈ 2.6。它是<strong>平衡（balance）</strong>，不是<strong>容量（capacity）</strong>。绝对带宽上华为仍是落后方。但在 MoE decode 这个“每 FLOP 要搬多少字节”的负载上，<strong>配比比绝对量更重要</strong>。</p>
+  </div>
+
+  <p>这解释了那个看似矛盾的现象：一台“全线落后”的机器，能在特定负载上做到对手 30% 的吞吐。不是因为它更强，而是因为那个负载<strong>恰好不用它最弱的那项资源</strong>。</p>
+
+  <h3>1.3　互联拓扑：8 → 128 → 1024 → 4096</h3>
+
+  <p>昇腾的 scale-up 不是“一个越来越大的对等域”，而是<strong>分层拼接</strong>。理解这一点，才能理解 EP 宽度为什么停在 64。</p>
+
+  <table class="rtable">
+    <caption>表 1-3　昇腾 950 / 960 的互联层级</caption>
+    <thead>
+      <tr><th>层级</th><th class="n">规模</th><th>拓扑</th><th>介质</th><th>特征</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>服务器</td><td class="n">8 卡</td><td>机内 UB</td><td>铜</td><td>最低延迟</td></tr>
+      <tr><td><b>UBL128 超节点</b></td><td class="n hi">128 卡</td><td><b>一层 SW，16 服务器 × 8 卡，全对等</b></td><td>铜 / 短距光</td><td>延迟均匀，all-to-all 便宜</td></tr>
+      <tr><td>SuperPoD</td><td class="n">1024 卡</td><td>L1 / L2 Clos</td><td>光</td><td>跳数增加，需收敛</td></tr>
+      <tr><td>SuperCluster（960E）</td><td class="n hi">4096 卡</td><td>多级 Clos</td><td>全光</td><td>跨域通信昂贵</td></tr>
+      <tr><td>满配形态</td><td class="n">128 计算柜 + 32 通信柜</td><td>全光互联</td><td>光</td><td>Atlas 950 SuperPoD</td></tr>
+    </tbody>
+  </table>
+
+  <p>设计铁律只有一条：<strong>把最频繁的通信锁在 128 卡以内。</strong></p>
+  <ul class="tight">
+    <li>EP64 只需要 <b>64 卡</b>，完全落在 128 卡域内 → 不碰昂贵的跨域链路；</li>
+    <li>若 EP 开到 256，就必须跨域，通信成本立刻上一个台阶；</li>
+    <li>4096 卡的意义不是“一个更大的作业”，而是“<b>更多并行的作业</b>”。</li>
+  </ul>
+
+  <div class="callout amber">
+    <span class="tag">易被误读</span>
+    <p>4096 卡不是 4096 张卡两两对等。它是 <strong>32 个 128 卡全对等域 × 4 个 1024 卡 POD</strong>，用多级 Clos 光网络拼起来。真正的架构指标不是“总卡数”，而是<strong>“域大小 × 域内带宽”</strong>。</p>
+  </div>
+
+  <h3>1.4　精度格式：MXFP4 与 NVFP4 的生态鸿沟</h3>
+
+  <p>昇腾 950 全系原生支持 FP4，包含 <b>MXFP4</b>（OCP 标准）与自研 <b>HiF4</b>。但“支持 FP4”与“能跑主流 FP4 模型”是两件事。</p>
+
+  <table class="rtable">
+    <caption>表 1-4　两种 FP4 格式的差异</caption>
+    <thead>
+      <tr><th></th><th>NVIDIA NVFP4</th><th>华为 MXFP4 / HiF4</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>元素类型</td><td>E2M1</td><td>E2M1</td></tr>
+      <tr><td>缩放块大小</td><td class="hi">16 元素</td><td class="hi">32 元素</td></tr>
+      <tr><td>块缩放精度</td><td>FP8（E4M3）</td><td>E8M0（仅指数）</td></tr>
+      <tr><td>额外缩放</td><td>每张量 FP32</td><td>—</td></tr>
+      <tr><td>生态</td><td>TensorRT-LLM 成熟</td><td>CANN 自建中</td></tr>
+    </tbody>
+  </table>
+
+  <p>元素位宽相同，块大小与缩放精度不同，导致<strong>量化 recipe、checkpoint、kernel 都无法直接复用</strong>。“硬件支持”成立，“生态可用”仍待验证。</p>
+
+  <h3>1.5　HBM：整条链最脆的一环</h3>
+
+  <p>如果只能指出一个可能让整套推演崩塌的环节，那就是 HBM。</p>
+
+  <table class="rtable">
+    <caption>表 1-5　五方 HBM 能力对比</caption>
+    <thead>
+      <tr><th></th><th>SK 海力士</th><th>三星</th><th>美光</th><th>长鑫</th><th>华为</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>DRAM 制程</td><td class="hi">1c</td><td class="hi">1c</td><td>1γ + EUV</td><td>1x–1z</td><td>fabless</td></tr>
+      <tr><td>HBM 世代</td><td>HBM4 量产</td><td>HBM4 领先出货</td><td>HBM4 爬坡</td><td>HBM3 量产<br>HBM3E 2026 末</td><td>设计 HiBL / HiZQ</td></tr>
+      <tr><td>良率</td><td>HBM3E ~70%</td><td>HBM4 ~80%</td><td>—</td><td class="warn">20–30%</td><td>取决于代工</td></tr>
+      <tr><td>HBM 月产能</td><td>~175k</td><td>150–200k</td><td>~50k → 100k</td><td>HBM3 线 60k</td><td>0</td></tr>
+      <tr><td>相对位置</td><td>基准</td><td>≈ 0</td><td>≈ 0.5 代</td><td class="warn">1.5–2 代</td><td class="warn">1.5–2 代</td></tr>
+    </tbody>
+  </table>
+
+  <p>华为的做法最能说明约束在哪：<strong>把 HBM 拆成两档</strong>——HiBL 1.0（128 GB / 1.6 TB/s，低成本，配 950PR 做 prefill 与推荐）、HiZQ 2.0（144 GB / 4 TB/s，高带宽，配 950DT 做 decode 与训练）。</p>
+
+  <div class="callout warn">
+    <span class="tag">参数即体检报告</span>
+    <p>4 TB/s 的带宽做到了 GB200 的一半，但容量只给到 144 GB（GB200 的 75%）。<strong>这说明“容量（die 密度）是硬约束，带宽（堆叠与 I/O）是可发力方向”。</strong>华为把研发资源全押在“数据出去的门”上，因为那是它能控制的；单 die 容量取决于 DRAM 制程，那它控制不了。</p>
+  </div>
+
+  <p>960DT 的 9.6 TB/s 与 288 GB 是一次跃升——<b>高于 B300 的 8 TB/s</b>，也是国产 HBM 首次在带宽上超过同期英伟达产品。但要注意对标对象：9.6 TB/s 超过的是 2025–26 产品，而 960DT 在 2027 Q1 要面对的是 Rubin（HBM4），<strong>对 Rubin 仍落后约 25–35%</strong>。</p>
+
+  <h3>1.6　制程与“韬定律”：用架构换密度</h3>
+
+  <table class="rtable">
+    <caption>表 1-6　台积电与中芯的差距</caption>
+    <thead>
+      <tr><th></th><th>台积电</th><th>中芯国际</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>最先进量产</td><td class="hi">N2（2nm，GAA），2025</td><td>N+3（5nm 级，FinFET），2026</td></tr>
+      <tr><td>上一代</td><td>N3，2022</td><td>N+2（7nm 级），2023</td></tr>
+      <tr><td>光刻</td><td>EUV（自 N7+）</td><td class="warn">DUV 多重曝光</td></tr>
+      <tr><td>器件结构</td><td>GAA 纳米片</td><td>FinFET</td></tr>
+      <tr><td>密度</td><td>~224 MTr/mm²（N3P）</td><td>~113 MTr/mm²</td></tr>
+      <tr><td>良率</td><td>80–90%+</td><td class="warn">~30%</td></tr>
+      <tr><td>先进产能</td><td>百万片/月量级</td><td>~1 万片/月</td></tr>
+    </tbody>
+  </table>
+
+  <p>差距约 <b>3 个节点 / 5–6 年 / 一代器件结构</b>。华为的应对不是继续追节点，而是 2026 年 5 月在 ISCAS 提出的“韬（τ）定律”：<strong>把度量从“几何缩微”换成“时间缩微”</strong>，用逻辑折叠、3D 堆叠与全栈协同，在旧制程上做出等效密度。</p>
+
+  <table class="rtable">
+    <caption>表 1-7　四个概念的分工</caption>
+    <thead>
+      <tr><th>概念</th><th>角色</th><th>解决的问题</th><th>关键证据</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>N+3</b></td><td>地基</td><td>有没有 5nm 级晶体管</td><td>113 MTr/mm²</td></tr>
+      <tr><td><b>3D 堆叠</b></td><td>工具</td><td>能不能把两层连起来</td><td>混合键合 9 → 3 → 1 μm</td></tr>
+      <tr><td><b>逻辑折叠</b></td><td>方法</td><td>旧制程怎么拿到新密度与低延迟</td><td>麒麟 9050 Pro：155 → 238 MTr/mm²</td></tr>
+      <tr><td><b>NPO</b></td><td>卸载</td><td>怎么把 I/O 搬出昂贵制程</td><td>960 首发</td></tr>
+    </tbody>
+  </table>
+
+  <p>四者合起来的效果：<strong>N+3 只有 N3P 一半密度 → 逻辑折叠补回 → 3D 堆叠造出来 → NPO 再省一块面积 → 等效到 N3 级，而每一块都不是靠“制程进步”拿到的。</strong></p>
+
+  <h3>1.7　EUV：有原型，无量产</h3>
+
+  <div class="kpi">
+    <div><div class="v">2026</div><div class="l">深圳原型机点亮，可产生 EUV 光，<b>尚未产出芯片</b></div></div>
+    <div><div class="v">2028</div><div class="l">北京目标：用国产 EUV 做出可用芯片</div></div>
+    <div><div class="v">2030</div><div class="l">接近项目人士与黄仁勋的“更现实”时点</div></div>
+    <div><div class="v">10 年</div><div class="l">瑞银判断：EUV 十年内恐难形成量产能力</div></div>
+  </div>
+
+  <p>最硬的卡点不是光源，是<b>光学</b>：ASML 的投影物镜来自蔡司，40 多层原子级镀膜、面形误差小于 0.1 nm。中国在复现这套系统上“一直很吃力”。而 EUV 本身不是一次物理突破，是上万项工程细节各自达到工业级精度，外加一条三十年的供应链。</p>
+
+  <p>其战略含义是：<strong>2026–2030 这段窗口，中国必须用 DUV + 系统级创新硬撑。</strong>这正是“用架构换制程”的由来，也是昇腾规格之所以长成那样的根本原因。</p>
+
+  <h3>1.8　软件栈：2.75 倍的真相</h3>
+
+  <p>时间线本身就是论证：</p>
+  <table class="rtable">
+    <caption>表 1-8　同批硬件的三次测量</caption>
+    <thead>
+      <tr><th>时点</th><th>事件</th><th>结果</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2026-09-30</td><td>华为数据，声称 kernel 接近最优</td><td class="warn">差，反推约 1:9（不如“1 Blackwell = 4 Ascend”）</td></tr>
+      <tr><td>2026-10-20</td><td>DeepInfer 发布</td><td>“kernel 已达硬件极限，但 larger EP sizes and combine 仍在优化”</td></tr>
+      <tr><td>2026-11-28</td><td>GitHub 优化落地（EP64 + combine）</td><td>—</td></tr>
+      <tr><td>2026-12-01</td><td>线上数据公布</td><td class="ok">2469 → ~6800 tok/s/card（2.75×），TPOT 5 → 4.7 ms</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout ok">
+    <span class="tag">关键校正</span>
+    <p>这 2.75 倍是<strong>在精度完全不变的前提下</strong>拿到的——基线模型本身已经是 MXFP4 专家的 V4.1-Flash。所以它是<strong>纯互连收益</strong>，不是“换了更低的精度”。这与“FP4 让吞吐翻倍”是两条正交的轴，可以叠加。</p>
+  </div>
+
+  <p>而且它证明了那条最重要的产业规律：<strong>硬件优势不会自动变现，需要协同设计来兑现。</strong>2.6 倍的带宽/算力比是“潜在额度”，EP64 与 combine 是“兑现动作”。没有后者，前者等于不存在。</p>
+
+  <div class="verdict">
+    <span class="tag">CHAPTER VERDICT</span>
+    技术层的结论只有一句：<b>昇腾不是“更差的 GB200”，而是“另一种配比的机器”。</b>它在 decode 上能用 17% 的算力打出 30% 的吞吐，靠的是 2.9 倍的带宽比、2.6 倍的互连比与 4.3 倍的容量比；而这一切的物理底座，是一条“制程落后 → 内存富集 → 宽 EP”的被迫演化路径。<b>短板塑造了它的比较优势。</b>
+  </div>
+
+  <div class="note">
+    本章数据来源：华为全联接大会 2025/2026 公开材料、CANN 950 规格卡与组网架构文档、TrendForce、SemiAnalysis 拆解、路透 / 彭博报道、DeepSeek 官方发布与 GitHub 仓库。所有“倍数”为本报告按公开口径计算。
+  </div>
+</div>
+<!-- ============ 第二章 ============ -->
+<div class="chapter">
+  <h2><span class="sec-num">CHAPTER 02 &middot; Industry Layer — Vertical Integration, Horizontal Split</span>产业层：一个纵向整合、横向分家的共生体</h2>
+
+  <p class="lead">如果把昇腾与 DeepSeek 的关系理解成“客户与供应商”，会漏掉最重要的部分。<strong>模型公司在为芯片公司写 kernel，芯片公司在为模型公司改规格</strong>——这种双向渗透，在半导体史上并不常见。它不是联盟，是制裁逼出来的组织替代。</p>
+
+  <h3>2.1　分工结构：谁造底板，谁写驱动</h3>
+
+  <table class="rtable">
+    <caption>表 2-1　三层分工</caption>
+    <thead>
+      <tr><th>层</th><th>华为</th><th>DeepSeek</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>硅与封装</b></td><td>芯片、自研 HBM（HiBL/HiZQ）、2.5D 合封、光互连、UB 协议</td><td>提需求：要多大的带宽/容量比</td></tr>
+      <tr><td><b>系统</b></td><td>UBL128 节点、Atlas SuperPoD、4096 卡域</td><td><b>共同设计节点</b>（原文“co-designed UBL128 node”）</td></tr>
+      <tr><td><b>软件</b></td><td>CANN、驱动、编译器、集合通信库</td><td><b>写 kernel、写 combine、写并行策略</b>（DeepInfer、EP64）</td></tr>
+      <tr><td><b>模型</b></td><td>—</td><td>架构（MLA、MoE 路由）、精度格式（MXFP4 专家）、负载形状</td></tr>
+    </tbody>
+  </table>
+
+  <p>这个分工最反常的地方是：<strong>通常是芯片厂给模型厂写 kernel，这里是模型厂给芯片厂写 kernel。</strong>NVIDIA 的护城河恰恰是“cuBLAS/cuDNN/TensorRT 由我提供，你只管调”；而昇腾这边，最关键的 kernel 是 DeepSeek 写的。</p>
+
+  <div class="callout">
+    <span class="tag">结构性诊断</span>
+    <p>把这个问题当作“华为工程师能力不够”会得出错误结论。真正的瓶颈是<strong>信息</strong>：只有模型所有者知道专家路由的真实分布、序列长度分布、可接受的数值误差——这些只存在于跑这个模型的人手里。华为什么都缺，唯独不缺写 kernel 的人。<strong>它缺的是负载画像，而负载画像是跑出来的，不是招来的。</strong></p>
+  </div>
+
+  <h4>为什么这个结构是“Google TPU 的跨公司版本”</h4>
+
+  <table class="rtable">
+    <caption>表 2-2　三种纵向整合模式</caption>
+    <thead>
+      <tr><th>模式</th><th>芯片</th><th>模型</th><th>框架</th><th>归属</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Google TPU</td><td>Google</td><td>Google</td><td>JAX / XLA</td><td><b>同一家公司</b></td></tr>
+      <tr><td>OpenAI–微软</td><td>NVIDIA</td><td>OpenAI</td><td>—</td><td>模型 + 云，无硅</td></tr>
+      <tr><td><b>昇腾–DeepSeek</b></td><td>华为</td><td>DeepSeek</td><td>CANN + DeepSeek 补丁</td><td><b>纵向整合，横向分家</b></td></tr>
+    </tbody>
+  </table>
+
+  <p>这种结构有独特优势：DeepSeek 是中立第三方，它的 benchmark 有公信力，比华为自证可信得多。也有独特劣势：<strong>没有一家拥有整条栈，所以没人对端到端负责。</strong>Google 可以强制 XLA 为自家模型优化，华为没法强制 DeepSeek 为 CANN 优化，只能靠利益与关系。</p>
+
+  <h3>2.2　资本结构：1500 亿与股东名单</h3>
+
+  <table class="rtable">
+    <caption>表 2-3　DeepSeek 两轮融资（2026）</caption>
+    <thead>
+      <tr><th></th><th class="n">首轮</th><th class="n">二轮</th><th class="n">合计</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>时间</td><td class="n">2026 年 4 月启动，6 月底交割</td><td class="n">2026 年 10–11 月</td><td class="n">半年内</td></tr>
+      <tr><td>规模</td><td class="n">约 510 亿元</td><td class="n">1000–1055 亿元</td><td class="n hi">约 1500 亿元</td></tr>
+      <tr><td>估值</td><td class="n">投后约 4000 亿</td><td class="n">投前 5000 亿 → 投后 <b>6155 亿</b></td><td class="n">≈ 860 亿美元</td></tr>
+      <tr><td>投资方</td><td class="n">梁文锋本人约 200 亿</td><td class="n">约 30 家</td><td class="n">—</td></tr>
+    </tbody>
+  </table>
+
+  <p>1500 亿人民币约合 210 亿美元，与 OpenAI、Anthropic、xAI 的融资同一量级——<strong>“夸张”这个词用错了，这是全球顶级实验室的标配弹药。</strong></p>
+
+  <p>但真正值得看的是股东名单，它分三层：</p>
+  <ul class="tight">
+    <li><b>第一层：上游芯片厂。</b><b>长鑫（CXMT）、中芯（SMIC）</b>出现在股东名单中。这是整件事最重要的一条——<b>供应商用股权绑定客户</b>，是日本财团（keiretsu）与韩国财阀的经典结构。前面所说的“DeepSeek 做公益、收益归华为”，在这里有了明确对价：<b>股权</b>。</li>
+    <li><b>第二层：产业资本。</b>宁德时代、吉利、美的、立讯精密、vivo、腾讯、美团、小红书——制造业与互联网，都是算力的下游需求方，投的是“未来的算力入场券”。</li>
+    <li><b>第三层：信号层。</b>蜜雪冰城、汤臣倍健、洋河。当奶茶、保健品、白酒公司都来投 AI 实验室，你看到的不是技术判断，是<b>“国民级资产”的叙事扩散</b>——既是资本极度充裕的证明，也是典型的过热信号。</li>
+  </ul>
+
+  <div class="callout amber">
+    <span class="tag">一个反向细节</span>
+    <p>据报道，二轮谈的是“市面上最严苛的条款”。严苛条款通常意味着<strong>投资人在对冲下行风险</strong>（回购权、反稀释、业绩承诺）。如果所有人都坚信“必然成功”，条款不会最严苛。<strong>这个细节与 6155 亿的估值是矛盾的</strong>，值得留意。</p>
+  </div>
+
+  <h3>2.3　算力布局：乌兰察布的 1 GW</h3>
+
+  <table class="rtable">
+    <caption>表 2-4　DeepSeek 内蒙古算力项目（媒体口径）</caption>
+    <thead>
+      <tr><th>项目</th><th>数据</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>地点</td><td>乌兰察布，北京西北约 350 km，光纤 3–4 ms</td></tr>
+      <tr><td>规模</td><td><b>1 GW</b> 级数据中心</td></tr>
+      <tr><td>芯片</td><td>约 <b>16 万张昇腾 950DT</b></td></tr>
+      <tr><td>芯片采购额</td><td><b>超 400 亿元</b>（未含机房、电力）</td></tr>
+      <tr><td>当地总容量</td><td>截至 2026 年 6 月，已投运及规划合计约 12.5 GW</td></tr>
+    </tbody>
+  </table>
+
+  <p>“为什么是乌兰察布”通常被解释为“电便宜”。这个解释不完整。</p>
+
+  <table class="rtable">
+    <caption>表 2-5　电费账（估算）</caption>
+    <thead>
+      <tr><th></th><th class="n">东部</th><th class="n">乌兰察布</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>电价（元/kWh）</td><td class="n">~0.65</td><td class="n">~0.25–0.3</td></tr>
+      <tr><td>PUE</td><td class="n">1.45</td><td class="n">1.15–1.2</td></tr>
+      <tr><td>年耗电（IT 约 400 MW）</td><td class="n">~4.7 TWh</td><td class="n">~4.7 TWh</td></tr>
+      <tr><td>年电费</td><td class="n">~306 亿元</td><td class="n">~120–140 亿元</td></tr>
+      <tr><td>年节省</td><td class="n">—</td><td class="n hi">约 15–19 亿元</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <span class="tag">真正的理由</span>
+    <p>一年省十几亿，相对 400 亿芯片采购<strong>不是决定性的</strong>。真正的理由是：<strong>在东部拿不到 1 GW 的电网接入</strong>——要排队、要审批、要天价增容费。在乌兰察布，这是“东数西算”枢纽的标配，有指标、有绿电、有土地。<strong>不是电更便宜，是电更“可得”。</strong></p>
+  </div>
+
+  <p>还有一个关键细节：<b>这一期买的是 950DT，不是 960。</b>950DT 是 decode 优化芯片（4 TB/s / 144 GB），960 才是训练芯片（288 GB / 4096 卡域）。<strong>所以乌兰察布一期是“推理 + RL + 数据生成”农场，不是前沿预训练集群。</strong>1 GW 的配额留了这么大余量，正是给二期 960 准备的。</p>
+
+  <h3>2.4　供应链地图与瓶颈迁移</h3>
+
+  <table class="rtable">
+    <caption>表 2-6　国产 AI 栈的环节、玩家与瓶颈</caption>
+    <thead>
+      <tr><th>环节</th><th>主要玩家</th><th>当前瓶颈</th><th>风险等级</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>先进逻辑代工</td><td>中芯国际（N+3）</td><td>~1 万片/月，30% 良率</td><td class="warn">高</td></tr>
+      <tr><td><b>HBM / DRAM</b></td><td>长鑫、福建晋华、昇维旭</td><td><b>HBM3E 良率 20–30%</b></td><td class="warn">最高</td></tr>
+      <tr><td>先进封装</td><td>长电、通富、华天、甬矽</td><td>CoWoS 类产能</td><td class="warn">中高</td></tr>
+      <tr><td>封装材料</td><td>华海诚科、联瑞新材、德邦科技</td><td>高端 EMC / TIM</td><td>中</td></tr>
+      <tr><td>半导体设备</td><td>北方华创、中微、拓荆、华海清科</td><td>零部件与高端机型</td><td>中</td></tr>
+      <tr><td>光互连 / NPO</td><td>光迅、中际旭创、天孚、源杰</td><td>光引擎、硅光</td><td>中低</td></tr>
+      <tr><td>电力 / 液冷</td><td>英维克、申菱、科华、麦格米特</td><td>1 GW 级供配电</td><td class="warn">中高</td></tr>
+      <tr><td>EDA</td><td>华大九天、概伦电子</td><td>3D 时序闭环</td><td>中</td></tr>
+      <tr><td>高速 PCB</td><td>沪电、胜宏、深南</td><td>1.6T 材料</td><td>低</td></tr>
+    </tbody>
+  </table>
+
+  <p>这张表最重要的一行是 HBM。<strong>制裁的靶子已经后移</strong>：逻辑制程可以靠 DUV 多重曝光慢慢磨，HBM 却要同时具备先进 DRAM 制程、TSV 与先进封装——三样都难，而出口管制恰恰在 2024 年 12 月把 HBM2E 及以上明确纳入限制。</p>
+
+  <div class="callout warn">
+    <span class="tag">本报告的核心风险陈述</span>
+    <p>整条推演最可能断裂的一步，是 960DT 的 9.6 TB/s。它要求的是 HBM3E/HBM4 级国产化，而 2026 年底长鑫的 HBM3E 还在 20–30% 良率的爬坡阶段。<strong>算力与互连是可以按季度规划的斜坡，HBM 是只能按“能不能突破”来赌的台阶。</strong></p>
+  </div>
+
+  <h3>2.5　资本市场：股权财政的崛起</h3>
+
+  <table class="rtable">
+    <caption>表 2-7　长鑫科技与 DeepSeek 的资本事件</caption>
+    <thead>
+      <tr><th></th><th>长鑫科技</th><th>DeepSeek</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>状态</td><td class="ok">已上市（2026-07-27）</td><td>筹备中，2027 挂牌</td></tr>
+      <tr><td>代码</td><td><b>688825</b></td><td>—</td></tr>
+      <tr><td>募资 / 估值</td><td>约 579 亿元（科创板史上最大）</td><td>4800 亿 → 目标万亿</td></tr>
+      <tr><td>市场表现</td><td>首日 +471.59%，开盘市值 3.2 万亿</td><td>—</td></tr>
+      <tr><td>当前市值</td><td>约 2.65 万亿（12/03 收盘 39.10 元）</td><td>—</td></tr>
+      <tr><td>流通盘</td><td class="warn">仅 6.6%（45 亿 / 679 亿股）</td><td>—</td></tr>
+    </tbody>
+  </table>
+
+  <p>这里出现了一个比“补贴”更持久的东西：<strong>股权财政替代土地财政。</strong></p>
+
+  <ul class="tight">
+    <li>长鑫募资 579 亿，是<b>股权融资替代财政补贴</b>——补贴是支出，花完就没了；股权是资产，涨了还能再抵押、再投。</li>
+    <li>合肥国资浮盈破万亿，意味着<b>地方政府有持续动力继续投半导体</b>，因为成功会直接体现在资产负债表上。</li>
+    <li>DeepSeek 上市后，一级市场约 60% 的浮盈由二级市场支付——<b>这是“退出通道”，而退出通道让更多的钱愿意进来。</b></li>
+  </ul>
+
+  <div class="callout">
+    <span class="tag">机制升级</span>
+    <p>前面说“国家能提供需求、资本、协调”，现在要加第四条：<strong>它还能提供退出通道。</strong>科创板让一级市场的钱能变现，形成“投入 → 上市 → 变现 → 再投入”的自我强化循环。<strong>这比大基金更可持续，也更脆弱——因为它依赖“叙事持续上涨”这一个条件。</strong></p>
+  </div>
+
+  <h3>2.6　竞争格局：三大原厂与国模分层</h3>
+
+  <table class="rtable">
+    <caption>表 2-8　HBM4 份额（2026，机构口径）</caption>
+    <thead>
+      <tr><th>厂商</th><th class="n">Counterpoint 份额</th><th class="n">NVIDIA 订单分配</th><th>备注</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>SK 海力士</td><td class="n">54%</td><td class="n">~70%</td><td>龙头，但 2026 曾因延迟下修出货</td></tr>
+      <tr><td>三星</td><td class="n">28%</td><td class="n">—</td><td>HBM4 良率据报 ~80%，2027 有望重回第一</td></tr>
+      <tr><td>美光</td><td class="n">18%</td><td class="n">—</td><td>规模最小，1γ + EUV</td></tr>
+    </tbody>
+  </table>
+
+  <p>注意：2026 年是 HBM4 格局剧烈重组的一年，不同机构、不同时点的口径差异很大，<b>不存在稳定的答案</b>。</p>
+
+  <p>国模这边的抗压能力差了一个数量级：</p>
+
+  <table class="rtable">
+    <caption>表 2-9　国模厂商的算力韧性</caption>
+    <thead>
+      <tr><th>厂商</th><th>NVIDIA 库存</th><th>自研芯片</th><th>自有云</th><th>脆弱度</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>字节</td><td>极大</td><td>在研</td><td>火山引擎</td><td class="ok">低</td></tr>
+      <tr><td>阿里</td><td>大</td><td>平头哥</td><td>阿里云</td><td class="ok">低</td></tr>
+      <tr><td>腾讯</td><td>大</td><td>在研</td><td>腾讯云</td><td class="ok">低</td></tr>
+      <tr><td>百度</td><td>中</td><td>昆仑芯</td><td>百度智能云</td><td>中</td></tr>
+      <tr><td>月之暗面 / 智谱 / MiniMax</td><td class="warn">小</td><td class="warn">无</td><td class="warn">租用</td><td class="warn">高</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>真正“难受”的不是“国模”，是纯模型公司</strong>——没有库存、没有自研、没有云，只能排队买昇腾。大厂手里那批早几年囤的卡，够撑一到两年。</p>
+
+  <div class="verdict">
+    <span class="tag">CHAPTER VERDICT</span>
+    产业层已经形成一个闭环：<b>资本市场 → DeepSeek → 华为/中芯 → 股价上涨 → 作为股东的芯片厂再受益 → 回到起点。</b>这个闭环自我强化，也非常脆弱——它依赖“叙事持续上涨”这一个条件。而闭环里最薄弱的一环，不在资本，不在软件，在<b>长鑫的良率</b>。
+  </div>
+</div>
+
+<!-- ============ 第三章 ============ -->
+<div class="chapter">
+  <h2><span class="sec-num">CHAPTER 03 &middot; Policy Layer — Demand Yes, Yield No</span>政策层：能造需求，造不出良率</h2>
+
+  <p class="lead">讨论国家角色，最容易滑向两个极端：要么当成万能动员机器，要么当成纯意识形态噪音。更准确的分析方式，是把它拆成<strong>一组具体的产业政策工具</strong>，然后问：这些工具能解决什么，不能解决什么。</p>
+
+  <h3>3.1　六类工具箱</h3>
+
+  <table class="rtable">
+    <caption>表 3-1　政策工具及其在本场景中的用法</caption>
+    <thead>
+      <tr><th>工具</th><th>具体手段</th><th>在本场景中如何使用</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>资本</b></td><td>大基金三期、地方基金、政策性贷款、科创板、十年免税</td><td>把钱导向 HBM、封装、设备——<b>瓶颈在哪，钱就流向哪</b></td></tr>
+      <tr><td><b>需求</b></td><td>信创目录、运营商集采、智算中心、东数西算、算力券</td><td><b>最关键的一项</b>：用订单消化 30% 良率带来的高成本</td></tr>
+      <tr><td><b>协调</b></td><td>中央科技委、链长制、窗口指导、产能分配</td><td>决定中芯那 1 万片/月怎么分给麒麟与昇腾</td></tr>
+      <tr><td><b>人才</b></td><td>海外引才计划，重点挖 ASML、台积电、三星、海力士</td><td>EUV 项目据报就靠这批人</td></tr>
+      <tr><td><b>组织</b></td><td>新型举国体制、产学研联合体、开源基金会</td><td>把分散的院所、企业、高校拼成一条链</td></tr>
+      <tr><td><b>对外</b></td><td>稀土 / 镓 / 锗反制、第三国转口、谈判</td><td>对冲美方管制</td></tr>
+    </tbody>
+  </table>
+
+  <p>这些工具里，<strong>“需求”是最被低估的一项</strong>。市场不愿意为 30% 良率的芯片付溢价，但财政资金可以。国家级算力集群直接建在昇腾上，等于<strong>用订单把良率成本社会化</strong>——这是补贴之外更隐蔽、也更有效的手段。</p>
+
+  <h3>3.2　举国体制的能力边界</h3>
+
+  <p>这需要看历史模式，而不是看宣言：</p>
+
+  <table class="rtable">
+    <caption>表 3-2　两类产业的历史结果</caption>
+    <thead>
+      <tr><th>类型</th><th>案例</th><th>结果</th><th>关键变量</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>规模 + 迭代型</b></td><td>高铁、面板、光伏、动力电池</td><td class="ok">成功</td><td>可复制、可规模化、有巨大内需</td></tr>
+      <tr><td><b>单点深科技型</b></td><td>大飞机发动机、EDA、光刻机</td><td class="warn">慢，且反复</td><td>隐性知识、长期积累、供应链协同</td></tr>
+    </tbody>
+  </table>
+
+  <p>半导体的先进制程与 EUV，属于第二类。这类产业的胜负手不是“投多少钱”，而是<strong>几万个工程细节的长期积累，加上供应链的隐性知识</strong>。</p>
+
+  <div class="callout">
+    <span class="tag">合理预期</span>
+    <p>举国体制能把<strong>产能</strong>与<strong>需求</strong>拉起来，但很难把<strong>良率</strong>与<strong>工艺诀窍</strong>拉起来。后者只能靠时间与人。<strong>所以最可能的结果是：规模被拉起来，效率和良率的差距仍在，但不再致命。</strong></p>
+  </div>
+
+  <h4>一个被忽略的零和：麒麟与昇腾争夺 N+3</h4>
+
+  <p>N+3 产能有限，而华为要同时喂两张嘴：麒麟 9030（手机 SoC，die 小、单价高、消费市场不能等）与昇腾 950（AI，die 大、战略价值高、吃产能）。<strong>同一片 N+3，给麒麟能出更多颗，给昇腾能出更少颗。</strong>这个分配没有公开答案，但它可能比美国的制裁更能决定昇腾的实际出货量。</p>
+
+  <h3>3.3　制裁演化：从卡算力到卡存储</h3>
+
+  <p>如果 2027 年“昇腾上训出前沿模型”成真，最可能的反应不是放松，而是<strong>换靶子</strong>：</p>
+
+  <table class="rtable">
+    <caption>表 3-3　制裁重心的迁移</caption>
+    <thead>
+      <tr><th>阶段</th><th>靶子</th><th>逻辑</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2019–2022</td><td>先进逻辑、EDA、设备</td><td>卡住制程</td></tr>
+      <tr><td>2023–2024</td><td>AI 芯片本身（A100/H100/H200）</td><td>卡住算力</td></tr>
+      <tr><td>2024.12 起</td><td><b>HBM2E 及以上</b></td><td>卡住内存</td></tr>
+      <tr><td><b>2027 可能</b></td><td><b>HBM3E/HBM4、混合键合、先进封装设备、零部件</b></td><td><b>卡住新的瓶颈</b></td></tr>
+    </tbody>
+  </table>
+
+  <p>逻辑很直接：<strong>制裁的原则是“卡住瓶颈”，而瓶颈刚刚从逻辑制程后移了。</strong>所以下一轮的焦点不会是光刻机（已经在卡），而是 HBM、封装设备与精密零部件。</p>
+
+  <p>同时，美国国内会出现“我们输了”的叙事，推动两种相反的政策：极端加码（所谓 Pivotal Act 式立法），或承认失败、转向别的赛道。<strong>这是 2027 年最大的地缘不确定性。</strong></p>
+
+  <h3>3.4　IPO 作为产业政策工具</h3>
+
+  <p>这是 2026 年最值得记录的制度变化。过去，产业政策的主要形式是<strong>财政补贴</strong>；现在，多了一条：<strong>让企业上市</strong>。</p>
+
+  <table class="rtable">
+    <caption>表 3-4　两种融资方式的比较</caption>
+    <thead>
+      <tr><th></th><th>财政补贴</th><th>股权融资（IPO）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>资金来源</td><td>税收</td><td>社会资本</td></tr>
+      <tr><td>可持续性</td><td>一次性，花完就没</td><td><b>可循环，涨了还能再融</b></td></tr>
+      <tr><td>风险承担</td><td>政府</td><td><b>分散给市场</b></td></tr>
+      <tr><td>对企业的约束</td><td>弱（易骗补）</td><td>强（要披露、要增长）</td></tr>
+      <tr><td>脆弱点</td><td>财政能力</td><td><b>估值与叙事</b></td></tr>
+    </tbody>
+  </table>
+
+  <p>这条通道一旦打开，就形成一个自我强化循环：<strong>投入 → 上市 → 变现 → 再投入</strong>。它让“国家不必再自己出钱，市场替它出”。</p>
+
+  <p>但它也把产业命运与<strong>股市叙事</strong>绑在了一起。当蜜雪冰城、洋河都成为 AI 实验室的股东时，这个循环的燃料就不再是技术判断，而是情绪。</p>
+
+  <h3>3.5　三种内生风险</h3>
+
+  <table class="rtable">
+    <caption>表 3-5　政策驱动的内生风险</caption>
+    <thead>
+      <tr><th>风险</th><th>机制</th><th>历史参照</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>一哄而上</b></td><td>每个省都想建 fab、建智算中心 → 重复建设、产能过剩、地方保护</td><td>面板、光伏</td></tr>
+      <tr><td><b>骗补</b></td><td>补贴越大，套利空间越大</td><td>大基金历史腐败案</td></tr>
+      <tr><td><b>钦定赢家</b></td><td>行政力量“选赢家”，可能挤压本可胜出的路线</td><td>国产 AI 芯片已有 6+ 家混战</td></tr>
+    </tbody>
+  </table>
+
+  <p>还有一个更隐蔽的风险：<strong>当所有人都相信“别无选择”，体系就失去了纠错能力。</strong>“反正只能这样”，就没人问“这 1500 亿是不是最优配置”；投资人就是供应商，没人有动力说“也许该买 NVIDIA”。<strong>这是这个结构最脆弱的地方——它没有内置的纠错机制。</strong></p>
+
+  <div class="verdict">
+    <span class="tag">CHAPTER VERDICT</span>
+    政策层做对了三件事：<b>造需求、承担风险、提供退出通道</b>。它做不了两件事：<b>把良率从 30% 提到 70%，把 EUV 从原型变成产线</b>。而它最大的副作用，是把产业命运与股市叙事绑在了一起——<b>这让循环更快，也让循环更脆。</b>
+  </div>
+</div>
+<!-- ============ 第四章 ============ -->
+<div class="chapter">
+  <h2><span class="sec-num">CHAPTER 04 &middot; 2027 Outlook — Scenarios and Milestones</span>2027 年展望：三情景与关键里程碑</h2>
+
+  <p class="lead">2027 年的核心问题只有一个：<strong>昇腾能不能从“推理替代”变成“训练可用”。</strong>这个问题的答案不取决于芯片设计，取决于三个物理约束——HBM 良率、中芯产能、长跑稳定性。</p>
+
+  <h3>4.1　时间线与观测指标</h3>
+
+  <table class="rtable">
+    <caption>表 4-1　2027 年关键节点（推演）</caption>
+    <thead>
+      <tr><th>时点</th><th>事件</th><th>为什么重要</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Q1</b></td><td>960DT 量产上市（已从 Q4 提前 3 个季度）</td><td>训练能力的物理前提</td></tr>
+      <tr><td><b>Q1</b></td><td>DeepSeek 提交 / 挂牌科创板</td><td>资本闭环的兑现点</td></tr>
+      <tr><td><b>Q1</b></td><td>长鑫部分限售股解禁</td><td>2027 年最大的供给冲击</td></tr>
+      <tr><td>Q1–Q2</td><td>乌兰察布一期（16 万张 950DT）上线</td><td>推理与 RL 的产能释放</td></tr>
+      <tr><td>Q2–Q3</td><td>960 集群部署；首个 Ascend 训练尝试</td><td><b>全篇推演的验证点</b></td></tr>
+      <tr><td>Q3–Q4</td><td>若训练成功，其他实验室跟进</td><td>从“DeepSeek 的闭环”到“中国的闭环”</td></tr>
+      <tr><td>Q4</td><td>970 路线披露；HBM 国产化进展</td><td>2028 年的斜率</td></tr>
+    </tbody>
+  </table>
+
+  <h4>领先指标（比结论更早出现）</h4>
+
+  <table class="rtable">
+    <caption>表 4-2　九个可观测信号</caption>
+    <thead>
+      <tr><th>#</th><th>信号</th><th>含义</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="c">1</td><td>长鑫 HBM3E 良率与月产能</td><td><b>最关键的单一指标</b>。20–30% → 50% 意味着成本减半</td></tr>
+      <tr><td class="c">2</td><td>中芯 N+3 月产能</td><td>1 万片 → 2 万片，等于昇腾出货翻倍</td></tr>
+      <tr><td class="c">3</td><td>960 是否按时出货</td><td>已提前 3 季度，本身就是激进承诺</td></tr>
+      <tr><td class="c">4</td><td>DeepSeek 是否停止发 CANN kernel 补丁</td><td><b>栈成熟的真正标志</b></td></tr>
+      <tr><td class="c">5</td><td>乌兰察布实际通电容量</td><td>1 GW 是配额，不是负载</td></tr>
+      <tr><td class="c">6</td><td>美国对 HBM / 混合键合的管制</td><td>靶子是否后移</td></tr>
+      <tr><td class="c">7</td><td>DeepSeek IPO 定价</td><td>万亿是叙事顶，还是起点</td></tr>
+      <tr><td class="c">8</td><td>长鑫解禁后的股价</td><td>股权财政循环是否成立</td></tr>
+      <tr><td class="c">9</td><td>其他国模是否拿到昇腾配额</td><td>“集中”还是“普遍供应”</td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2　三情景推演</h3>
+
+  <h4>情景 A：闭环提前合拢（概率约 25%）</h4>
+  <p><b>条件：</b>960 按时量产 + 长鑫 HBM3E 良率突破 50% + 中芯 N+3 扩产超预期。</p>
+  <p><b>结果：</b>DeepSeek 在 2027 下半年于昇腾上训出一个“准前沿”模型；CANN 获得事实标准地位；其他实验室跟进采购；Huawei 的 TAM 从推理扩张到训练；美国转向加码 HBM 与封装设备管制。</p>
+  <p><b>含义：</b>“中国训不出前沿模型”这个判断被证伪。<b>但注意：这仍然不等于追平——它只是把“不可能”变成“可能”。</b></p>
+
+  <h4>情景 B：又贵又晚（概率约 50%，基准）</h4>
+  <p><b>条件：</b>960 小延 1–2 季度 + HBM 供应紧张 + 长跑偶发故障。</p>
+  <p><b>结果：</b>推理侧继续强势（950DT + EP64 的红利持续释放），训练侧只有小规模验证，没有前沿级训练；DeepSeek 仍需保留 NVIDIA 通道；乌兰察布以推理为主。</p>
+  <p><b>含义：</b>这是最可能的路径。<b>中国保住牌桌，但没有拿到发牌权。</b>资本市场会经历一轮“预期修正”，但不至于崩塌。</p>
+
+  <h4>情景 C：台阶没跨过去（概率约 25%）</h4>
+  <p><b>条件：</b>HBM 良率长期停在 20–30% + 制裁加码到混合键合设备 + 960 延期超过两个季度。</p>
+  <p><b>结果：</b>昇腾只能停留在“推理优化芯片”；训练继续依赖存量 NVIDIA；国模分层加剧，纯模型公司出局；DeepSeek 的估值与 IPO 计划受挫。</p>
+  <p><b>含义：</b>差距重新扩大，且这次是<b>结构性的</b>——不是“慢一点”，是“路径断了”。</p>
+
+  <div class="kpi">
+    <div><div class="v">25%</div><div class="l">情景 A　闭环提前合拢<br>训练跑通，生态扩散</div></div>
+    <div><div class="v">50%</div><div class="l">情景 B　又贵又晚<br>推理强、训练弱</div></div>
+    <div><div class="v">25%</div><div class="l">情景 C　台阶没跨过<br>HBM 卡死，路径断</div></div>
+  </div>
+
+  <h3>4.3　核心判断：从“不可能”到“又贵又晚”</h3>
+
+  <p>把三个情景加权，2027 年最可能的结果是：</p>
+
+  <div class="verdict">
+    <span class="tag">CENTRAL JUDGMENT</span>
+    中国 AI 的约束条件将从<b>“买不到”</b>改写为<b>“造得出、但造不快、造不便宜”</b>。<br><br>
+    这不是胜利，但也不是失败。因为<b>“不可能”是最强的护城河，“又贵又晚”是弱的</b>。一旦护城河从前者换成后者，竞争就回到了它本该在的地方：成本、工程、组织、时间——而在这四项上，中国从来不缺牌。
+  </div>
+
+  <p>同时要记住三件事：</p>
+  <ol class="tight">
+    <li><b>训练跑通 ≠ 追上。</b>“在昇腾上训出前沿模型”是入场券，不是终点。真正的闭环是“训得起、可重复、不需要英雄”。</li>
+    <li><b>宣示 ≠ 证据。</b>那一天可能以“混合训练、不披露比例”的方式发生，永远模糊。可观测的代理信号是：技术报告里出现 CANN 调优细节、发布包带专用 kernel、或联合署名一篇训练系统论文。</li>
+    <li><b>硬件赢 ≠ 软件赢。</b>真正的差距在“出题权”：中国擅长做题（复现最快、最便宜），弱项是定题（定义下一个范式）。算力差距的杀伤力，正在于它压低的恰恰是“并行试错”的速率。</li>
+  </ol>
+
+  <h3>4.4　被低估与被高估的</h3>
+
+  <table class="rtable">
+    <caption>表 4-3　市场共识与本报告的差异</caption>
+    <thead>
+      <tr><th>议题</th><th>常见看法</th><th>本报告判断</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>昇腾 vs GB200</td><td>“差 4 倍”</td><td>在 decode 上差约 3.3 倍，在 prefill/训练上差更多；<b>但配比占优</b></td></tr>
+      <tr><td>2.75 倍的来源</td><td>“华为芯片变强了”</td><td><b>芯片没变，是软件兑现了</b></td></tr>
+      <tr><td>瓶颈在哪</td><td>“光刻机”</td><td><b>已后移到 HBM 与先进封装</b></td></tr>
+      <tr><td>1 GW 数据中心</td><td>“电便宜”</td><td><b>电“可得”才是关键</b></td></tr>
+      <tr><td>DeepSeek 开源</td><td>“慈善 / 理想主义”</td><td><b>选择性放弃：送掉会贬值的，买回不会贬值的</b></td></tr>
+      <tr><td>国家角色</td><td>“万能动员”或“纯噪音”</td><td><b>能造需求与资本，造不出良率</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="verdict">
+    <span class="tag">CHAPTER VERDICT</span>
+    2027 年的答案不在芯片设计，而在三个物理数字：<b>长鑫的良率、中芯的产能、乌兰察布的通电容量</b>。这三个数字里有两个不在华为手里——<b>这才是这场战役真正的指挥权归属。</b>
+  </div>
+</div>
+
+<!-- ============ 第五章 ============ -->
+<div class="chapter">
+  <h2><span class="sec-num">CHAPTER 05 &middot; Risks, Falsification, Methodology</span>风险、反证与数据口径</h2>
+
+  <h3>5.1　五条最可能出问题的地方</h3>
+
+  <table class="rtable">
+    <caption>表 5-1　风险排序（按对本报告结论的杀伤力）</caption>
+    <thead>
+      <tr><th class="n">#</th><th>风险</th><th>触发条件</th><th>后果</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="n">1</td><td><b>HBM 供应</b></td><td>长鑫良率长期 &lt; 40%，产能扩不上去</td><td>整条推演崩塌，960 沦为纸面产品</td></tr>
+      <tr><td class="n">2</td><td><b>960 延期</b></td><td>提前 3 季度本身是激进承诺，滑回 Q3/Q4</td><td>2027 训练验证窗口关闭</td></tr>
+      <tr><td class="n">3</td><td><b>长跑稳定性</b></td><td>月级训练中的静默错误、慢节点</td><td>“训出来”变成一次性英雄主义</td></tr>
+      <tr><td class="n">4</td><td><b>制裁加码</b></td><td>HBM3E/HBM4、混合键合设备被全面管制</td><td>瓶颈从“做不出”变成“买不到工具”</td></tr>
+      <tr><td class="n">5</td><td><b>电力与散热</b></td><td>1 GW 配额落不了地，或 PUE 高于预期</td><td>集群规模缩水，成本优势消失</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.2　什么会推翻本报告</h3>
+
+  <p>一份诚实的报告必须写下自己的死法。以下任意一条成立，本报告的核心判断即失效：</p>
+
+  <ol class="tight">
+    <li><b>如果 EUV 在 2028 年前量产</b>——那么“用架构换制程”这条主线失去必要性，昇腾的比较优势会被“制程追平”取代，整个分析框架需要重写。</li>
+    <li><b>如果美国大幅放松管制</b>——中国重新买到 H100/H200 级芯片，国产栈的经济性论证瞬间失效。</li>
+    <li><b>如果范式发生跃迁</b>（例如模型能力不再依赖大规模算力）——“算力约束”不再是核心变量，本文的产业推演失去意义。</li>
+    <li><b>如果长鑫 HBM 良率在 2027 年内突破 60%</b>——情景 A 的概率需要大幅上调，“又贵又晚”的判断会被“提前合拢”取代。</li>
+    <li><b>如果 DeepSeek 训练验证失败且公开</b>——整条“共生”叙事的心理基础崩塌，资本市场会重新定价。</li>
+  </ol>
+
+  <h3>5.3　证据分级</h3>
+
+  <table class="rtable">
+    <caption>表 5-2　本报告各类结论的可信度</caption>
+    <thead>
+      <tr><th>层级</th><th>内容</th><th>可信度</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>已验证事实</b></td><td>950/960 规格、中芯 N+3 良率与产能、长鑫上市与市值、两轮融资规模、乌兰察布 1 GW、2.75 倍实测</td><td class="ok">高</td></tr>
+      <tr><td><b>机构测算</b></td><td>HBM 份额、N+3 密度 113 MTr/mm²、SOCAMM 类产能、各厂月产能</td><td>中高</td></tr>
+      <tr><td><b>合理推断</b></td><td>4096 卡拓扑、HBM 品圆来源、华为产能分配、政策意图</td><td>中</td></tr>
+      <tr><td><b>情景推演</b></td><td>2027 时间线、三情景概率、训练验证时点</td><td class="warn">低（本质上不可知）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.4　方法论与数据口径</h3>
+
+  <p><b>框架。</b>本报告使用三个分析工具：一是<b>比较优势</b>（看配比不看绝对量）；二是<b>约束塑造</b>（短板决定专业化方向）；三是<b>瓶颈迁移</b>（制裁与资本都跟着瓶颈走）。</p>
+
+  <p><b>口径。</b>“GB200”的对比基准采用原文口径（FP8 约 6 PFLOPS、HBM 8 TB/s、NVLink 5 双向 1.8 TB/s、192 GB）。该口径下 950DT 的 FP8 约为 17%，与公开报道一致。若改用其他口径，比例会变，但“相对富集”的结论不变。</p>
+
+  <p><b>互连口径的陷阱。</b>“2.0 TB/s 互连”与“44.4% 于 NVLink”不是同一个指标：前者应为整片总 I/O，后者应为单链路 scale-up。两者不可直接相除。厂商路线图数字常有“标称 / 口径”差异，应以实测为准。</p>
+
+  <p><b>数据来源。</b>华为全联接大会 2025/2026 公开材料、CANN 950 规格卡与组网架构文档、TrendForce、Counterpoint、SemiAnalysis 拆解、路透 / 彭博 / Nikkei 报道、DeepSeek 官方发布与 GitHub 仓库、上交所披露信息。</p>
+
+  <div class="callout warn">
+    <span class="tag">免责声明</span>
+    <p>本报告为技术与产业分析，<strong>不构成任何投资建议</strong>。文中涉及的上市公司仅作为产业链环节的举例，未做基本面、估值与筹码结构评估。所有市值、股价、融资数据均有时点性，请以最新公开信息为准。情景概率为主观赋值，不是统计预测。</p>
+  </div>
+
+  <div class="divider">· · ·</div>
+
+  <h3>5.5　结语</h3>
+
+  <p>这场竞争的形态，正在从“谁有更好的芯片”变成“谁能在更差的条件下把系统跑起来”。</p>
+
+  <p>昇腾的答案是：<b>不比制程，比配比</b>——用 17% 的算力、50% 的带宽、44.4% 的互连，在宽 EP 的 decode 上打出 30% 的吞吐。DeepSeek 的答案是：<b>不比规模，比效率</b>——用 EP64 和 combine，把同一批卡榨出 2.75 倍。</p>
+
+  <p>两者的结合，把中国 AI 的约束从“买不到”改写为“造得出但造不快”。<b>这不是胜利，是把牌桌保留了下来。</b></p>
+
+  <p>而 2027 年真正要看的，不是某个 benchmark，是三个物理数字：<b>长鑫的良率、中芯的产能、乌兰察布的通电容量。</b>这三个数字不关心叙事，也不看使命——它们只服从工艺与时间。</p>
+
+  <div class="verdict">
+    <span class="tag">FINAL LINE</span>
+    数学正在算得通，但算得通不等于算得快。<b>真正的分水岭，不是“能不能训出来”，而是“训出来之后，还需不需要英雄”。</b>
+  </div>
+
+  <p style="margin-top:10mm; text-align:right; font-size:8.5pt; color:#6b7280;">
+    —— 报告完 ——<br>
+    2026 年 12 月 3 日
+  </p>
+</div>
+
+
+
+</div><!-- /blog-content -->
+
+<div class="cta-box">
+  <p><strong>完整报告 PDF（21 页，含全部图表与数据来源）</strong></p>
+  <a class="btn" href="ascend_2027_report_zh.pdf" target="_blank">下载 PDF &rarr;</a>
+  <span class="cta-sub">A4 排版 · 21 页 · 3.6 MB</span>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  <div class="container" style="padding-top:0; padding-bottom:0;">
+    <p>&copy; 2026 Deli Chen &middot; <a href="index.html">Homepage</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
+
