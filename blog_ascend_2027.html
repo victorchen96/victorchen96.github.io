@@ -379,7 +379,40 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
 <p>有测算认为，按目前的市场租赁价格，这套方案的毛利率可以超过 80%，算力成本的回收周期，和用英伟达的方案大致相当。</p>
 
-<p>这句话如果成立，含义很重：<strong>即使单卡性能只有对手的三分之一，只要足够便宜、足够够用，这门生意就能转起来。</strong>而生意转起来，才有钱买下一批卡、建下一个机房、养下一批人。</p>
+<p>12 月 1 日，DeepSeek 在自己的公众号里公布了下面这张表。这不是跑分，是它线上生产环境的真实数据，观测时间是当天下午四点到六点。</p>
+
+<table class="rtable">
+  <caption>表 2　DeepSeek-V4.1-Flash 线上实际运行数据（DeepSeek 官方，2026-12-01）</caption>
+  <thead>
+    <tr><th>阶段</th><th>指标</th><th class="n">950DT-PC16 UBL128</th><th class="n">某竞品</th></tr>
+  </thead>
+  <tbody>
+    <tr><td rowspan="6">prefill</td><td>每卡满载吞吐（不含缓存命中）</td><td class="n">26.03K tps</td><td class="n">77.74K tps</td></tr>
+    <tr><td>每卡满载吞吐（含缓存命中）</td><td class="n">929.6K tps</td><td class="n">2.776M tps</td></tr>
+    <tr><td>平均输入缓存命中率</td><td class="n" colspan="2">97.20%</td></tr>
+    <tr><td>首字时延（TTFT）P50</td><td class="n">277 ms</td><td class="n">205 ms</td></tr>
+    <tr><td>首字时延（TTFT）P90</td><td class="n">459 ms</td><td class="n">380 ms</td></tr>
+    <tr><td>平均输入长度</td><td class="n" colspan="2">98.44K tokens</td></tr>
+    <tr><td rowspan="2">decode</td><td>每卡吞吐</td><td class="n">7.409K tps</td><td class="n">17.84K tps</td></tr>
+    <tr><td>输出速度</td><td class="n">137.9 tps</td><td class="n">238.9 tps</td></tr>
+    <tr><td>kvcache 缓存</td><td>不活跃后保存时间</td><td class="n" colspan="2">大于 72 小时</td></tr>
+    <tr><td>收入</td><td>每卡每小时收入（按闲时，prefill 按 80% 负载计）</td><td class="n hi">$17.6<br>¥117.9</td><td class="n">$47.5<br>¥318.1</td></tr>
+  </tbody>
+</table>
+<div class="src">观测时间段为北京时间 2026/12/01 16:00–18:00。P:D 卡数比：950DT 为 1.24:1，某竞品为 1:1。闲时价格按缓存命中 0.02 元/M、未命中 1 元/M、输出 4 元/M 计算，汇率 1 USD = 6.7 CNY。</div>
+
+<p>这张表最值得看的是两个比例。</p>
+
+<p>第一，<strong>单卡 decode 吞吐是 7.409K，对手是 17.84K——大约 41.5%</strong>。而前面说过，昇腾的算力只有对手的 17%。两个数字一除，每单位算力产出的吞吐是对手的 2.4 倍。前面那三个“除以算力”的比值，在这里落成了实数。</p>
+
+<p>第二，<strong>每卡每小时收入 117.9 元，对手 318.1 元——大约是 37%</strong>。这个比例比 41.5% 略低，因为昇腾的定价本身也更便宜。卖得便宜、但单卡还能挣到对手三分之一多的钱，成本端再压一压，毛利就出来了。</p>
+
+<div class="callout">
+  <span class="tag">一个口径提醒</span>
+  <p>表里的 7.4K 是生产环境的综合值，和前面“2.75 倍”那组数字（同延迟下的前后对比，约 6800）不是同一个工作点：这里每用户 137.9 token/秒，那里是 212 token/秒。两组都对，但别混着比。</p>
+</div>
+
+<p>如果这个测算站得住脚，含义很重：<strong>即使单卡算力只有对手的 17%、单卡吞吐只有对手的四成，只要足够便宜、足够够用，这门生意就能转起来。</strong>而生意转起来，才有钱买下一批卡、建下一个机房、养下一批人。</p>
 
 <p>这是一个正循环的起点。也是为什么这个数字比“跑分高 2 个百分点”重要得多。</p>
 
@@ -394,7 +427,7 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 <p>而这三样，恰好是出口管制最精准的地方。2024 年 12 月，美国把 HBM2E 及以上的产品明确列入了管制清单——不是管芯片，是专门管内存。</p>
 
 <table class="rtable">
-  <caption>表 2　同样的 HBM3E，良率差了三倍</caption>
+  <caption>表 3　同样的 HBM3E，良率差了三倍</caption>
   <thead><tr><th>厂商</th><th class="n">当前良率</th><th>状态</th></tr></thead>
   <tbody>
     <tr><td>SK 海力士</td><td class="n">约 70%</td><td>已量产，正在打 HBM4</td></tr>
@@ -470,7 +503,7 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 <p>结果就是昇腾停留在“推理优化芯片”，训练继续依赖存量的英伟达。差距重新扩大，而且这次是路径断了，不是慢一点。</p>
 
 <table class="rtable">
-  <caption>表 3　三种情景与最该盯的信号</caption>
+  <caption>表 4　三种情景与最该盯的信号</caption>
   <thead><tr><th>情景</th><th class="n">概率</th><th>触发条件</th><th>最该盯的数字</th></tr></thead>
   <tbody>
     <tr><td>提前合拢</td><td class="n">25%</td><td>960 按时 + 良率破 50%</td><td>长鑫月产能</td></tr>
