@@ -260,8 +260,8 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
       <div class="blog-kicker lang-zh">行业分析 &middot; 中国 AI 2027</div>
       <h1 class="blog-title lang-en active">Ascend and DeepSeek: A Structural Turn in China's AI Stack</h1>
       <h1 class="blog-title lang-zh">昇腾与 DeepSeek：中国 AI 全栈的结构性转折</h1>
-      <p class="blog-subtitle lang-en active">Starting from one measured number on a chip &mdash; for people who don't build chips but care where this goes</p>
-      <p class="blog-subtitle lang-zh">从一颗芯片的实测数字讲起——写给不做芯片、但关心这件事的人</p>
+      <p class="blog-subtitle lang-en active">Starting from one set of production numbers &mdash; where China's AI is stuck, and where it gets to in 2027</p>
+      <p class="blog-subtitle lang-zh">从 12 月的一组生产数据讲起：中国 AI 现在卡在哪，2027 会走到哪一步</p>
     </div>
     <div class="lang-toggle">
       <button class="lang-btn active" data-lang="en" onclick="switchLang('en')">EN</button>
@@ -282,10 +282,10 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
     <a class="dl-btn" href="ascend_2027_report_zh.pdf" target="_blank">&#11015; <span class="lang-en active">Download the full PDF (21 pages)</span><span class="lang-zh">下载完整版 PDF（21 页，含全部图表与数据来源）</span></a>
   </div>
   <p class="disclaimer lang-en active">
-    This is an industry analysis, not investment advice. Every technical term is explained the first time it appears. Sources are given where possible; wherever a figure is an estimate or an inference, the text says so.
+    This is an industry analysis, not investment advice. It assumes familiarity with AI and semiconductor fundamentals; only Huawei- and China-supply-chain-specific terms are explained. Sources are given where possible, and any estimate or inference is flagged as such.
   </p>
   <p class="disclaimer lang-zh">
-    这是一篇行业分析，不是投资建议。文中出现的专业名词，第一次出现时都会用一句话解释。数据和估算已尽量标注来源；凡是“估计”“推演”的地方，我会写明。
+    这是一篇行业分析，不是投资建议。默认读者熟悉 AI 与半导体的基本概念，行业通用术语不再解释；华为与国产供应链的专有名词会做简要说明。数据和估算已尽量标注来源，凡是“估计”“推演”的地方会写明。
   </p>
 </div>
 
@@ -303,15 +303,9 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
 <h2><span class="sec-num">01 &middot; Three ideas first</span>A card is never one number</h2>
 
-<p>To understand what happened, you only need three concepts. I'll avoid jargon and use a kitchen.</p>
+<p>Whether a card performs well comes down to the ratio between three resources: compute (the heat of the stove), memory bandwidth (the speed from pantry to stove), and interconnect (the pass between cooks).</p>
 
-<p><strong>The first is compute.</strong> Think of it as the heat of the stove. The hotter the flame, the more dishes per hour. This is the number everyone knows, and the one most comparisons are built on.</p>
-
-<p><strong>The second is memory bandwidth.</strong> Every parameter of the model sits in memory and has to be fetched before it can be used. Bandwidth is the speed from the pantry to the stove. It doesn't matter how much stock you hold if nobody can carry it out — the burner just sits there.</p>
-
-<p><strong>The third is interconnect.</strong> One card can't hold the whole model, so many cards work together. Interconnect is the pass between cooks. Narrow it, and everyone queues.</p>
-
-<p>Traditionally, people compare the first one. But in the real world the bottleneck is often the second or the third — and with the kind of models that became standard over the last two years, it usually is. More on that below.</p>
+<p>People usually compare the first. But real workloads are often bound by the other two — especially the class of models that became standard over the last two years. Which is why putting two spec sheets side by side and comparing only compute produces the wrong answer.</p>
 
 <h2><span class="sec-num">02 &middot; Huawei's position</span>If you can't win on heat, spend elsewhere</h2>
 
@@ -335,7 +329,7 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
     <tr><td>Memory capacity &divide; compute</td><td class="n">139</td><td class="n">32</td><td class="n hi">4.3&times;</td></tr>
   </tbody>
 </table>
-<div class="src">Bandwidth in TB/s, capacity in GB, compute normalised to FP8 (a low-precision number format). Comparison uses the commonly cited GB200 figures.</div>
+<div class="src">Bandwidth in TB/s, capacity in GB, compute normalised to FP8. Comparison uses the commonly cited GB200 figures.</div>
 
 <p>This is not "stronger." It is a different allocation. A kitchen with a small flame, a large pantry, and a wide pass.</p>
 
@@ -343,35 +337,25 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
 <h2><span class="sec-num">03 &middot; Why the allocation fits</span>Today's models are not compute-bound</h2>
 
-<p>To answer that, you need to know how current models are built.</p>
+<p>Because almost every frontier model today is an MoE, and sparse activation implies one thing: each token generated requires pulling the routed expert weights out of memory. How fast you can move them sets the latency — a hotter stove does not help if the ingredients have not arrived.</p>
 
-<p>The dominant approach is called <strong>MoE, mixture of experts</strong>. Picture a consultancy with a great many specialists. The firm employs a lot of people, but for any given case only a handful are called in; everyone else stays at their desk. The firm's total knowledge is huge, but the cost of handling one case is small.</p>
-
-<p>The benefit is obvious: you can make the model enormous without making the computation enormous. Almost every frontier model today is built this way.</p>
-
-<p>But there is a side effect, and it shows up most clearly during <strong>inference</strong> — that is, when the model is answering.</p>
-
-<p>Every token it produces requires pulling the relevant experts out of memory. How fast you can move them determines how long the user waits. At that point, a hotter flame doesn't help, because the ingredients haven't arrived yet.</p>
-
-<p><strong>In other words: for this class of model, memory bandwidth matters more than raw compute.</strong></p>
+<p><strong>So for this class of workload, the bottleneck is usually bandwidth, not compute.</strong></p>
 
 <p>And bandwidth is exactly where Ascend is relatively rich — not ahead in absolute terms, but rich <em>relative to its own compute</em>. That is what the 2.9&times; means.</p>
 
-<p>There is a second layer. Because one card holds only a fraction of the experts, cards have to exchange data constantly. This is called <strong>expert parallelism</strong>, or EP. The EP number tells you how many cards the experts are spread across.</p>
-
-<p>The larger the EP, the lighter the load on each card, and the more room is left for cache. The price is a sharp rise in communication. So how far you can push EP depends on how wide the pass is.</p>
+<p>There is a second layer. One card holds only a fraction of the experts, so cards must exchange data constantly — expert parallelism, or EP. The larger the EP, the lighter the load per card and the more room left for KV cache, but communication rises in step.</p>
 
 <p>Ascend has a relatively wide pass, so it can push EP further. Which brings us to the story of September to December 2026.</p>
 
 <h2><span class="sec-num">04 &middot; September and November</span>Same cards, 2.75&times; apart</h2>
 
-<p>On September 30, 2026, Huawei published a set of numbers that looked bad. Its position at the time was that the kernels — the low-level compute routines — were already close to the hardware's limit.</p>
+<p>On September 30, 2026, Huawei published a set of numbers that looked bad. Its position at the time was that the kernels were already close to the hardware's limit.</p>
 
 <p>That claim matters. It amounts to saying: this isn't a lack of optimisation, this is simply what the hardware does.</p>
 
 <p>On October 20, DeepSeek released DeepInfer, and one sentence in it clarified the situation: the kernels were indeed at their limit, but <strong>"larger EP sizes and combine remain under optimization."</strong></p>
 
-<p>What is combine? As described above, EP spreads experts across many cards. Each card finishes its share and must then send the results to whichever cards need them. That exchange is combine. It is pure communication overhead.</p>
+<p>combine is the step where each card in an EP group sends its share of the results to whichever cards need them. Pure communication overhead.</p>
 
 <p>And moving EP from 32 to 64 doubles the number of cards taking part, which doubles the traffic. If combine is poorly written, all the compute you carefully saved gets eaten by the network.</p>
 
@@ -380,8 +364,8 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 <p>On November 28 the optimisation landed on GitHub. On December 1, the numbers came out.</p>
 
 <div class="kpi">
-  <div><div class="v">2.75&times;</div><div class="l">Tokens per second per card<br>2,469 &rarr; roughly 6,800</div></div>
-  <div><div class="v">5.0&rarr;4.7</div><div class="l">Milliseconds per token<br>Users barely noticed</div></div>
+  <div><div class="v">2.75&times;</div><div class="l">Decode throughput per card (tok/s)<br>2,469 &rarr; roughly 6,800</div></div>
+  <div><div class="v">5.0&rarr;4.7</div><div class="l">Latency per token (ms)<br>Users barely noticed</div></div>
   <div><div class="v">32&rarr;64</div><div class="l">Expert-parallel size<br>Traffic doubled, and was absorbed</div></div>
   <div><div class="v">0</div><div class="l">Changes to chips, machines, model<br>Only the software moved</div></div>
 </div>
@@ -439,9 +423,7 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
 <p>Everything optimistic above rests on one premise: that there is enough memory. And that is precisely the most fragile link in the chain.</p>
 
-<p><strong>First, what HBM is.</strong> It stands for high-bandwidth memory — the stack of dark packages next to an AI chip. It isn't ordinary memory: many layers of DRAM are stacked vertically, thousands of microscopic holes (TSVs) are drilled through to connect them, and the whole stack is packaged together with the compute die.</p>
-
-<p>Why is it hard? Because you need three things at once: advanced DRAM process, precision stacking, and advanced packaging. Miss one and the rest is useless.</p>
+<p>HBM is hard because it needs three things at once: advanced DRAM process, precision stacking (TSVs through every layer), and advanced packaging. Miss one and the rest is useless.</p>
 
 <p>And those three happen to be exactly where export controls bite hardest. In December 2024, the United States added HBM2E and above to the restricted list — not chips, specifically memory.</p>
 
@@ -582,7 +564,7 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 <div class="blog-content lang-zh">
 <p>2026 年 12 月 1 日，DeepSeek 在 GitHub 上放出了一段推理代码，附带一张对比表。表里有一行数字，让不少人改了对一件事情的判断。</p>
 
-<p>同样一批华为昇腾 950DT 芯片，在同一批机器上跑同一个模型，每张卡每秒能处理的 token（可以粗略理解为“字数”）从 2469 涨到了约 6800。</p>
+<p>同样一批华为昇腾 950DT 芯片，在同一批机器上跑同一个模型，每卡 decode 吞吐从 2469 tok/s 涨到约 6800 tok/s。</p>
 
 <p>芯片没换，机器没换，模型也没换。换的是软件。</p>
 
@@ -593,15 +575,9 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
 <h2><span class="sec-num">01 &middot; 先把三个词说清楚</span>一张卡好不好，从来不是一个数字</h2>
 
-<p>要理解发生了什么，其实只需要三个概念。我尽量不用行话，用一个厨房来打比方。</p>
+<p>一张卡能不能跑好，取决于三样东西的配比：算力（灶台的火力）、显存带宽（仓库到灶台的取货速度）、卡间互联（几个厨师之间传菜的通道）。</p>
 
-<p><strong>第一个是算力。</strong>可以理解成灶台的火力。火越旺，单位时间能炒的菜越多。这是大家最熟悉、也最容易被拿来比较的指标。</p>
-
-<p><strong>第二个是显存带宽。</strong>模型的所有参数都存在显存里，计算的时候要把它们取出来。带宽就是“仓库到灶台的取货速度”。货再多，取不出来，灶台也只能空烧。</p>
-
-<p><strong>第三个是卡间互联。</strong>一张卡装不下整个模型，所以要很多张卡一起干活。互联就是“几个厨师之间传菜的通道”。通道窄，大家就得排队等着。</p>
-
-<p>传统上，大家比的是第一个。但真实世界里，瓶颈经常在第二和第三个上。尤其是最近两年流行的大模型，情况变得很不一样——这一点后面会讲。</p>
+<p>平时大家比的都是第一项。但真实负载的瓶颈经常在后两项上，尤其是最近两年成为主流的那类模型——这就是为什么把两组参数并排放、只比算力，会得出错误结论。</p>
 
 <h2><span class="sec-num">02 &middot; 昇腾的处境</span>火力拼不过，就把钱花在别处</h2>
 
@@ -625,7 +601,7 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
     <tr><td>显存容量 ÷ 算力</td><td class="n">139</td><td class="n">32</td><td class="n hi">4.3 倍</td></tr>
   </tbody>
 </table>
-<div class="src">单位：带宽为 TB/s，容量为 GB，算力按 FP8（一种低精度计算格式）折算。这张表的对比基准采用业内常用的 GB200 口径。</div>
+<div class="src">单位：带宽为 TB/s，容量为 GB，算力按 FP8 折算。这张表的对比基准采用业内常用的 GB200 口径。</div>
 
 <p>这不是“更强”，是“另一种配比”。一台火力小、但仓库大、通道宽的厨房。</p>
 
@@ -633,35 +609,25 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
 <h2><span class="sec-num">03 &middot; 为什么这种配比刚好有用</span>今天的模型，瓶颈不在算</h2>
 
-<p>要回答这个问题，得先知道现在的大模型是怎么长的。</p>
+<p>因为今天的前沿模型基本都是 MoE，而稀疏激活决定了一件事：每生成一个 token，都要把被路由到的那部分专家权重从显存里搬出来。搬运速度直接决定延迟——灶台再旺，货没到也只能等着。</p>
 
-<p>主流做法叫 <strong>MoE，混合专家</strong>。你可以把它想成一家有很多专家的咨询公司：公司总人数很多，但每来一个案子，只叫相关的几位专家，其他人不参与。这样公司的“知识总量”很大，但每次出动的成本很小。</p>
-
-<p>好处显而易见：模型可以做得极大，而计算量增加得不多。今天几乎所有前沿模型都是这个结构。</p>
-
-<p>但它带来一个副作用，而且恰恰在<strong>推理</strong>（也就是回答问题时）最明显：</p>
-
-<p>每回答一个字，都要把相关的“专家”从显存里搬出来一次。搬得快不快，直接决定你等多久。这时候，灶台的火再旺也没用，因为货还没取到。</p>
-
-<p><strong>换句话说，对这类模型来说，显存带宽比算力更要命。</strong></p>
+<p><strong>所以这类负载的瓶颈通常不在算力，而在带宽。</strong></p>
 
 <p>而昇腾恰恰在这一项上相对富裕——不是绝对领先，是“相对于它那点算力”显得富裕。这就是那个 2.9 倍的意义。</p>
 
-<p>还有第二层。因为一张卡只装得下一部分专家，卡与卡之间就要不停地交换数据。这个机制叫<strong>专家并行</strong>，业内简称 EP。EP 的数字，就是“把专家分散到多少张卡上”。</p>
-
-<p>EP 开得越大，每张卡负担越轻，能塞下的专家越少、留给缓存的余地越大。但代价是通信量暴涨。所以 EP 能开多大，取决于通道有多宽。</p>
+<p>还有第二层。一张卡只装得下一部分专家，卡与卡之间就要不停交换数据，也就是专家并行（EP）。EP 开得越大，单卡负担越轻、留给 KV cache 的余地越大，但通信量同步上升。所以 EP 能开多宽，取决于通道有多宽。</p>
 
 <p>昇腾的通道相对宽，所以它敢把 EP 开大。这就引出了 2026 年 9 月到 12 月那段故事。</p>
 
 <h2><span class="sec-num">04 &middot; 九月与十一月</span>同一批卡，为什么差了 2.75 倍</h2>
 
-<p>2026 年 9 月 30 日，华为公布了一组数据，很难看。当时华为的说法是：我们的 kernel（底层计算程序）已经接近硬件极限了。</p>
+<p>2026 年 9 月 30 日，华为公布了一组数据，很难看。当时华为的说法是：我们的 kernel 已经接近硬件极限了。</p>
 
 <p>这话很关键。它的意思是：不是我们没优化，是硬件就这样。</p>
 
 <p>10 月 20 日，DeepSeek 发布了 DeepInfer，里面有一句话把事情说清楚了：kernel 确实到极限了，但“<strong>更大的 EP 规模和 combine 仍在优化</strong>”。</p>
 
-<p>“combine”是什么？前面说 EP 把专家分散到很多卡上，每张卡算完自己那一份，要把结果汇总给需要它的卡——这个汇总就是 combine。它是一笔纯粹的通信开销。</p>
+<p>combine 是 EP 里各卡把自己那份结果汇总给需要它的那一步，纯通信开销。</p>
 
 <p>而 EP 从 32 扩到 64，意味着参与汇总的卡翻倍，通信量也直接翻倍。如果 combine 写得不好，辛苦省下来的算力，全被通信吃掉了。</p>
 
@@ -670,8 +636,8 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 <p>11 月 28 日，优化上了 GitHub。12 月 1 日，数据出来。</p>
 
 <div class="kpi">
-  <div><div class="v">2.75&times;</div><div class="l">单卡每秒处理 token 数<br>2469 &rarr; 约 6800</div></div>
-  <div><div class="v">5.0&rarr;4.7</div><div class="l">每个字的等待时间（毫秒）<br>用户感受几乎没有变化</div></div>
+  <div><div class="v">2.75&times;</div><div class="l">单卡 decode 吞吐（tok/s）<br>2469 &rarr; 约 6800</div></div>
+  <div><div class="v">5.0&rarr;4.7</div><div class="l">每 token 延迟（ms）<br>用户几乎无感</div></div>
   <div><div class="v">32&rarr;64</div><div class="l">专家并行的规模<br>通信量翻倍，但被消化掉了</div></div>
   <div><div class="v">0</div><div class="l">芯片、机器、模型的改动<br>变的只有软件</div></div>
 </div>
@@ -682,7 +648,7 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
 <h2><span class="sec-num">05 &middot; 为什么业内人士这么在意</span>因为这直接是一笔生意</h2>
 
-<p>benchmark（跑分）好看，不等于事情能成。真正决定能不能持续的，是钱。</p>
+<p>benchmark 好看，不等于事情能成。真正决定能不能持续的，是钱。</p>
 
 <p>推理服务的成本，大致可以拆成“每张卡每小时能产出多少”，再乘上电费、折旧、运维。单卡产出翻 2.75 倍，单位成本就降到原来的三分之一多一点。</p>
 
@@ -729,9 +695,7 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
 <p>前面所有的乐观，都建立在一个前提上：显存够用。而这恰恰是整条链上最脆弱的一环。</p>
 
-<p><strong>先解释一下 HBM。</strong>它就是“高带宽内存”，AI 芯片旁边那一摞黑方块。它不是普通的显存，而是把很多层存储芯片垂直叠起来，打上几千个微小的孔（叫 TSV）连成一体，再和计算芯片封装在一起。</p>
-
-<p>难在哪？三样东西同时要：先进的存储芯片制程、精密的堆叠工艺、先进的封装能力。缺一样都不行。</p>
+<p>HBM 的难，在于三样东西同时要：先进的 DRAM 制程、精密的堆叠工艺、先进的封装能力。缺一样都不行。</p>
 
 <p>而这三样，恰好是出口管制最精准的地方。2024 年 12 月，美国把 HBM2E 及以上的产品明确列入了管制清单——不是管芯片，是专门管内存。</p>
 
