@@ -254,25 +254,332 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
 <div class="blog-header">
   <a href="index.html" class="blog-back">&larr; 返回首页 / Back to Homepage</a>
-  <div class="blog-kicker">Industry Analysis &middot; 中国 AI 2027</div>
-  <h1 class="blog-title">昇腾与 DeepSeek：中国 AI 全栈的结构性转折</h1>
-  <p class="blog-subtitle">从一颗芯片的实测数字讲起——写给不做芯片、但关心这件事的人</p>
-  <div class="blog-meta">
+  <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:12px;">
+    <div style="flex:1; min-width:260px;">
+      <div class="blog-kicker lang-en active">Industry Analysis &middot; China AI 2027</div>
+      <div class="blog-kicker lang-zh">行业分析 &middot; 中国 AI 2027</div>
+      <h1 class="blog-title lang-en active">Ascend and DeepSeek: A Structural Turn in China's AI Stack</h1>
+      <h1 class="blog-title lang-zh">昇腾与 DeepSeek：中国 AI 全栈的结构性转折</h1>
+      <p class="blog-subtitle lang-en active">Starting from one measured number on a chip &mdash; for people who don't build chips but care where this goes</p>
+      <p class="blog-subtitle lang-zh">从一颗芯片的实测数字讲起——写给不做芯片、但关心这件事的人</p>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en" onclick="switchLang('en')">EN</button>
+      <button class="lang-btn" data-lang="zh" onclick="switchLang('zh')">ZH</button>
+    </div>
+  </div>
+  <div class="blog-meta lang-en active">
+    <span>Deli Chen</span>
+    <span>December 3, 2026</span>
+    <span>~22 min read</span>
+  </div>
+  <div class="blog-meta lang-zh">
     <span>陈德里</span>
     <span>2026 年 12 月 3 日</span>
     <span>约 22 分钟</span>
   </div>
   <div class="dl-row-top">
-    <a class="dl-btn" href="ascend_2027_report_zh.pdf" target="_blank">&#11015; 下载完整版 PDF（21 页，含全部图表与数据来源）</a>
+    <a class="dl-btn" href="ascend_2027_report_zh.pdf" target="_blank">&#11015; <span class="lang-en active">Download the full PDF (21 pages)</span><span class="lang-zh">下载完整版 PDF（21 页，含全部图表与数据来源）</span></a>
   </div>
-  <p class="disclaimer">
-    这是一篇行业分析，不是投资建议。文中出现的专业名词，第一次出现时都会用一句话解释。
-    数据和估算已尽量标注来源；凡是“估计”“推演”的地方，我会写明。
+  <p class="disclaimer lang-en active">
+    This is an industry analysis, not investment advice. Every technical term is explained the first time it appears. Sources are given where possible; wherever a figure is an estimate or an inference, the text says so.
+  </p>
+  <p class="disclaimer lang-zh">
+    这是一篇行业分析，不是投资建议。文中出现的专业名词，第一次出现时都会用一句话解释。数据和估算已尽量标注来源；凡是“估计”“推演”的地方，我会写明。
   </p>
 </div>
 
-<div class="blog-content">
+<div class="blog-content lang-en active">
+<p>December 1, 2026. DeepSeek pushed a piece of inference code to GitHub, along with a comparison table. One line in that table made a number of people revise a judgment they had been carrying for two years.</p>
 
+<p>The same batch of Huawei Ascend 950DT chips. The same machines. The same model. Throughput per card went from 2,469 tokens per second to roughly 6,800.</p>
+
+<p>The hardware didn't change. The model didn't change. What changed was the software.</p>
+
+<div class="callout">
+  <span class="tag">Why this matters</span>
+  <p>For two years the dominant view of Chinese AI has been: the chips are blocked, so sooner or later it stops. If that were true, the question for 2027 would not be "how far does Chinese AI get" — it would be "when does it stop." December's numbers suggest that judgment was premature.</p>
+</div>
+
+<h2><span class="sec-num">01 &middot; Three ideas first</span>A card is never one number</h2>
+
+<p>To understand what happened, you only need three concepts. I'll avoid jargon and use a kitchen.</p>
+
+<p><strong>The first is compute.</strong> Think of it as the heat of the stove. The hotter the flame, the more dishes per hour. This is the number everyone knows, and the one most comparisons are built on.</p>
+
+<p><strong>The second is memory bandwidth.</strong> Every parameter of the model sits in memory and has to be fetched before it can be used. Bandwidth is the speed from the pantry to the stove. It doesn't matter how much stock you hold if nobody can carry it out — the burner just sits there.</p>
+
+<p><strong>The third is interconnect.</strong> One card can't hold the whole model, so many cards work together. Interconnect is the pass between cooks. Narrow it, and everyone queues.</p>
+
+<p>Traditionally, people compare the first one. But in the real world the bottleneck is often the second or the third — and with the kind of models that became standard over the last two years, it usually is. More on that below.</p>
+
+<h2><span class="sec-num">02 &middot; Huawei's position</span>If you can't win on heat, spend elsewhere</h2>
+
+<p>Huawei's chips are fabricated by SMIC. SMIC's most advanced node is called N+3, broadly understood to be in the same class as TSMC's 5-nanometer; TSMC has already moved to 2-nanometer production.</p>
+
+<p>What does that gap mean in practice? For a die of the same area, SMIC can print roughly half as many transistors. The consequence: the Ascend 950DT has about 17% of the compute of an NVIDIA GB200.</p>
+
+<p>That is a hard gap. There is no clever way around it.</p>
+
+<p>But Huawei made a choice that is worth paying attention to. <strong>Since it cannot win on heat, it spends as much of its limited transistor budget as possible on the pantry and the pass.</strong></p>
+
+<p>Which is why the spec sheet looks slightly odd: the 950DT's memory bandwidth is half of GB200's, and its chip-to-chip interconnect is 44% of NVIDIA's. Every line is behind. But divide each of those numbers by the card's own compute, and the picture flips.</p>
+
+<table class="rtable">
+  <caption>Table 1 &mdash; "How much resource per unit of compute" — change the division, change the conclusion</caption>
+  <thead><tr><th>Metric</th><th class="n">Ascend 950DT</th><th class="n">NVIDIA GB200</th><th class="n">Ratio</th></tr></thead>
+  <tbody>
+    <tr><td>Compute (relative)</td><td class="n">17%</td><td class="n">100%</td><td class="n">6&times; behind</td></tr>
+    <tr><td>Memory bandwidth &divide; compute</td><td class="n">3.87</td><td class="n">1.33</td><td class="n hi">2.9&times;</td></tr>
+    <tr><td>Interconnect &divide; compute</td><td class="n">0.77</td><td class="n">0.30</td><td class="n hi">2.6&times;</td></tr>
+    <tr><td>Memory capacity &divide; compute</td><td class="n">139</td><td class="n">32</td><td class="n hi">4.3&times;</td></tr>
+  </tbody>
+</table>
+<div class="src">Bandwidth in TB/s, capacity in GB, compute normalised to FP8 (a low-precision number format). Comparison uses the commonly cited GB200 figures.</div>
+
+<p>This is not "stronger." It is a different allocation. A kitchen with a small flame, a large pantry, and a wide pass.</p>
+
+<p>The question is whether such a kitchen is actually useful.</p>
+
+<h2><span class="sec-num">03 &middot; Why the allocation fits</span>Today's models are not compute-bound</h2>
+
+<p>To answer that, you need to know how current models are built.</p>
+
+<p>The dominant approach is called <strong>MoE, mixture of experts</strong>. Picture a consultancy with a great many specialists. The firm employs a lot of people, but for any given case only a handful are called in; everyone else stays at their desk. The firm's total knowledge is huge, but the cost of handling one case is small.</p>
+
+<p>The benefit is obvious: you can make the model enormous without making the computation enormous. Almost every frontier model today is built this way.</p>
+
+<p>But there is a side effect, and it shows up most clearly during <strong>inference</strong> — that is, when the model is answering.</p>
+
+<p>Every token it produces requires pulling the relevant experts out of memory. How fast you can move them determines how long the user waits. At that point, a hotter flame doesn't help, because the ingredients haven't arrived yet.</p>
+
+<p><strong>In other words: for this class of model, memory bandwidth matters more than raw compute.</strong></p>
+
+<p>And bandwidth is exactly where Ascend is relatively rich — not ahead in absolute terms, but rich <em>relative to its own compute</em>. That is what the 2.9&times; means.</p>
+
+<p>There is a second layer. Because one card holds only a fraction of the experts, cards have to exchange data constantly. This is called <strong>expert parallelism</strong>, or EP. The EP number tells you how many cards the experts are spread across.</p>
+
+<p>The larger the EP, the lighter the load on each card, and the more room is left for cache. The price is a sharp rise in communication. So how far you can push EP depends on how wide the pass is.</p>
+
+<p>Ascend has a relatively wide pass, so it can push EP further. Which brings us to the story of September to December 2026.</p>
+
+<h2><span class="sec-num">04 &middot; September and November</span>Same cards, 2.75&times; apart</h2>
+
+<p>On September 30, 2026, Huawei published a set of numbers that looked bad. Its position at the time was that the kernels — the low-level compute routines — were already close to the hardware's limit.</p>
+
+<p>That claim matters. It amounts to saying: this isn't a lack of optimisation, this is simply what the hardware does.</p>
+
+<p>On October 20, DeepSeek released DeepInfer, and one sentence in it clarified the situation: the kernels were indeed at their limit, but <strong>"larger EP sizes and combine remain under optimization."</strong></p>
+
+<p>What is combine? As described above, EP spreads experts across many cards. Each card finishes its share and must then send the results to whichever cards need them. That exchange is combine. It is pure communication overhead.</p>
+
+<p>And moving EP from 32 to 64 doubles the number of cards taking part, which doubles the traffic. If combine is poorly written, all the compute you carefully saved gets eaten by the network.</p>
+
+<p>So the September conclusion was only half right. Judged purely on computation, the hardware was at its limit. But in the end-to-end path, a large piece was still unoptimised.</p>
+
+<p>On November 28 the optimisation landed on GitHub. On December 1, the numbers came out.</p>
+
+<div class="kpi">
+  <div><div class="v">2.75&times;</div><div class="l">Tokens per second per card<br>2,469 &rarr; roughly 6,800</div></div>
+  <div><div class="v">5.0&rarr;4.7</div><div class="l">Milliseconds per token<br>Users barely noticed</div></div>
+  <div><div class="v">32&rarr;64</div><div class="l">Expert-parallel size<br>Traffic doubled, and was absorbed</div></div>
+  <div><div class="v">0</div><div class="l">Changes to chips, machines, model<br>Only the software moved</div></div>
+</div>
+
+<p>So the 2.75&times; was not the chip getting stronger. It was part of the software debt being repaid.</p>
+
+<p>The significance goes beyond the number itself. <strong>It shows that a hardware shortfall can be partly bought back in software</strong> — but how much you buy back depends on whether you are willing to let the people who understand the model descend into the lowest layers of the code.</p>
+
+<h2><span class="sec-num">05 &middot; Why the industry cares</span>Because this is a business</h2>
+
+<p>A good benchmark is not the same as a viable business. What decides whether something continues is money.</p>
+
+<p>The cost of an inference service comes down, roughly, to how much each card produces per hour, multiplied by power, depreciation and operations. If output per card rises 2.75&times;, unit cost falls to a little over a third.</p>
+
+<p>By some estimates, at prevailing rental prices this configuration can clear gross margins above 80%, with a payback period for compute roughly on par with an NVIDIA-based deployment.</p>
+
+<p>On December 1, DeepSeek published the table below in its official WeChat account. This is not a benchmark; it is production data from its own service, observed between 4 and 6 pm that day.</p>
+
+<table class="rtable">
+  <caption>Table 2 &mdash; DeepSeek-V4.1-Flash production data (DeepSeek official, 2026-12-01)</caption>
+  <thead>
+    <tr><th>Stage</th><th>Metric</th><th class="n">950DT-PC16 UBL128</th><th class="n">A competitor</th></tr>
+  </thead>
+  <tbody>
+    <tr><td rowspan="6">prefill</td><td>Peak throughput per card (cache misses)</td><td class="n">26.03K tps</td><td class="n">77.74K tps</td></tr>
+    <tr><td>Peak throughput per card (cache hits)</td><td class="n">929.6K tps</td><td class="n">2.776M tps</td></tr>
+    <tr><td>Average input cache hit rate</td><td class="n" colspan="2">97.20%</td></tr>
+    <tr><td>Time to first token (TTFT), P50</td><td class="n">277 ms</td><td class="n">205 ms</td></tr>
+    <tr><td>Time to first token (TTFT), P90</td><td class="n">459 ms</td><td class="n">380 ms</td></tr>
+    <tr><td>Average input length</td><td class="n" colspan="2">98.44K tokens</td></tr>
+    <tr><td rowspan="2">decode</td><td>Throughput per card</td><td class="n">7.409K tps</td><td class="n">17.84K tps</td></tr>
+    <tr><td>Output speed</td><td class="n">137.9 tps</td><td class="n">238.9 tps</td></tr>
+    <tr><td>kvcache</td><td>Retention after inactivity</td><td class="n" colspan="2">Over 72 hours</td></tr>
+    <tr><td>Revenue</td><td>Revenue per card-hour (off-peak, prefill at 80% load)</td><td class="n hi">$17.6<br>&yen;117.9</td><td class="n">$47.5<br>&yen;318.1</td></tr>
+  </tbody>
+</table>
+<div class="src">Observed 16:00&ndash;18:00 Beijing time, 2026/12/01. P:D card ratio: 950DT 1.24:1, competitor 1:1. Off-peak pricing assumes &yen;0.02/M cached, &yen;1/M uncached input, &yen;4/M output, at 1 USD = 6.7 CNY.</div>
+
+<p>Two ratios in this table are worth the attention.</p>
+
+<p>First, <strong>decode throughput per card is 7.409K against 17.84K — about 41.5%</strong>. And as noted earlier, Ascend's compute is 17% of the competitor's. Divide the two and the throughput produced per unit of compute is 2.4&times; the competitor's. The three "divide by compute" ratios from earlier have become concrete numbers.</p>
+
+<p>Second, <strong>revenue per card-hour is &yen;117.9 against &yen;318.1 — about 37%</strong>. Slightly below 41.5%, because Ascend's pricing is itself lower. Sell cheaper and still earn more than a third of what the competitor earns, then squeeze the cost side, and the margin appears.</p>
+
+<div class="callout">
+  <span class="tag">A note on methodology</span>
+  <p>The 7.4K in this table is a blended production number. It is not the same operating point as the "2.75&times;" figure earlier (a like-for-like before-and-after at matched latency, around 6,800): here each user gets 137.9 tokens/s, there it was 212. Both are correct. Don't compare them directly.</p>
+</div>
+
+<p>If that estimate holds, the implication is substantial: <strong>even with 17% of the compute and 40% of the throughput, as long as it is cheap enough and good enough, the business can run.</strong> And a business that runs buys the next batch of cards, the next data hall, the next team.</p>
+
+<p>That is the beginning of a positive loop. It is also why this number matters far more than two benchmark points.</p>
+
+<h2><span class="sec-num">06 &middot; The wall</span>Memory is harder than logic</h2>
+
+<p>Everything optimistic above rests on one premise: that there is enough memory. And that is precisely the most fragile link in the chain.</p>
+
+<p><strong>First, what HBM is.</strong> It stands for high-bandwidth memory — the stack of dark packages next to an AI chip. It isn't ordinary memory: many layers of DRAM are stacked vertically, thousands of microscopic holes (TSVs) are drilled through to connect them, and the whole stack is packaged together with the compute die.</p>
+
+<p>Why is it hard? Because you need three things at once: advanced DRAM process, precision stacking, and advanced packaging. Miss one and the rest is useless.</p>
+
+<p>And those three happen to be exactly where export controls bite hardest. In December 2024, the United States added HBM2E and above to the restricted list — not chips, specifically memory.</p>
+
+<table class="rtable">
+  <caption>Table 3 &mdash; The same HBM3E, a threefold yield gap</caption>
+  <thead><tr><th>Supplier</th><th class="n">Current yield</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>SK hynix</td><td class="n">~70%</td><td>In volume production, moving to HBM4</td></tr>
+    <tr><td>CXMT</td><td class="n warn">20&ndash;30%</td><td>HBM3E volume production only began in late 2026</td></tr>
+  </tbody>
+</table>
+<div class="src">Yields are supply-chain and brokerage estimates; no company publishes them officially. A threefold yield gap means roughly a threefold cost gap.</div>
+
+<p>Huawei's response on the 950 tells you where the constraint really is: it split memory into two parts.</p>
+
+<p>One is called HiBL — more capacity (128 GB) but lower bandwidth (1.6 TB/s), for workloads that don't need bandwidth. The other is HiZQ — high bandwidth (4 TB/s) but only 144 GB of capacity, for the bandwidth-sensitive inference work.</p>
+
+<p><strong>Those parameters are effectively a medical report.</strong> Bandwidth is the part it can work on: stack more layers, widen the interface. Capacity is the part it cannot: that depends on the process behind a single DRAM die. So bandwidth went up, and capacity had to be accepted.</p>
+
+<p>This is why I keep saying the process gap is a slope you can climb, while memory is a step you have to jump. If the jump fails, everything above needs a discount.</p>
+
+<h2><span class="sec-num">07 &middot; Money and power</span>How the resources were assembled</h2>
+
+<p>In 2026, DeepSeek raised two rounds within six months, totalling about 150 billion yuan — roughly 21 billion dollars. That is top-tier by global standards.</p>
+
+<p>More interesting than the amount is the shareholder list: <strong>both CXMT and SMIC are in it.</strong> The company that supplies its memory and the company that fabricates its chips both became shareholders.</p>
+
+<p>That is unusual in industrial history. It says this is no longer a simple buyer-supplier relationship, but "I supply the ammunition, you go clear the road."</p>
+
+<p>The money went mainly to two things: buying cards, and building data halls.</p>
+
+<p>The site is Ulanqab, in Inner Mongolia, about 350 km northwest of Beijing. The plan is 160,000 Ascend 950DT chips; the chip purchase alone exceeds 40 billion yuan.</p>
+
+<p>Why Ulanqab? The usual answer is "cheap electricity." But run the numbers and that isn't quite it: the annual saving on power is on the order of one to two billion yuan, which is not decisive against a 40 billion yuan chip bill.</p>
+
+<p>The real reason is that <strong>in eastern China you cannot get a 1-gigawatt grid connection.</strong> You queue, you wait for approval, you pay enormous capacity fees. In Ulanqab, a 1 GW connection is standard infrastructure for a national computing hub: quotas, green power, land, and a three-to-four millisecond fibre round trip to Beijing.</p>
+
+<p>It isn't that power is cheaper. It's that power is <em>available</em>.</p>
+
+<p>One easily missed detail: this first phase buys 950DT, not 960. The 950DT is the inference-oriented part; the 960 is the one built for training, due in the first quarter of 2027. So phase one is essentially an inference and reinforcement-learning farm, not a training cluster. The large headroom in that 1 GW allocation is there for the 960 in phase two.</p>
+
+<h2><span class="sec-num">08 &middot; What the state can do</span>It can create demand. It cannot create yield.</h2>
+
+<p>None of this happens without policy. But the limits of what policy can do are clearer than many people assume.</p>
+
+<p><strong>What it can do:</strong> provide money (the national IC fund, local funds, the STAR Market), provide demand (government procurement, carrier tenders, publicly built AI compute centres), provide coordination (how capacity is allocated), and provide talent (overseas recruitment).</p>
+
+<p>"Providing demand" is the most underrated of these. The market will not pay a premium for chips with 30% yield. Fiscal money will. Building national compute clusters directly on domestic chips is, in effect, socialising the cost of low yield through orders.</p>
+
+<p><strong>What it cannot do:</strong> lift yield from 30% to 70%, or turn a lithography prototype into a production line.</p>
+
+<p>Those two things only come with time. And history is instructive here: China has done very well in industries of the "scale plus iteration" type — high-speed rail, displays, solar, batteries — and has struggled repeatedly in "single-point deep tech" — aircraft engines, EDA, lithography. Semiconductors belong to the second category.</p>
+
+<p>So a reasonable expectation is this: <strong>capacity and demand can be pulled up; the gap in yield and process know-how remains, but stops being fatal.</strong></p>
+
+<h2><span class="sec-num">09 &middot; So, 2027</span>Three possibilities</h2>
+
+<p>Gathering all the threads, three outcomes are plausible for 2027.</p>
+
+<h3>One: it closes early (about one in four)</h3>
+
+<p>The 960 ships on time, CXMT's yield clears 50%, and SMIC's capacity expands. DeepSeek trains a model on Ascend that is close to the frontier.</p>
+
+<p>That year, the sentence "China cannot train frontier models" is falsified. But note: this is not parity. It only turns "impossible" into "possible."</p>
+
+<h3>Two: expensive and late (about one in two — the base case)</h3>
+
+<p>The 960 slips by a quarter or two, memory supply is tight, and long training runs occasionally fail. Inference stays strong; training sees only small-scale validation, no frontier-scale run.</p>
+
+<p>China keeps its seat at the table but does not get the deal. Markets go through a correction in expectations, but nothing collapses.</p>
+
+<p>This is the path I consider most likely.</p>
+
+<h3>Three: the step is missed (about one in four)</h3>
+
+<p>Memory yield stays stuck at 20&ndash;30%, sanctions extend to packaging equipment, and the 960 slips by more than two quarters.</p>
+
+<p>Ascend stays an "inference-optimised chip," training keeps relying on existing NVIDIA stock, and the gap widens again — this time because the path is broken, not because it is slow.</p>
+
+<table class="rtable">
+  <caption>Table 4 &mdash; Three scenarios and the signals to watch</caption>
+  <thead><tr><th>Scenario</th><th class="n">Odds</th><th>Trigger</th><th>Number to watch</th></tr></thead>
+  <tbody>
+    <tr><td>Closes early</td><td class="n">25%</td><td>960 on time, yield above 50%</td><td>CXMT monthly capacity</td></tr>
+    <tr><td>Expensive and late</td><td class="n">50%</td><td>Modest delays, tight supply</td><td>960 shipping date</td></tr>
+    <tr><td>Step missed</td><td class="n">25%</td><td>Yield stalls, sanctions tighten</td><td>US control lists</td></tr>
+  </tbody>
+</table>
+<div class="src">Probabilities are subjective, not statistical. Three buckets, because anything finer would be false precision.</div>
+
+<p>There is one signal that appears earlier than all three: <strong>when DeepSeek stops shipping kernel patches.</strong></p>
+
+<p>What it is doing now is, in essence, hand-patching an immature software stack. If a future release no longer needs that, the stack has genuinely become usable. Only then does the miracle turn into a capability.</p>
+
+<h2><span class="sec-num">10 &middot; If inference really gets cheap</span>The first thing to change isn't the model companies</h2>
+
+<p>Everything above is the supply side. The real impact lands on the demand side.</p>
+
+<p>If cost per token really falls to a third, the first thing disrupted is not the companies building models. It is <strong>the people using them</strong>. Customer service, coding assistance, content production, education, legal search — the break-even lines in all of these move down. Long-tail use cases that nobody built because they were unaffordable suddenly become viable.</p>
+
+<p>And that is precisely what China is good at: taking something that is already good enough and whose price has been forced down, and spreading it across an enormous number of use cases. Solar, batteries, electric vehicles — that is how those were won. Not by inventing first, but by pushing cost below what others could match.</p>
+
+<p>But there is a premise that is often forgotten: <strong>cheap only works if it is also good enough.</strong> If capability is a notch behind, no price will spread it, because users will not accept an unreliable result in exchange for the money they save.</p>
+
+<p>So what is worth watching in 2027, beyond "can they train it," is something more mundane: <strong>when does a model on domestic compute become genuinely good enough and cheap enough for real business.</strong> That is the moment the industry's centre of gravity shifts from the chip story to the application story.</p>
+
+<h2><span class="sec-num">11 &middot; Conclusion</span>From "impossible" to "expensive and late"</h2>
+
+<p>Weighting the three scenarios, what most likely happens in 2027 is neither that China catches up nor that it falls away, but this:</p>
+
+<div class="verdict">
+  <span class="tag">The core judgment</span>
+  China can train frontier models — but more expensively, and later. The binding constraint shifts from "cannot buy it" to "can build it, but not fast and not cheap."
+</div>
+
+<p>That doesn't sound like good news. But "impossible" and "expensive and late" are entirely different situations. The first is an ending. The second is a competition.</p>
+
+<p>And competition means the contest is over cost, engineering, organisation and time. On those four, China holds a reasonable hand — that is how it won solar, batteries and electric vehicles over the past decade.</p>
+
+<p>So the question worth asking may not be "can they catch up," but another one:</p>
+
+<div class="callout ok">
+  <span class="tag">The question for 2027</span>
+  <p>After they catch up, will they still need heroes?<br>If it still takes a handful of brilliant people working through the night on the code to make it run, then this has not yet become industrial capability. If it no longer does, that is the real watershed.</p>
+</div>
+
+<div class="divider">&middot; &middot; &middot;</div>
+
+<p style="font-size:0.85em; color:var(--text-dim);">Every number here comes from Huawei Connect's public materials, CANN specification documents, TrendForce and Counterpoint industry reports, SemiAnalysis teardowns, and reporting by Reuters, Bloomberg and Nikkei. Where a figure is an estimate, the text says so — "about", "roughly", "by some estimates". The fuller technical detail, charts and sources are in the PDF below.</p>
+<div class="cta-box">
+  <p><strong>The full report (21 pages)</strong></p>
+  <p style="font-size:0.88em; color:var(--text-dim); margin-top:6px;">Every spec table, the HBM supply-chain comparison, interconnect topology, the full scenario work, and a self-check list of what would refute it.</p>
+  <a class="btn" href="ascend_2027_report_zh.pdf" target="_blank">Download PDF &rarr;</a>
+  <span class="cta-sub">A4 &middot; 21 pages &middot; 3.6 MB &middot; in Chinese</span>
+</div>
+</div>
+
+<div class="blog-content lang-zh">
 <p>2026 年 12 月 1 日，DeepSeek 在 GitHub 上放出了一段推理代码，附带一张对比表。表里有一行数字，让不少人改了对一件事情的判断。</p>
 
 <p>同样一批华为昇腾 950DT 芯片，在同一批机器上跑同一个模型，每张卡每秒能处理的 token（可以粗略理解为“字数”）从 2469 涨到了约 6800。</p>
@@ -554,14 +861,12 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 <div class="divider">&middot; &middot; &middot;</div>
 
 <p style="font-size:0.85em; color:var(--text-dim);">本文的所有数字，来自华为全联接大会的公开材料、CANN 的规格文档、TrendForce 与 Counterpoint 的行业报告、SemiAnalysis 的拆解，以及路透、彭博、Nikkei 的报道。凡是估算，文中都注明了“大约”“估计”或“推演”。更完整的技术细节、图表和数据来源，在下面的 PDF 里。</p>
-
-</div><!-- /blog-content -->
-
 <div class="cta-box">
   <p><strong>完整版报告（21 页）</strong></p>
   <p style="font-size:0.88em; color:var(--text-dim); margin-top:6px;">包含全部规格表、HBM 产业链对比、互联拓扑、三种情景的完整推演，以及一份“什么会推翻本报告”的自检清单。</p>
   <a class="btn" href="ascend_2027_report_zh.pdf" target="_blank">下载 PDF &rarr;</a>
   <span class="cta-sub">A4 排版 &middot; 21 页 &middot; 3.6 MB</span>
+</div>
 </div>
 
 </div><!-- /container -->
@@ -571,6 +876,22 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
     <p>&copy; 2026 Deli Chen &middot; <a href="index.html">Homepage</a></p>
   </div>
 </footer>
+
+<script>
+function switchLang(lang) {
+  document.querySelectorAll('.lang-en, .lang-zh').forEach(function (el) { el.classList.remove('active'); });
+  document.querySelectorAll('.lang-' + lang).forEach(function (el) { el.classList.add('active'); });
+  document.querySelectorAll('.lang-btn').forEach(function (btn) { btn.classList.toggle('active', btn.getAttribute('data-lang') === lang); });
+  document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+  if (history.replaceState) { history.replaceState(null, '', '#' + lang); }
+}
+(function () {
+  var h = (location.hash || '').replace('#', '');
+  var lang = (h === 'zh' || h === 'en') ? h
+    : ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  switchLang(lang);
+})();
+</script>
 
 </body>
 </html>
