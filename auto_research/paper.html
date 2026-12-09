@@ -365,13 +365,10 @@ footer a { color: var(--accent); }
     <div class="ps"><span class="pn">18</span> pages</div>
     <div class="ps"><span class="pn">44%</span> within 1yr</div>
     <div class="ps"><span class="pn">40%</span> accepted</div>
-    <div class="ps"><span class="pn">15</span> tables</div>
-    <div class="ps"><span class="pn">8</span> figures</div>
     <div class="ps"><span class="score-badge score-8">8.0/10</span> review</div>
   </div>
   <div class="btn-group">
-    <button class="preview-btn" onclick="openPDF('embodied_llm_survey_en.pdf', 'Paper #5 (EN): Embodied AI &times; LLMs')">Preview EN</button>
-    <button class="preview-btn" onclick="openPDF('embodied_llm_survey.pdf', 'Paper #5 (中文): 具身智能 × 大语言模型')">预览中文</button>
+    <button class="preview-btn" onclick="openCurrentPDF()">Online Preview</button>
     <a href="embodied_llm_survey_en.pdf" download class="dl-link">EN PDF (0.9 MB)</a>
     <a href="embodied_llm_survey.pdf" download class="dl-link">中文 PDF (2.0 MB)</a>
     <button class="bib-btn" onclick="toggleBib('bib5')">Cite (BibTeX)</button>
@@ -544,6 +541,12 @@ footer a { color: var(--accent); }
 </div>
 
 <script>
+function openCurrentPDF() {
+  var zh = document.querySelector('.lang-zh.active') !== null;
+  if (zh) openPDF('embodied_llm_survey.pdf', 'Paper #5 (中文): 具身智能 \u00d7 大语言模型');
+  else openPDF('embodied_llm_survey_en.pdf', 'Paper #5 (EN): Embodied AI \u00d7 LLMs');
+}
+
 function openPDF(url, title) {
   const modal = document.getElementById('pdfModal');
   const frame = document.getElementById('pdfFrame');
