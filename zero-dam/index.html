@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111a22"><title>零号大坝 · 行政楼 | 3D 空间导览</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage" aria-label="行政楼三维模型"></main>
+<div id="overlay"></div>
+<header>
+ <div class="identity"><svg width="49" height="52" viewBox="0 0 49 52" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M24.5 2 46 14.5v23L24.5 50 3 37.5v-23Z"/><path d="m3 14.5 21.5 12.3L46 14.5M24.5 27v23M13.8 20.6v-6.3L24.5 8l10.7 6.3v6.3M9 25l10 5.7v10.8M40 25l-10 5.7v10.8"/><path fill="currentColor" stroke="none" d="m24.5 14 6 3.5-6 3.5-6-3.5z"/></svg>
+  <div><div class="eyebrow">ZERO DAM <span>/</span> ADMINISTRATION</div><h1>零号大坝 <i>·</i> 行政楼</h1></div>
+ </div>
+ <div class="tools">
+ <button id="tags" title="显示或隐藏标注" aria-label="显示或隐藏标注" class="on" data-icon="pin"></button>
+ <button id="info" title="模型说明与下载" aria-label="模型说明与下载" data-icon="info"></button>
+ <button id="full" title="切换全屏" aria-label="切换全屏" data-icon="full"></button>
+ </div>
+</header>
+<nav id="floors" aria-label="楼层"></nav>
+<div id="compass"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" stroke-dasharray="1 6.854" fill="none" stroke="#98acb8" stroke-width="3"/><path d="m40 18 7 25-7-4-7 4z" fill="#7ce3cb"/><path d="m40 62-7-19 7 4 7-4z" fill="#8797a1"/><text x="40" y="8" fill="#dce9e8" font-size="11" text-anchor="middle">N</text></svg></div>
+<div id="zoom" class="panel"><button id="home" title="复位视角" aria-label="复位视角" data-icon="home"></button><hr><button id="plus" title="放大" aria-label="放大" data-icon="plus"></button><button id="minus" title="缩小" aria-label="缩小" data-icon="minus"></button></div>
+<div id="footer"><div id="scale"><div>10 m</div><b></b></div><div id="status"></div></div>
+<div id="hint"></div>
+<nav class="panel" id="modes" aria-label="查看模式">
+ <button id="orbit" class="on" data-icon="cube">环绕</button>
+ <button id="plan" data-icon="plan">俯视</button>
+ <button id="walk" data-icon="walk">漫游</button>
+ <button id="pano" data-icon="pano">实景</button>
+</nav>
+<div id="pick" class="panel" hidden></div><div id="stick" hidden><b></b></div>
+<dialog id="about">
+ <button class="close" aria-label="关闭" data-icon="close"></button>
+ <div class="eyebrow">ABOUT THE MODEL</div><h2>行政楼空间重建</h2>
+ <p>西楼以采光中庭为中心，二层南北两条连廊通往东楼，地下还有一条连接两栋建筑的设备通道。</p>
+ <p>建筑轮廓、墙体、楼板与楼梯来自资料包的碰撞几何。外墙色彩、玻璃、屋面设备、绿化和部分陈设按照片补绘。三层展示可辨认的平台与上部结构，未核实的新版密室未作推定。</p>
+ <p>拖动旋转，右键或双指平移，滚轮或双指缩放。点标注可聚焦；漫游时拖动转头，WASD 行走，Shift 加速，Esc 返回。</p>
+ <a href="./admin.glb?v=2" download="Zero-Dam-Administration.glb" data-icon="download">下载 3D 模型 · GLB</a>
+ <small>《三角洲行动》学习重建 · 实景与原始素材归原作者所有<br>来源：官方地图及全景、QH190311 / delta-force-3d-map、BV1vztJzvEQt　·　渲染：Three.js</small>
+</dialog>
+<div id="loading"><strong>正在载入行政楼</strong><progress></progress></div>
+<script type="module" src="./app.js?v=3"></script>
+</body></html>
