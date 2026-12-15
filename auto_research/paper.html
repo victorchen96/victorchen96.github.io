@@ -221,7 +221,7 @@ footer a { color: var(--accent); }
 <div class="global-stats">
   <div class="stat"><div class="n">6</div><div class="l">Papers</div></div>
   <div class="stat"><div class="n">1356</div><div class="l">Citations</div></div>
-  <div class="stat"><div class="n">297</div><div class="l">Pages</div></div>
+  <div class="stat"><div class="n">298</div><div class="l">Pages</div></div>
   <div class="stat"><div class="n">8.3</div><div class="l">Avg Score</div></div>
   <div class="stat"><div class="n">285B</div><div class="l">RL Experiment</div></div>
   <div class="stat"><div class="n">17+</div><div class="l">Subagents</div></div>
@@ -390,20 +390,20 @@ footer a { color: var(--accent); }
   <span class="badge badge-p6">Paper #6</span>
   <h2 class="lang-en active">Survey: LLM for Computer-Use Agents &mdash; From UI Grounding to Long-Horizon Reliability</h2>
   <h2 class="lang-zh">计算机使用智能体综述：从界面接地到长时程可靠性</h2>
-  <div class="abstract-text lang-en active">Takes <em>error compounding</em> as the unifying lens: with per-step accuracy <i>p</i> and horizon <i>n</i>, task success is roughly <i>p<sup>n</sup></i> &mdash; at <i>p</i>=0.95 a 20-step task succeeds only 36% of the time. That single expression explains why grounding benchmarks reach 90%+ while OSWorld sits at 20&ndash;40%, why cross-benchmark comparisons fail, and why better grounding beats better planning. Covers 98 graded references, 1,954 harvested 2025&ndash;2026 papers, a two-axis taxonomy (observation modality &times; action generation), five method families, and safety treated as an architectural problem. <span style="font-size:0.85em;color:var(--text-dim)">(Full text in Chinese.)</span></div>
-  <div class="abstract-text lang-zh">以<em>误差复利</em>为主线：单步正确率 <i>p</i>、任务步数 <i>n</i> 时成功率约为 <i>p<sup>n</sup></i>——<i>p</i>=0.95 时 20 步任务只有 36% 成功率。这一个式子解释了为什么接地基准能到 90% 以上而 OSWorld 只有 20–40%、为什么跨基准比较常失效、为什么接地与错误恢复比更强的规划更值钱。覆盖 98 篇分级引用、1,954 篇 2025–2026 年论文语料、双轴分类法（观测模态 × 动作生成）、五族方法与作为架构问题的安全。</div>
+  <div class="abstract-text lang-en active">Takes <em>error compounding</em> as the unifying lens: with per-step accuracy <i>p</i> and horizon <i>n</i>, task success is roughly <i>p<sup>n</sup></i> &mdash; at <i>p</i>=0.95 a 20-step task succeeds only 36% of the time. That single expression explains why grounding benchmarks reach 90%+ while OSWorld sits at 20&ndash;40%, why cross-benchmark comparisons fail, and why better grounding beats better planning. Covers 98 graded references, 1,954 harvested 2025&ndash;2026 papers, a two-axis taxonomy (observation modality &times; action generation), five method families, and safety treated as an architectural problem. v1.1 adds the December 2026 product case (ChatGPT Skydive), mapping the turn-based vs. streaming debate onto the error model. <span style="font-size:0.85em;color:var(--text-dim)">(Full text in Chinese.)</span></div>
+  <div class="abstract-text lang-zh">以<em>误差复利</em>为主线：单步正确率 <i>p</i>、任务步数 <i>n</i> 时成功率约为 <i>p<sup>n</sup></i>——<i>p</i>=0.95 时 20 步任务只有 36% 成功率。这一个式子解释了为什么接地基准能到 90% 以上而 OSWorld 只有 20–40%、为什么跨基准比较常失效、为什么接地与错误恢复比更强的规划更值钱。覆盖 98 篇分级引用、1,954 篇 2025–2026 年论文语料、双轴分类法（观测模态 × 动作生成）、五族方法与作为架构问题的安全。v1.1 增补 2026-12 的产品案例（ChatGPT Skydive），把回合制/流式之争对到误差模型上。</div>
   <div class="paper-stats">
     <div class="ps"><span class="pn">98</span> citations</div>
-    <div class="ps"><span class="pn">14</span> pages</div>
+    <div class="ps"><span class="pn">15</span> pages</div>
     <div class="ps"><span class="pn">64%</span> within 1yr</div>
     <div class="ps"><span class="pn">47%</span> accepted</div>
     <div class="ps"><span class="score-badge score-8">7.5/10</span> review</div>
   </div>
   <div class="btn-group">
     <button class="preview-btn" onclick="openPDF('cua_survey.pdf', 'Paper #6: LLM for Computer-Use Agents')">Online Preview</button>
-    <a href="cua_survey.pdf" download class="dl-link">Download (1.7 MB)</a>
+    <a href="cua_survey.pdf" download class="dl-link">Download (1.8 MB)</a>
     <button class="bib-btn" onclick="toggleBib('bib6')">Cite (BibTeX)</button>
-    <span class="version-tag">V1 &middot; 2026-12-11</span>
+    <span class="version-tag">V1.1 &middot; 2026-12-15</span>
   </div>
   <div class="bib-block" id="bib6">
     <button class="bib-copy-inline" onclick="copyBib('bib6')">Copy</button>@article{chendeli_202612_cua_survey,
@@ -447,7 +447,7 @@ footer a { color: var(--accent); }
   </table>
 
   <p style="font-size:0.8rem;color:var(--text-dim);margin-top:0.75rem;line-height:1.6;">
-    Note: this table aggregates the June 2026 run (Papers&nbsp;#1&ndash;#4). Papers&nbsp;#5 and #6 were produced later under the same protocol: #5 has 100 citations / 18 pages / 15 tables / 8 figures (8.0/10); #6 has 98 citations / 14 pages / 12 tables / 6 figures (7.5/10, Gate&nbsp;2 still open).
+    Note: this table aggregates the June 2026 run (Papers&nbsp;#1&ndash;#4). Papers&nbsp;#5 and #6 were produced later under the same protocol: #5 has 100 citations / 18 pages / 15 tables / 8 figures (8.0/10); #6 has 98 citations / 15 pages / 14 tables / 6 figures (7.5/10, Gate&nbsp;2 still open).
     The header totals above include it.
   </p>
 
