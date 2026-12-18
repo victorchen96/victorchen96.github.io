@@ -297,12 +297,12 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
   <div class="blog-meta lang-en active">
     <span>Deli Chen</span>
     <span>December 18, 2026</span>
-    <span>~10 min read</span>
+    <span>~13 min read</span>
   </div>
   <div class="blog-meta lang-zh">
     <span>陈德里</span>
     <span>2026 年 12 月 18 日</span>
-    <span>约 10 分钟</span>
+    <span>约 13 分钟</span>
   </div>
   <p class="disclaimer lang-en active">
     A data ledger, not an essay. Every figure comes from a vendor page, a datasheet, or a named analyst report; the few third-party estimates are labelled. The main thing to watch is the sparsity/dense convention &mdash; it changes some comparisons by 2&times;.
@@ -376,7 +376,47 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 <tr><td>Huawei 384 vs NVL72 aggregate scale-up BW</td><td>269 / 130 = <strong>2.1&times;</strong></td></tr>
 <tr class="nv"><td>Vera Rubin NVL72 vs GB200 NVL72 memory BW</td><td>1,400 / 576 = <strong>2.4&times;</strong></td></tr>
 </tbody></table></div>
-<h2>7. Caveats</h2>
+<h2>7. Beyond the two: TPU, AMD, Trainium and the Chinese field</h2>
+
+<p>The merchant GPU market looks binary, but measured by AI chip supply the picture is not. Epoch AI's Q2 2026 estimate puts NVIDIA at 63% and Google's TPU at 25%; the rest is split between Amazon, AMD, Huawei and Cambricon. Google's TPUs are not for sale &mdash; you rent them &mdash; but they are the only non-NVIDIA part that has trained a frontier model at scale.</p>
+
+<div class="tcap">Table 5 &mdash; AI chip supply by designer, Q2 2026 (Epoch AI, in H100-equivalents). NVIDIA's revenue share is higher: 75&ndash;81% in H1 2026.</div>
+<div class="tbl"><table>
+<thead><tr><th>Designer</th><th>Share</th><th>Form</th><th>Note</th></tr></thead>
+<tbody>
+<tr class="nv"><td>NVIDIA</td><td>63%</td><td>merchant GPU</td><td>75&ndash;81% by revenue</td></tr>
+<tr><td>Google (TPU)</td><td>25%</td><td>in-house, rented via cloud</td><td>Gemini trained on TPU</td></tr>
+<tr><td>Amazon (Trainium)</td><td>5%</td><td>in-house, via AWS</td><td>Anthropic-scale training</td></tr>
+<tr><td>AMD</td><td>4%</td><td>merchant GPU</td><td>MI455X / Helios</td></tr>
+<tr class="hw"><td>Huawei</td><td>3%</td><td>merchant NPU (China)</td><td>mostly domestic</td></tr>
+<tr><td>Cambricon</td><td>&lt;1%</td><td>merchant NPU (China)</td><td>5% inside China</td></tr>
+</tbody></table></div>
+<p>Inside China the distribution is different: NVIDIA fell to 34% in H1 2026 and Huawei rose to 28%, with a long tail of Chinese vendors behind them. That tail is real but capacity-starved &mdash; Huawei takes roughly half of domestic advanced capacity, Cambricon about a tenth.</p>
+
+<div class="tcap">Table 6 &mdash; China data-centre AI accelerator share, H1 2026 (IDC, via reports). NVIDIA fell from 55% in 2025 to 34%; Huawei rose from ~20% to 28%.</div>
+<div class="tbl"><table>
+<thead><tr><th>Vendor</th><th>Share</th></tr></thead>
+<tbody>
+<tr class="nv"><td>NVIDIA</td><td>34%</td></tr>
+<tr class="hw"><td>Huawei</td><td>28%</td></tr>
+<tr><td>T-Head (Alibaba)</td><td>7%</td></tr>
+<tr><td>Cambricon</td><td>5%</td></tr>
+<tr><td>Kunlunxin (Baidu)</td><td>4%</td></tr>
+<tr><td>Hygon</td><td>3%</td></tr>
+<tr><td>Others</td><td>19%</td></tr>
+</tbody></table></div><p>The hardware gap among the challengers is smaller than the software gap. AMD's MI455X now exceeds Rubin on memory capacity and bandwidth (432 GB / 23.3 TB/s vs 288 GB / 22 TB/s) and matches it on FP4; what it lacks is fifteen years of tooling and a fully mature rack-scale stack. Google's TPU is the only architecture besides NVIDIA's that has trained a frontier model end to end, and TorchTPU (2026) removed the old &ldquo;only JAX&rdquo; complaint. Trainium is price-performance inside AWS rather than a portable platform. Their scale numbers: TPU pods of 9,216 chips (42.5 EFLOPS FP8), Trainium3 UltraServers of 144 chips (362 PFLOPS FP8), AMD Helios 72 GPUs per rack (2.9 EFLOPS FP4).</p>
+
+<div class="tcap">Table 7 &mdash; The serious challengers. FP8 / FP4 are dense where the vendor publishes them; &ldquo;&mdash;&rdquo; means not published.</div>
+<div class="tbl"><table>
+<thead><tr><th>Chip</th><th>Vendor</th><th>Memory</th><th>Bandwidth</th><th>FP8</th><th>FP4</th></tr></thead>
+<tbody><tr><td>TPU v7</td><td>Google</td><td>192 GB HBM3E</td><td>7.4 TB/s</td><td>4.61 PFLOPS</td><td>&mdash;</td></tr><tr><td>Trainium3</td><td>AWS</td><td>144 GB HBM3e</td><td>4.9 TB/s</td><td>2.52 PFLOPS</td><td>&mdash;</td></tr><tr><td>MI455X</td><td>AMD</td><td>432 GB HBM4</td><td>23.3 TB/s</td><td>20.1 PFLOPS</td><td>40.3 PFLOPS</td></tr><tr><td>SiYuan 690</td><td>Cambricon</td><td>196 GB HBM3</td><td>&mdash;</td><td>&mdash; (FP16 700+ TFLOPS)</td><td>&mdash;</td></tr><tr><td>Zhenwu 810E</td><td>Alibaba T-Head</td><td>96 GB HBM2e</td><td>&mdash;</td><td>&mdash; (about H20 class)</td><td>&mdash;</td></tr></tbody></table></div><p>Ecosystem is where the shares are defended. NVIDIA cites roughly 4 million CUDA developers and 3,000+ optimized applications. AMD's ROCm 10.2 now ships vLLM 0.32 and SGLang 0.5.21 in its images; Google added a native PyTorch backend (TorchTPU) in 2026; Huawei says it has moved from &ldquo;migration&rdquo; to &ldquo;native co-building&rdquo; with 90+ open-source communities, including Triton, vLLM, SGLang and verl.</p>
+
+<div class="tcap">Table 8 &mdash; The software layer is where the shares are defended. Dates are when the item was verified.</div>
+<div class="tbl"><table>
+<thead><tr><th>Stack</th><th>Frameworks / serving</th><th>Status</th></tr></thead>
+<tbody><tr><td>CUDA</td><td>PyTorch / TF / JAX / Triton</td><td>~4M devs</td></tr><tr><td>ROCm</td><td>PyTorch / vLLM / SGLang (ROCm 10.2)</td><td>catching up</td></tr><tr><td>XLA / JAX + TorchTPU</td><td>JAX / TF / TorchTPU</td><td>in-house</td></tr><tr><td>Neuron</td><td>PyTorch / vLLM (NKI)</td><td>AWS-only</td></tr><tr><td>CANN</td><td>PyTorch / MindSpore / Triton / vLLM</td><td>90+ communities</td></tr><tr><td>Neuware</td><td>PyTorch, vLLM</td><td>catching up</td></tr></tbody></table></div><p><strong>Who can actually fight.</strong> For training frontier models the list is short: Google TPU (in-house), AWS Trainium (cloud-rented), AMD (hardware at parity, software behind). For large-scale inference: Huawei, AMD, Cambricon, Groq, Cerebras. In China: Huawei first, then T-Head, Cambricon, Kunlunxin and Hygon; the remaining dozen companies &mdash; Biren, MetaX, Moore Threads, Enflame, Iluvatar &mdash; are still fighting for wafer starts, not for design wins.</p>
+
+<h2>8. Caveats</h2>
 <ul>
 <li><strong>Sparsity.</strong> NVIDIA publishes FP4 and often FP8 as sparse numbers; Huawei does not label its figures. Always check before comparing.</li>
 <li><strong>Third-party estimates.</strong> 910C's ~780 TFLOPS FP16 and its 128 GB / 3.2 TB/s come from third-party trackers, not a Huawei datasheet.</li>
@@ -467,7 +507,47 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 <tr><td>华为 384 对 NVL72 的 scale-up 聚合带宽</td><td>269 / 130 = <strong>2.1 倍</strong></td></tr>
 <tr class="nv"><td>Vera Rubin NVL72 对 GB200 NVL72 显存带宽</td><td>1,400 / 576 = <strong>2.4 倍</strong></td></tr>
 </tbody></table></div>
-<h2>7. 口径与不确定性</h2>
+<h2>7. 其他阵营：TPU、AMD、Trainium 与中国国产</h2>
+
+<p>只看商用 GPU 市场，格局像是二元的；但按“AI 芯片供应量”计算并不是。Epoch AI 的 2026 年 Q2 估计是 NVIDIA 63%、Google TPU 25%，其余由 Amazon、AMD、华为、寒武纪分掉。Google 的 TPU 不对外卖、只能租，但它是除 NVIDIA 之外唯一真正在训练前沿模型的体系。</p>
+
+<div class="tcap">表 5 &mdash; 按设计方划分的 AI 芯片供应量，2026 Q2（Epoch AI，按 H100 当量）。NVIDIA 的营收份额更高：2026 H1 为 75&ndash;81%。</div>
+<div class="tbl"><table>
+<thead><tr><th>设计方</th><th>份额</th><th>形态</th><th>备注</th></tr></thead>
+<tbody>
+<tr class="nv"><td>NVIDIA</td><td>63%</td><td>商用 GPU</td><td>营收口径 75&ndash;81%</td></tr>
+<tr><td>Google（TPU）</td><td>25%</td><td>自研自用、云上出租</td><td>Gemini 在 TPU 上训练</td></tr>
+<tr><td>Amazon（Trainium）</td><td>5%</td><td>自研、经 AWS</td><td>Anthropic 级训练</td></tr>
+<tr><td>AMD</td><td>4%</td><td>商用 GPU</td><td>MI455X / Helios</td></tr>
+<tr class="hw"><td>华为</td><td>3%</td><td>商用 NPU（中国）</td><td>主要本土</td></tr>
+<tr><td>寒武纪</td><td>&lt;1%</td><td>商用 NPU（中国）</td><td>中国内 5%</td></tr>
+</tbody></table></div>
+<p>中国内部的分布又不一样：2026 年上半年 NVIDIA 跌到 34%，华为升到 28%，后面是一长串国产厂商。这条长尾是真实存在的，但它受限于产能——华为拿走国内先进产能的大约一半，寒武纪约一成。</p>
+
+<div class="tcap">表 6 &mdash; 中国数据中心 AI 加速器份额，2026 H1（IDC，经媒体转引）。NVIDIA 从 2025 年的 55% 降到 34%，华为从约 20% 升到 28%。</div>
+<div class="tbl"><table>
+<thead><tr><th>厂商</th><th>份额</th></tr></thead>
+<tbody>
+<tr class="nv"><td>NVIDIA</td><td>34%</td></tr>
+<tr class="hw"><td>华为</td><td>28%</td></tr>
+<tr><td>平头哥（阿里）</td><td>7%</td></tr>
+<tr><td>寒武纪</td><td>5%</td></tr>
+<tr><td>昆仑芯（百度）</td><td>4%</td></tr>
+<tr><td>海光</td><td>3%</td></tr>
+<tr><td>其他</td><td>19%</td></tr>
+</tbody></table></div><p>挑战者之间的硬件差距，比软件差距小。AMD 的 MI455X 在显存容量和带宽上已经超过 Rubin（432 GB / 23.3 TB/s 对 288 GB / 22 TB/s），FP4 也持平；它缺的是十几年的工具链和成熟的机柜级软件栈。Google TPU 是 NVIDIA 之外唯一端到端训出前沿模型的架构，TorchTPU（2026）也拿掉了“只能用 JAX”的抱怨。Trainium 更像 AWS 内部的性价比方案，而不是可迁移的平台。它们的规模数字：TPU 一个集群 9,216 芯片（42.5 EFLOPS FP8），Trainium3 UltraServer 144 芯片（362 PFLOPS FP8），AMD Helios 单机柜 72 GPU（2.9 EFLOPS FP4）。</p>
+
+<div class="tcap">表 7 &mdash; 值得认真的挑战者。FP8/FP4 为厂商公布的稠密值；&ldquo;&mdash;&rdquo; 表示未公布。</div>
+<div class="tbl"><table>
+<thead><tr><th>芯片</th><th>厂商</th><th>显存</th><th>带宽</th><th>FP8</th><th>FP4</th></tr></thead>
+<tbody><tr><td>TPU v7</td><td>Google</td><td>192 GB HBM3E</td><td>7.4 TB/s</td><td>4.61 PFLOPS</td><td>&mdash;</td></tr><tr><td>Trainium3</td><td>AWS</td><td>144 GB HBM3e</td><td>4.9 TB/s</td><td>2.52 PFLOPS</td><td>&mdash;</td></tr><tr><td>MI455X</td><td>AMD</td><td>432 GB HBM4</td><td>23.3 TB/s</td><td>20.1 PFLOPS</td><td>40.3 PFLOPS</td></tr><tr><td>思元 690</td><td>寒武纪</td><td>196 GB HBM3</td><td>&mdash;</td><td>&mdash;（FP16 700+ TFLOPS）</td><td>&mdash;</td></tr><tr><td>真武 810E</td><td>阿里平头哥</td><td>96 GB HBM2e</td><td>&mdash;</td><td>&mdash;（约 H20 级）</td><td>&mdash;</td></tr></tbody></table></div><p>真正守住份额的是生态。NVIDIA 对外称有约 400 万 CUDA 开发者和 3,000+ 个优化过的应用。AMD 的 ROCm 10.2 已经把 vLLM 0.32、SGLang 0.5.21 做到镜像里；Google 在 2026 年补上了原生 PyTorch 后端（TorchTPU）；华为则称已从“迁移适配”走到“原生共建”，与 90 多个开源社区融合，包括 Triton、vLLM、SGLang、verl。</p>
+
+<div class="tcap">表 8 &mdash; 真正守住份额的是软件层。日期为核对时间。</div>
+<div class="tbl"><table>
+<thead><tr><th>软件栈</th><th>框架 / 推理</th><th>现状</th></tr></thead>
+<tbody><tr><td>CUDA</td><td>PyTorch / TF / JAX / Triton</td><td>约 400 万开发者</td></tr><tr><td>ROCm</td><td>PyTorch / vLLM / SGLang（ROCm 10.2）</td><td>追赶中</td></tr><tr><td>XLA / JAX + TorchTPU</td><td>JAX / TF / TorchTPU</td><td>内部强</td></tr><tr><td>Neuron</td><td>PyTorch / vLLM（NKI）</td><td>绑在 AWS 内</td></tr><tr><td>CANN</td><td>PyTorch / MindSpore / Triton / vLLM</td><td>90+ 社区</td></tr><tr><td>Neuware</td><td>PyTorch、vLLM</td><td>追赶中</td></tr></tbody></table></div><p><strong>谁真的能打。</strong>训练前沿模型：Google TPU（自用）、AWS Trainium（云租）、AMD（硬件持平、软件落后）三家。大规模推理：华为、AMD、寒武纪、Groq、Cerebras。中国：华为第一，后面是平头哥、寒武纪、昆仑芯、海光；剩下十几家（壁仞、沐曦、摩尔线程、燧原、天数智芯）还在抢晶圆产能，而不是在设计上取胜。</p>
+
+<h2>8. 口径与不确定性</h2>
 <ul>
 <li><strong>稀疏。</strong>英伟达的 FP4（以及常被引用的 FP8）是稀疏口径；华为不标。对比前务必先对齐。</li>
 <li><strong>第三方估算。</strong>910C 的约 780 TFLOPS FP16 以及 128 GB / 3.2 TB/s 来自第三方汇总，不是华为规格书。</li>
