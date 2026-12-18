@@ -248,10 +248,30 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 }
 </style>
 <style>
-.blog-content table { font-size: 0.72em; }
-.blog-content table th, .blog-content table td { white-space: nowrap; padding: 7px 12px; }
-.blog-content table td:first-child { white-space: nowrap; }
-.blog-content table caption { white-space: normal; text-align: left; justify-content: flex-start; }
+.blog-content .tcap {
+  font-size: 0.8em; color: var(--text-dim); margin: 32px 0 10px; padding-left: 12px;
+  border-left: 3px solid var(--accent); line-height: 1.7; white-space: normal;
+}
+.blog-content .tbl {
+  overflow-x: auto; margin: 0 -26px 30px; border: 1px solid var(--border);
+  border-radius: 12px; background: rgba(255,255,255,0.015);
+}
+.blog-content .tbl table { margin: 0; width: 100%; border-collapse: collapse; font-size: 0.72em; }
+.blog-content .tbl thead th {
+  background: var(--surface-2); color: var(--text-dim); font-weight: 600;
+  letter-spacing: 0.04em; padding: 10px 12px; border-bottom: 1px solid var(--border);
+  white-space: nowrap; text-transform: uppercase; font-size: 0.9em;
+}
+.blog-content .tbl tbody td {
+  padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,0.05);
+  white-space: nowrap; vertical-align: middle;
+}
+.blog-content .tbl tbody tr:last-child td { border-bottom: none; }
+.blog-content .tbl tbody tr:hover td { background: rgba(79,195,247,0.07); }
+.blog-content .tbl td:first-child { color: var(--text); font-weight: 600; }
+.blog-content .tbl td:not(:first-child) { font-family: 'JetBrains Mono', monospace; font-size: 0.93em; }
+.blog-content .tbl tbody tr.nv td:first-child { box-shadow: inset 3px 0 0 var(--accent); color: var(--accent); }
+.blog-content .tbl tbody tr.hw td:first-child { box-shadow: inset 3px 0 0 var(--accent-warm); color: var(--accent-warm); }
 </style>
 </head>
 <body>
@@ -297,27 +317,30 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 <p>The short version: <strong>NVIDIA's lead is now concentrated in compute density, not memory.</strong> Huawei closed the memory-capacity and memory-bandwidth gap with 950/960; its scale-up domains are far larger; but per-chip floating-point throughput is still roughly one generation behind, and the FP4 numbers make that gap look bigger than it is.</p>
 
 <h2>1. Single accelerator</h2>
-<div style="overflow-x:auto"><table>
-<caption>Table 1 &mdash; Single accelerator. NVIDIA FP4/FP8 quoted as sparse | dense; Huawei numbers are as published (no sparsity label). All FP values in PFLOPS; for NVIDIA, sparse is about 2&times; dense.</caption>
+<div class="tcap">Table 1 &mdash; Single accelerator. NVIDIA FP4/FP8 quoted as sparse | dense; Huawei numbers are as published (no sparsity label). All FP values in PFLOPS; for NVIDIA, sparse is about 2&times; dense.</div>
+<div class="tbl"><table>
+
 <thead><tr><th>Chip</th><th>Memory</th><th>Bandwidth</th><th>FP8 (dense)</th><th>FP4 (dense)</th><th>Year</th></tr></thead>
-<tbody><tr><td>H200</td><td>141 GB HBM3e</td><td>4.8 TB/s</td><td>1.98</td><td>&mdash;</td><td>2024</td></tr><tr><td>B200</td><td>192 GB HBM3e</td><td>8 TB/s</td><td>4.5</td><td>9</td><td>2025</td></tr><tr><td>B300</td><td>288 GB HBM3e</td><td>8 TB/s</td><td>4.5</td><td>13.5</td><td>2025</td></tr><tr><td>Rubin</td><td>288 GB HBM4</td><td>19.2 TB/s</td><td>17.5</td><td>35</td><td>2026</td></tr><tr><td>Ascend 910C</td><td>128 GB HBM2e</td><td>3.2 TB/s</td><td>&mdash; (FP16 &asymp;780)</td><td>&mdash;</td><td>2025</td></tr><tr><td>Ascend 950PR</td><td>128 GB (HiBL 1.0)</td><td>1.6 TB/s</td><td>1</td><td>2</td><td>2026 H1</td></tr><tr><td>Ascend 950DT</td><td>144 GB (HiZQ 2.0)</td><td>4 TB/s</td><td>1</td><td>2</td><td>2026 H2</td></tr><tr><td>Ascend 960DT</td><td>288 GB</td><td>9.6 TB/s</td><td>2</td><td>4</td><td>2027 Q1</td></tr></tbody></table></div>
+<tbody><tr class="nv"><td>H200</td><td>141 GB HBM3e</td><td>4.8 TB/s</td><td>1.98</td><td>&mdash;</td><td>2024</td></tr><tr class="nv"><td>B200</td><td>192 GB HBM3e</td><td>8 TB/s</td><td>4.5</td><td>9</td><td>2025</td></tr><tr class="nv"><td>B300</td><td>288 GB HBM3e</td><td>8 TB/s</td><td>4.5</td><td>13.5</td><td>2025</td></tr><tr class="nv"><td>Rubin</td><td>288 GB HBM4</td><td>19.2 TB/s</td><td>17.5</td><td>35</td><td>2026</td></tr><tr><td>Ascend 910C</td><td>128 GB HBM2e</td><td>3.2 TB/s</td><td>&mdash; (FP16 &asymp;780)</td><td>&mdash;</td><td>2025</td></tr><tr><td>Ascend 950PR</td><td>128 GB (HiBL 1.0)</td><td>1.6 TB/s</td><td>1</td><td>2</td><td>2026 H1</td></tr><tr><td>Ascend 950DT</td><td>144 GB (HiZQ 2.0)</td><td>4 TB/s</td><td>1</td><td>2</td><td>2026 H2</td></tr><tr><td>Ascend 960DT</td><td>288 GB</td><td>9.6 TB/s</td><td>2</td><td>4</td><td>2027 Q1</td></tr></tbody></table></div>
 <p>Three things stand out. First, HBM bandwidth jumped 2.4&times; from B200 to Rubin (8 to 19.2 TB/s) while capacity stayed at 288 GB &mdash; this generation is about feeding the chip, not storing more. Second, FP8 rose 3.9&times; (4.5 to 17.5 PFLOPS dense), which is a larger relative jump than the headline FP4 number suggests. Third, Ascend 910C had neither FP4 nor a published FP8 figure; FP4 arrives only with 950.</p>
 <p>On-chip links moved less: NVIDIA went from NVLink 4 at 900 GB/s (H200) to NVLink 5 at 1.8 TB/s (B200/B300) to NVLink 6 at 3 TB/s (Rubin); Huawei went from HCCS 200 Gbps on 910C to 2 TB/s on the 950 series.</p>
 
 <h2>2. One rack: GB200 &rarr; GB300 &rarr; Vera Rubin NVL72</h2>
-<div style="overflow-x:auto"><table>
-<caption>Table 2 &mdash; One rack (NVL72) and the next step up. NVFP4 in PFLOPS (sparse / dense). Power and per-rack figures are vendor/analyst numbers, not measured.</caption>
-<thead><tr><th>Rack</th><th>GPU</th><th>Memory</th><th>BW</th><th>NVFP4</th><th>NVLink</th><th>Year</th></tr></thead>
-<tbody><tr><td>GB200 NVL72</td><td>72 Blackwell</td><td>13.4 TB HBM3E</td><td>576 TB/s</td><td>1,440 sparse / 720 dense</td><td>130 TB/s &middot; NVLink 5</td><td>2024-25</td></tr><tr><td>GB300 NVL72</td><td>72 Blackwell Ultra</td><td>20 TB HBM3E</td><td>576 TB/s</td><td>1,440 / 1,080</td><td>130 TB/s &middot; NVLink 5</td><td>2025</td></tr><tr><td>Vera Rubin NVL72</td><td>72 Rubin</td><td>20.7 TB HBM4</td><td>1,400 TB/s</td><td>3,600 sparse</td><td>216 TB/s &middot; NVLink 6</td><td>2026</td></tr><tr><td>Rubin Ultra NVL576</td><td>576 Rubin Ultra (8 racks)</td><td>4.6 PB HBM4e</td><td>&mdash;</td><td>14&times; GB300 NVL72 (claim)</td><td>1.5 PB/s &middot; NVLink 7</td><td>2027 H2*</td></tr></tbody></table></div>
+<div class="tcap">Table 2 &mdash; One rack (NVL72) and the next step up. NVFP4 in PFLOPS (sparse / dense). Power and per-rack figures are vendor/analyst numbers, not measured.</div>
+<div class="tbl"><table>
+
+<thead><tr><th>Rack</th><th>GPU</th><th>Memory</th><th>BW</th><th>NVFP4</th></tr></thead>
+<tbody><tr><td>GB200 NVL72</td><td>72 Blackwell</td><td>13.4 TB HBM3E</td><td>576 TB/s</td><td>1,440 / 720</td></tr><tr><td>GB300 NVL72</td><td>72 Blackwell Ultra</td><td>20 TB HBM3E</td><td>576 TB/s</td><td>1,440 / 1,080</td></tr><tr><td>Vera Rubin NVL72</td><td>72 Rubin</td><td>20.7 TB HBM4</td><td>1,400 TB/s</td><td>3,600 sparse</td></tr><tr><td>Rubin Ultra NVL576</td><td>576 Rubin Ultra</td><td>4.6 PB HBM4e</td><td>&mdash;</td><td>14&times; GB300</td></tr></tbody></table></div>
 <p>A "rack" here means 72 GPUs plus 36 Arm CPUs. Three numbers changed across the generations: GPU memory 13.4 &rarr; 20 &rarr; 20.7 TB, GPU memory bandwidth 576 &rarr; 576 &rarr; 1,400 TB/s, and NVLink bandwidth 130 &rarr; 130 &rarr; 216 TB/s. The jump from GB300 to Rubin is mostly bandwidth and CPU (Grace to Vera, 88 cores each, 3,168 total), not capacity.</p>
 
 <p>Note the naming: NVL144 counts GPU dies (two per Rubin package), NVL72 counts packages. They describe the same machine.</p>
 
 <h2>3. Supernodes: Huawei's much larger scale-up domain</h2>
-<div style="overflow-x:auto"><table>
-<caption>Table 3 &mdash; Supernodes. Huawei's scale-up domain is 5&ndash;100&times; larger than NVIDIA's; per-card bandwidth is 2&ndash;6&times; smaller.</caption>
-<thead><tr><th>Supernode</th><th>Cards</th><th>Scale-up fabric</th><th>Per-card BW</th><th>Aggregate BW</th><th>FP8</th><th>Memory</th></tr></thead>
-<tbody><tr><td>Ascend 384</td><td>384 &times; 910C</td><td>MatrixLink / UB, all-peer, optical modules</td><td>392 GB/s uni</td><td>269 TB/s</td><td>300 (FP16)</td><td>&asymp;49 TB</td></tr><tr><td>Atlas 950 SuperPoD</td><td>8,192 &times; 950DT</td><td>UnifiedBus, all-optical</td><td>2 TB/s</td><td>publish pending</td><td>&asymp;8.2 EFLOPS</td><td>&asymp;1.18 PB</td></tr><tr><td>Atlas 960 SuperPoD</td><td>4,096 &times; 960DT</td><td>UnifiedBus + NPO</td><td>2 TB/s</td><td>publish pending</td><td>8 EFLOPS</td><td>&asymp;1.18 PB</td></tr><tr><td>Vera Rubin NVL72</td><td>72 &times; Rubin</td><td>NVLink 6, copper</td><td>3 TB/s</td><td>216 TB/s</td><td>1,260 dense</td><td>20.7 TB</td></tr><tr><td>Rubin Ultra NVL576</td><td>576 &times; Rubin Ultra</td><td>NVLink 7, copper inside, CPO between</td><td>&mdash;</td><td>1.5 PB/s</td><td>&mdash;</td><td>4.6 PB</td></tr></tbody></table></div>
+<div class="tcap">Table 3 &mdash; Supernodes. Huawei's scale-up domain is 5&ndash;100&times; larger than NVIDIA's; per-card bandwidth is 2&ndash;6&times; smaller.</div>
+<div class="tbl"><table>
+
+<thead><tr><th>Supernode</th><th>Cards</th><th>Scale-up fabric</th><th>Aggregate BW</th><th>FP8</th><th>Memory</th></tr></thead>
+<tbody><tr><td>Ascend 384</td><td>384 &times; 910C</td><td>MatrixLink all-peer</td><td>269 TB/s</td><td>300 (FP16)</td><td>&asymp;49 TB</td></tr><tr><td>Atlas 950 SuperPoD</td><td>8,192 &times; 950DT</td><td>UnifiedBus, all-optical</td><td>publish pending</td><td>&asymp;8.2 EFLOPS</td><td>&asymp;1.18 PB</td></tr><tr><td>Atlas 960 SuperPoD</td><td>4,096 &times; 960DT</td><td>UnifiedBus + NPO</td><td>publish pending</td><td>8 EFLOPS</td><td>&asymp;1.18 PB</td></tr><tr><td>Vera Rubin NVL72</td><td>72 &times; Rubin</td><td>NVLink 6, copper</td><td>216 TB/s</td><td>1,260 dense</td><td>20.7 TB</td></tr><tr><td>Rubin Ultra NVL576</td><td>576 &times; Rubin Ultra</td><td>NVLink 7 + CPO</td><td>1.5 PB/s</td><td>&mdash;</td><td>4.6 PB</td></tr></tbody></table></div>
 <p>The structural difference is domain size. NVIDIA keeps the scale-up domain at 72 GPUs and scales out with InfiniBand/Ethernet; Huawei builds one scale-up domain of 384, then 8,192, then a revised 4,096 chips (Atlas 950 is assembled in 64-card cabinets). The trade-off is explicit in the table: Huawei's per-card link is 392 GB/s (910C) to 2 TB/s (950), against 1.8&ndash;3 TB/s for NVIDIA, but the aggregate is larger because there are far more cards.</p>
 
 <p>Two numbers are easy to misread. <strong>Atlas 950 SuperPoD's FP8 is about 8.2 EFLOPS</strong> (8,192 &times; 1 PFLOPS), which is 11.4&times; the 720 PFLOPS NVIDIA quotes for GB200 NVL72 &mdash; but that 720 is a sparse number; on a dense basis it is 25&times;. And <strong>Atlas 960 SuperPoD</strong> uses half as many cards (4,096) at twice the per-card rate, leaving total FP8 roughly unchanged at 8 EFLOPS. That is a scale-down, not a scale-up; the stated reason is near-packaged optics (NPO). Early reports of 15,488 chips for 960 SuperPoD were superseded.</p>
@@ -337,20 +360,21 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 <p>The practical consequence: for decode, token throughput tracks memory bandwidth. With 9.6 TB/s against 19.2 TB/s, the gap is about 2&times;, not 8.75&times;. For training and long prefill, which are compute-bound, the 8.75&times; is real.</p>
 
 <h2>6. Ratios at a glance</h2>
-<div style="overflow-x:auto"><table>
-<caption>Table 4 &mdash; The numbers that matter when you put them side by side.</caption>
+<div class="tcap">Table 4 &mdash; The numbers that matter when you put them side by side.</div>
+<div class="tbl"><table>
+
 <thead><tr><th>Comparison</th><th>Ratio</th></tr></thead>
 <tbody>
-<tr><td>Rubin vs B200 memory bandwidth</td><td>19.2 / 8 = <strong>2.4&times;</strong></td></tr>
-<tr><td>Rubin vs B200 FP8 (dense)</td><td>17.5 / 4.5 = <strong>3.9&times;</strong></td></tr>
-<tr><td>Rubin vs B200 FP4 (dense)</td><td>35 / 9 = <strong>3.9&times;</strong></td></tr>
-<tr><td>Rubin vs H200 FP8 (dense)</td><td>17.5 / 1.98 = <strong>8.8&times;</strong></td></tr>
-<tr><td>Ascend 960DT vs Rubin FP8 (dense)</td><td>2 / 17.5 = <strong>8.75&times;</strong> behind</td></tr>
-<tr><td>Ascend 960DT vs Rubin FP4 (dense)</td><td>4 / 35 = <strong>8.75&times;</strong> behind</td></tr>
-<tr><td>Ascend 950 SuperPoD vs GB200 NVL72 FP8</td><td>8.2 EFLOPS / 720 = <strong>11.4&times;</strong></td></tr>
+<tr class="nv"><td>Rubin vs B200 memory bandwidth</td><td>19.2 / 8 = <strong>2.4&times;</strong></td></tr>
+<tr class="nv"><td>Rubin vs B200 FP8 (dense)</td><td>17.5 / 4.5 = <strong>3.9&times;</strong></td></tr>
+<tr class="nv"><td>Rubin vs B200 FP4 (dense)</td><td>35 / 9 = <strong>3.9&times;</strong></td></tr>
+<tr class="nv"><td>Rubin vs H200 FP8 (dense)</td><td>17.5 / 1.98 = <strong>8.8&times;</strong></td></tr>
+<tr class="nv"><td>Ascend 960DT vs Rubin FP8 (dense)</td><td>2 / 17.5 = <strong>8.75&times;</strong> behind</td></tr>
+<tr class="nv"><td>Ascend 960DT vs Rubin FP4 (dense)</td><td>4 / 35 = <strong>8.75&times;</strong> behind</td></tr>
+<tr class="nv"><td>Ascend 950 SuperPoD vs GB200 NVL72 FP8</td><td>8.2 EFLOPS / 720 = <strong>11.4&times;</strong></td></tr>
 <tr><td>&hellip; on a dense-vs-dense basis</td><td>8,192 / 324 = <strong>25&times;</strong></td></tr>
 <tr><td>Huawei 384 vs NVL72 aggregate scale-up BW</td><td>269 / 130 = <strong>2.1&times;</strong></td></tr>
-<tr><td>Vera Rubin NVL72 vs GB200 NVL72 memory BW</td><td>1,400 / 576 = <strong>2.4&times;</strong></td></tr>
+<tr class="nv"><td>Vera Rubin NVL72 vs GB200 NVL72 memory BW</td><td>1,400 / 576 = <strong>2.4&times;</strong></td></tr>
 </tbody></table></div>
 <h2>7. Caveats</h2>
 <ul>
@@ -384,27 +408,30 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 <p>先说结论：<strong>英伟达现在的领先集中在“算力密度”，不在“内存”。</strong>华为用 950/960 追平了显存容量与带宽，scale-up 域也做得大得多；但单芯片的浮点吞吐仍大约落后一代，而 FP4 的数字会让这个差距看起来比实际更大。</p>
 
 <h2>1. 单卡</h2>
-<div style="overflow-x:auto"><table>
-<caption>表 1 &mdash; 单卡对照。NVIDIA 的 FP4/FP8 按“稀疏 | 稠密”标注；华为数字按官方口径（未标稀疏）。表中浮点值单位均为 PFLOPS；对 NVIDIA，稀疏约为稠密的 2 倍。</caption>
+<div class="tcap">表 1 &mdash; 单卡对照。NVIDIA 的 FP4/FP8 按“稀疏 | 稠密”标注；华为数字按官方口径（未标稀疏）。表中浮点值单位均为 PFLOPS；对 NVIDIA，稀疏约为稠密的 2 倍。</div>
+<div class="tbl"><table>
+
 <thead><tr><th>芯片</th><th>显存</th><th>带宽</th><th>FP8（稠密）</th><th>FP4（稠密）</th><th>上市</th></tr></thead>
-<tbody><tr><td>H200</td><td>141 GB HBM3e</td><td>4.8 TB/s</td><td>1.98</td><td>&mdash;</td><td>2024</td></tr><tr><td>B200</td><td>192 GB HBM3e</td><td>8 TB/s</td><td>4.5</td><td>9</td><td>2025</td></tr><tr><td>B300</td><td>288 GB HBM3e</td><td>8 TB/s</td><td>4.5</td><td>13.5</td><td>2025</td></tr><tr><td>Rubin</td><td>288 GB HBM4</td><td>19.2 TB/s</td><td>17.5</td><td>35</td><td>2026</td></tr><tr><td>昇腾 910C</td><td>128 GB HBM2e</td><td>3.2 TB/s</td><td>&mdash;（FP16 ≈780）</td><td>&mdash;</td><td>2025</td></tr><tr><td>昇腾 950PR</td><td>128 GB（HiBL 1.0）</td><td>1.6 TB/s</td><td>1</td><td>2</td><td>2026 H1</td></tr><tr><td>昇腾 950DT</td><td>144 GB（HiZQ 2.0）</td><td>4 TB/s</td><td>1</td><td>2</td><td>2026 H2</td></tr><tr><td>昇腾 960DT</td><td>288 GB</td><td>9.6 TB/s</td><td>2</td><td>4</td><td>2027 Q1</td></tr></tbody></table></div>
+<tbody><tr class="nv"><td>H200</td><td>141 GB HBM3e</td><td>4.8 TB/s</td><td>1.98</td><td>&mdash;</td><td>2024</td></tr><tr class="nv"><td>B200</td><td>192 GB HBM3e</td><td>8 TB/s</td><td>4.5</td><td>9</td><td>2025</td></tr><tr class="nv"><td>B300</td><td>288 GB HBM3e</td><td>8 TB/s</td><td>4.5</td><td>13.5</td><td>2025</td></tr><tr class="nv"><td>Rubin</td><td>288 GB HBM4</td><td>19.2 TB/s</td><td>17.5</td><td>35</td><td>2026</td></tr><tr class="hw"><td>昇腾 910C</td><td>128 GB HBM2e</td><td>3.2 TB/s</td><td>&mdash;（FP16 ≈780）</td><td>&mdash;</td><td>2025</td></tr><tr class="hw"><td>昇腾 950PR</td><td>128 GB（HiBL 1.0）</td><td>1.6 TB/s</td><td>1</td><td>2</td><td>2026 H1</td></tr><tr class="hw"><td>昇腾 950DT</td><td>144 GB（HiZQ 2.0）</td><td>4 TB/s</td><td>1</td><td>2</td><td>2026 H2</td></tr><tr class="hw"><td>昇腾 960DT</td><td>288 GB</td><td>9.6 TB/s</td><td>2</td><td>4</td><td>2027 Q1</td></tr></tbody></table></div>
 <p>三点值得注意。第一，B200 到 Rubin，HBM 带宽涨了 2.4 倍（8 → 19.2 TB/s），容量仍停在 288 GB——这一代是喂得饱芯片，不是装更多。第二，FP8 从 4.5 涨到 17.5 PFLOPS（稠密），3.9 倍，比 FP4 的宣传数字更能说明这一代的算力提升。第三，昇腾 910C 既没有 FP4，也没有公布 FP8 数字；FP4 是 950 才开始的。</p>
 <p>单卡互联变化没那么大：英伟达从 H200 的 NVLink 4（900 GB/s）到 B200/B300 的 NVLink 5（1.8 TB/s），再到 Rubin 的 NVLink 6（3 TB/s）；华为从 910C 的 HCCS 200 Gbps 到 950 系列的 2 TB/s。</p>
 
 <h2>2. 整机架：GB200 → GB300 → Vera Rubin NVL72</h2>
-<div style="overflow-x:auto"><table>
-<caption>表 2 &mdash; 整机架（NVL72）与再上一级。NVFP4 单位为 PFLOPS（稀疏 / 稠密）。功耗与整机数字来自厂商/分析机构，非实测。</caption>
-<thead><tr><th>机架</th><th>GPU</th><th>显存</th><th>带宽</th><th>NVFP4</th><th>NVLink</th><th>年份</th></tr></thead>
-<tbody><tr><td>GB200 NVL72</td><td>72 Blackwell</td><td>13.4 TB HBM3E</td><td>576 TB/s</td><td>1,440 稀疏 / 720 稠密</td><td>130 TB/s &middot; NVLink 5</td><td>2024-25</td></tr><tr><td>GB300 NVL72</td><td>72 Blackwell Ultra</td><td>20 TB HBM3E</td><td>576 TB/s</td><td>1,440 / 1,080</td><td>130 TB/s &middot; NVLink 5</td><td>2025</td></tr><tr><td>Vera Rubin NVL72</td><td>72 Rubin</td><td>20.7 TB HBM4</td><td>1,400 TB/s</td><td>3,600 稀疏</td><td>216 TB/s &middot; NVLink 6</td><td>2026</td></tr><tr><td>Rubin Ultra NVL576</td><td>576 Rubin Ultra（8 机柜）</td><td>4.6 PB HBM4e</td><td>&mdash;</td><td>GB300 NVL72 的 14 倍（口径见文）</td><td>1.5 PB/s &middot; NVLink 7</td><td>2027 H2*</td></tr></tbody></table></div>
+<div class="tcap">表 2 &mdash; 整机架（NVL72）与再上一级。NVFP4 单位为 PFLOPS（稀疏 / 稠密）。功耗与整机数字来自厂商/分析机构，非实测。</div>
+<div class="tbl"><table>
+
+<thead><tr><th>机架</th><th>GPU</th><th>显存</th><th>带宽</th><th>NVFP4</th></tr></thead>
+<tbody><tr><td>GB200 NVL72</td><td>72 Blackwell</td><td>13.4 TB HBM3E</td><td>576 TB/s</td><td>1,440 / 720</td></tr><tr><td>GB300 NVL72</td><td>72 Blackwell Ultra</td><td>20 TB HBM3E</td><td>576 TB/s</td><td>1,440 / 1,080</td></tr><tr><td>Vera Rubin NVL72</td><td>72 Rubin</td><td>20.7 TB HBM4</td><td>1,400 TB/s</td><td>3,600</td></tr><tr><td>Rubin Ultra NVL576</td><td>576 Rubin Ultra</td><td>4.6 PB HBM4e</td><td>&mdash;</td><td>14&times; GB300</td></tr></tbody></table></div>
 <p>这里的“机架”指 72 颗 GPU 加 36 颗 Arm CPU。三代之间真正变的是三个数：显存 13.4 → 20 → 20.7 TB，显存带宽 576 → 576 → 1,400 TB/s，NVLink 带宽 130 → 130 → 216 TB/s。GB300 到 Rubin 的跃升主要在带宽和 CPU（Grace 换成 Vera，88 核、合计 3,168 核），不在容量。</p>
 
 <p>命名上注意：NVL144 数的是 GPU die（每颗 Rubin 两个 die），NVL72 数的是封装，同一台机器。</p>
 
 <h2>3. 超节点：华为大得多的 scale-up 域</h2>
-<div style="overflow-x:auto"><table>
-<caption>表 3 &mdash; 超节点。华为的 scale-up 域比 NVIDIA 大 5&ndash;100 倍，但单卡带宽小 2&ndash;6 倍。</caption>
-<thead><tr><th>超节点</th><th>卡数</th><th>scale-up 互联</th><th>单卡带宽</th><th>聚合带宽</th><th>FP8</th><th>显存</th></tr></thead>
-<tbody><tr><td>昇腾 384</td><td>384 &times; 910C</td><td>MatrixLink / UB 全对等，光模块</td><td>392 GB/s 单向</td><td>269 TB/s</td><td>300（FP16）</td><td>约 49 TB</td></tr><tr><td>Atlas 950 SuperPoD</td><td>8,192 &times; 950DT</td><td>灵衢 UnifiedBus 全光</td><td>2 TB/s</td><td>未公布</td><td>约 8.2 EFLOPS</td><td>约 1.18 PB</td></tr><tr><td>Atlas 960 SuperPoD</td><td>4,096 &times; 960DT</td><td>灵衢 + NPO</td><td>2 TB/s</td><td>未公布</td><td>8 EFLOPS</td><td>约 1.18 PB</td></tr><tr><td>Vera Rubin NVL72</td><td>72 &times; Rubin</td><td>NVLink 6，铜</td><td>3 TB/s</td><td>216 TB/s</td><td>1,260 稠密</td><td>20.7 TB</td></tr><tr><td>Rubin Ultra NVL576</td><td>576 &times; Rubin Ultra</td><td>NVLink 7，柜内铜、柜间 CPO</td><td>&mdash;</td><td>1.5 PB/s</td><td>&mdash;</td><td>4.6 PB</td></tr></tbody></table></div>
+<div class="tcap">表 3 &mdash; 超节点。华为的 scale-up 域比 NVIDIA 大 5&ndash;100 倍，但单卡带宽小 2&ndash;6 倍。</div>
+<div class="tbl"><table>
+
+<thead><tr><th>超节点</th><th>卡数</th><th>scale-up 互联</th><th>聚合带宽</th><th>FP8</th><th>显存</th></tr></thead>
+<tbody><tr><td>昇腾 384</td><td>384 &times; 910C</td><td>MatrixLink 全对等</td><td>269 TB/s</td><td>300（FP16）</td><td>约 49 TB</td></tr><tr><td>Atlas 950 SuperPoD</td><td>8,192 &times; 950DT</td><td>灵衢 UnifiedBus 全光</td><td>未公布</td><td>约 8.2 EFLOPS</td><td>约 1.18 PB</td></tr><tr><td>Atlas 960 SuperPoD</td><td>4,096 &times; 960DT</td><td>灵衢 + NPO</td><td>未公布</td><td>8 EFLOPS</td><td>约 1.18 PB</td></tr><tr><td>Vera Rubin NVL72</td><td>72 &times; Rubin</td><td>NVLink 6，铜</td><td>216 TB/s</td><td>1,260 稠密</td><td>20.7 TB</td></tr><tr><td>Rubin Ultra NVL576</td><td>576 &times; Rubin Ultra</td><td>NVLink 7 + CPO</td><td>1.5 PB/s</td><td>&mdash;</td><td>4.6 PB</td></tr></tbody></table></div>
 <p>结构性差异在域的大小。英伟达把 scale-up 域停在 72 颗，跨机柜走 InfiniBand/以太网做 scale-out；华为的域从 384 到 8,192，再回到调整后的 4,096（Atlas 950 以 64 卡/柜为单位）。表里的取舍很清楚：华为单卡链路从 910C 的 392 GB/s 到 950 的 2 TB/s，后面还要追英伟达的 1.8–3 TB/s；但卡数多得多，所以聚合更大。</p>
 
 <p>有两个数字容易被误读。<strong>Atlas 950 SuperPoD 的 FP8 约 8.2 EFLOPS</strong>（8,192 × 1 PFLOPS），是 GB200 NVL72 标称 720 PFLOPS 的约 11.4 倍——但那个 720 是稀疏口径；换成同为稠密，是 25 倍。<strong>Atlas 960 SuperPoD</strong> 用一半的卡（4,096）配合翻倍的单卡算力，总 FP8 基本不变（8 EFLOPS）；这是“缩”，不是“扩”，官方给出的原因是近封装光学（NPO）。早期说 960 SuperPoD 能到 15,488 颗，已被正式发布的口径取代。</p>
@@ -424,20 +451,21 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 <p>实际影响是：解码阶段按显存带宽走，9.6 对 19.2 TB/s 是约 2 倍，不是 8.75 倍；训练和长 prefill 属于 compute-bound，8.75 倍是真实的。</p>
 
 <h2>6. 一张表看倍数</h2>
-<div style="overflow-x:auto"><table>
-<caption>表 4 &mdash; 放到一起时真正重要的几个倍数。</caption>
+<div class="tcap">表 4 &mdash; 放到一起时真正重要的几个倍数。</div>
+<div class="tbl"><table>
+
 <thead><tr><th>对比</th><th>倍数</th></tr></thead>
 <tbody>
-<tr><td>Rubin 对 B200 显存带宽</td><td>19.2 / 8 = <strong>2.4 倍</strong></td></tr>
-<tr><td>Rubin 对 B200 FP8（稠密）</td><td>17.5 / 4.5 = <strong>3.9 倍</strong></td></tr>
-<tr><td>Rubin 对 B200 FP4（稠密）</td><td>35 / 9 = <strong>3.9 倍</strong></td></tr>
-<tr><td>Rubin 对 H200 FP8（稠密）</td><td>17.5 / 1.98 = <strong>8.8 倍</strong></td></tr>
-<tr><td>昇腾 960DT 对 Rubin FP8（稠密）</td><td>2 / 17.5 = 落后 <strong>8.75 倍</strong></td></tr>
-<tr><td>昇腾 960DT 对 Rubin FP4（稠密）</td><td>4 / 35 = 落后 <strong>8.75 倍</strong></td></tr>
-<tr><td>昇腾 950 SuperPoD 对 GB200 NVL72 FP8</td><td>8.2 EFLOPS / 720 = <strong>11.4 倍</strong></td></tr>
+<tr class="nv"><td>Rubin 对 B200 显存带宽</td><td>19.2 / 8 = <strong>2.4 倍</strong></td></tr>
+<tr class="nv"><td>Rubin 对 B200 FP8（稠密）</td><td>17.5 / 4.5 = <strong>3.9 倍</strong></td></tr>
+<tr class="nv"><td>Rubin 对 B200 FP4（稠密）</td><td>35 / 9 = <strong>3.9 倍</strong></td></tr>
+<tr class="nv"><td>Rubin 对 H200 FP8（稠密）</td><td>17.5 / 1.98 = <strong>8.8 倍</strong></td></tr>
+<tr class="hw"><td>昇腾 960DT 对 Rubin FP8（稠密）</td><td>2 / 17.5 = 落后 <strong>8.75 倍</strong></td></tr>
+<tr class="hw"><td>昇腾 960DT 对 Rubin FP4（稠密）</td><td>4 / 35 = 落后 <strong>8.75 倍</strong></td></tr>
+<tr class="hw"><td>昇腾 950 SuperPoD 对 GB200 NVL72 FP8</td><td>8.2 EFLOPS / 720 = <strong>11.4 倍</strong></td></tr>
 <tr><td>&hellip; 换成同为稠密口径</td><td>8,192 / 324 = <strong>25 倍</strong></td></tr>
 <tr><td>华为 384 对 NVL72 的 scale-up 聚合带宽</td><td>269 / 130 = <strong>2.1 倍</strong></td></tr>
-<tr><td>Vera Rubin NVL72 对 GB200 NVL72 显存带宽</td><td>1,400 / 576 = <strong>2.4 倍</strong></td></tr>
+<tr class="nv"><td>Vera Rubin NVL72 对 GB200 NVL72 显存带宽</td><td>1,400 / 576 = <strong>2.4 倍</strong></td></tr>
 </tbody></table></div>
 <h2>7. 口径与不确定性</h2>
 <ul>
