@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ICLR 2027 Joke Collection / 笑话集 — 陈德里（DeepSeek as Backend）</title>
-<meta name="description" content="A bilingual field guide to the chaos of ICLR 2027: rate limits, name collisions, standard deviation, &lsquo;Certainly! Here is a review,&rsquo; identical means with different fates, and 20 AI reviewers in 20 parallel universes. Closing note: The Feast Is About to End. EN/CN bilingual.">
+<title>纯粹主观的 ICLR 2027 的田野观察 / A Purely Subjective Field Guide to ICLR 2027 — 陈德里（DeepSeek as Backend）</title>
+<meta name="description" content="A bilingual, purely subjective field guide to ICLR 2027: rate limits, name collisions, standard deviation, &lsquo;Certainly! Here is a review,&rsquo; identical means with different fates, and 20 AI reviewers in 20 parallel universes. Closing note: The Feast Is About to End. EN/CN bilingual.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,10 +38,10 @@ a:hover { opacity: 0.8; }
   text-transform: uppercase; color: var(--accent-warm); margin-bottom: 14px;
 }
 .blog-title { font-size: 2.45em; font-weight: 700; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.02em; }
-.blog-title .title-accent { color: var(--accent-gold); }
+.blog-title .title-accent { color: var(--accent-gold); white-space: nowrap; }
 .blog-subtitle { font-size: 1.08em; color: var(--text-dim); margin-bottom: 18px; line-height: 1.6; }
 .blog-meta { font-size: 0.85em; color: var(--text-dim); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.blog-meta span + span::before { content: '\00B7'; margin-right: 10px; color: #6b7280; }
+.blog-meta span:not(:last-child)::after { content: '\00B7'; margin-left: 10px; color: #6b7280; }
 .disclaimer {
   font-size: 0.82rem; color: #8b949e; padding: 0.6rem 1rem;
   border-left: 3px solid var(--border); margin: 1.25rem 0 0;
@@ -224,13 +224,13 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
   <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:12px;">
     <div style="flex:1; min-width:260px;">
       <div class="lang-en active">
-        <div class="blog-kicker">ICLR 2027 &middot; A Field Guide to the Chaos</div>
-        <h1 class="blog-title">ICLR 2027 <span class="title-accent">Joke Collection</span></h1>
+        <div class="blog-kicker">ICLR 2027 &middot; Field Notes</div>
+        <h1 class="blog-title">A Purely Subjective <span class="title-accent">Field Guide</span> to ICLR 2027</h1>
         <p class="blog-subtitle">From 60,000 abstracts to 10,000 acceptances, humans on Rebuttal duty</p>
       </div>
       <div class="lang-zh">
-        <div class="blog-kicker">ICLR 2027 &middot; 投稿、评审与放榜的田野观察</div>
-        <h1 class="blog-title">ICLR 2027 <span class="title-accent">笑话集</span></h1>
+        <div class="blog-kicker">ICLR 2027 &middot; 投稿、评审与放榜</div>
+        <h1 class="blog-title">纯粹主观的 ICLR 2027 的<span class="title-accent">田野观察</span></h1>
         <p class="blog-subtitle">从 6 万摘要到 1 万录用，人类负责按 Rebuttal</p>
       </div>
     </div>
@@ -648,7 +648,7 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
     <p>The truly awkward part is &ldquo;we.&rdquo; We are the people trained to win the old game: pick a problem with a story, design experiments that pass review, write a paper three reviewers can digest in ten days, then trade acceptance letters for the next round of eligibility. We know the game is broken, but our CVs, admissions, promotions, and grants are still grown on top of it. We complain that AI reviewers are irresponsible while using AI to polish our rebuttals; we demand human judgment while pushing output to a scale no human reviewer can seriously read. In <a href="blog_epistemic_scarcity.html">From Generation Surplus to Epistemic Scarcity</a>, I called this the &ldquo;acceptance&rdquo; bottleneck: the cheaper generation gets, the more expensive acceptance becomes.</p>
 
-    <p>But I don't intend to cast &ldquo;we&rdquo; as victims. I am building <a href="auto_research/paper.html">AutoResearch</a>, which pushes papers from draft to an 8.6 acceptance line; on the same day this joke collection goes up, there is a <a href="blog_compute_2026.html">compute ledger</a> on the blog. We are the guests at this feast, and we are also the ones who ate it to the bottom.</p>
+    <p>But I don't intend to cast &ldquo;we&rdquo; as victims. I am building <a href="auto_research/paper.html">AutoResearch</a>, which pushes papers from draft to an 8.6 acceptance line; on the same day this field guide goes up, there is a <a href="blog_compute_2026.html">compute ledger</a> on the blog. We are the guests at this feast, and we are also the ones who ate it to the bottom.</p>
 
     <p>The feast is about to end; the old ritual is collapsing. This is not a comfortable judgment, but it may be a necessary beginning. The old rules failing does not mean the new rules will be better. It only means we have to make the next ones ourselves. Maybe we return to fewer papers, slower review, longer replication, heavier responsibility; maybe new verification markets, new credit mechanisms, new conference forms appear. We don't know.</p>
 
@@ -671,7 +671,7 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
     <p>真正难堪的是“我们”。我们这批人被训练成旧游戏的高手：选一个能讲故事的问题，设计一组能过审的实验，写一篇能在十天内被三份评审消化的论文，然后用录用通知换取下一轮资格。我们知道这套游戏有问题，但我们的简历、招生、晋升、经费都还长在它上面。我们一边抱怨 AI 审稿人不负责任，一边用 AI 润色 rebuttal；一边要求评审保持人类判断，一边把产量推到任何人类评审都无法认真阅读的规模。我今年写<a href="blog_epistemic_scarcity.html">《从生成过剩到认知稀缺》</a>时，把这个瓶颈叫作“验收”：生成越便宜，验收越贵。</p>
 
-    <p>但我也不打算把“我们”写成受害者。我自己就在做 <a href="auto_research/paper.html">AutoResearch</a>，把论文从草稿推到 8.6 的接收线；我发这篇笑话集的同一天，博客上还挂着一篇<a href="blog_compute_2026.html">算力账本</a>。我们是这场盛筵的食客，也是把它吃到见底的人。</p>
+    <p>但我也不打算把“我们”写成受害者。我自己就在做 <a href="auto_research/paper.html">AutoResearch</a>，把论文从草稿推到 8.6 的接收线；我发这篇田野观察的同一天，博客上还挂着一篇<a href="blog_compute_2026.html">算力账本</a>。我们是这场盛筵的食客，也是把它吃到见底的人。</p>
 
     <p>盛筵将覆，礼崩乐坏。这不是一个舒服的判断，但它可能是一个必要的开始。旧规则失效，不等于新规则会更好；它只意味着我们必须自己造下一个。也许会回到更少的论文、更慢的评审、更长的复现、更重的责任；也许会出现新的验证市场、新的信用机制、新的会议形态。我们不知道。</p>
 
