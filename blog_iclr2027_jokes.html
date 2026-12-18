@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICLR 2027 笑话集：从 6 万摘要到 1 万录用 — Deli Chen</title>
+<meta name="description" content="ICLR 2027 从投稿、评审到放榜的荒诞记录：限流、同名误伤、标准差、Certainly!、同分不同命，以及 20 个 AI 审稿人的平行宇宙。末尾评语《盛筵将覆》。">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0c0f; --surface: #16161a; --surface-2: #1e1e24;
+  --text: #e8e8ed; --text-dim: #94949e; --accent: #4fc3f7;
+  --accent-warm: #ff8a65; --accent-green: #66bb6a; --accent-gold: #ffd54f;
+  --accent-red: #ef5350;
+  --border: #2a2a32; --glow: rgba(79, 195, 247, 0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  background: radial-gradient(1100px 420px at 50% -12%, rgba(255, 138, 101, 0.055), transparent 68%), var(--bg);
+  color: var(--text); line-height: 1.85; min-height: 100vh;
+}
+.mono { font-family: 'JetBrains Mono', monospace; }
+a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+a:hover { opacity: 0.8; }
+.container { max-width: 760px; margin: 0 auto; padding: 60px 32px 80px; }
+
+/* Header */
+.blog-header { margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px solid var(--border); }
+.blog-back { font-size: 0.85em; color: var(--text-dim); margin-bottom: 24px; display: inline-block; }
+.blog-back:hover { color: var(--accent); }
+.blog-kicker {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.72em; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent-warm); margin-bottom: 14px;
+}
+.blog-title { font-size: 2.45em; font-weight: 700; line-height: 1.2; margin-bottom: 12px; letter-spacing: -0.02em; }
+.blog-title .title-accent { color: var(--accent-gold); }
+.blog-subtitle { font-size: 1.08em; color: var(--text-dim); margin-bottom: 18px; line-height: 1.6; }
+.blog-meta { font-size: 0.85em; color: var(--text-dim); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.blog-meta span + span::before { content: '\00B7'; margin-right: 10px; color: #6b7280; }
+.disclaimer {
+  font-size: 0.82rem; color: #8b949e; padding: 0.6rem 1rem;
+  border-left: 3px solid var(--border); margin: 1.25rem 0 0;
+}
+.disclaimer strong { color: var(--text); }
+
+/* Content base */
+.blog-content { font-size: 1.02em; }
+.blog-content h2 {
+  font-size: 1.32em; font-weight: 700; margin: 52px 0 16px; line-height: 1.4;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border); color: var(--text);
+}
+.blog-content h2 .sec-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.66em; font-weight: 700;
+  color: var(--accent-warm); letter-spacing: 0.1em; display: block; margin-bottom: 4px;
+}
+.blog-content p { margin-bottom: 16px; }
+.blog-content strong { color: var(--text); }
+.lead { font-size: 1.04em; color: var(--text-dim); }
+.act-lead { color: var(--text-dim); font-size: 0.95em; margin: -2px 0 20px; }
+
+/* KPI strip */
+.kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 26px 0 8px; }
+.kpi > div {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 14px 12px; position: relative; overflow: hidden;
+}
+.kpi > div::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 2px; background: var(--accent); opacity: 0.85; }
+.kpi > div:nth-child(1)::before { background: var(--accent); }
+.kpi > div:nth-child(2)::before { background: var(--accent-green); }
+.kpi > div:nth-child(3)::before { background: var(--accent-warm); }
+.kpi > div:nth-child(4)::before { background: var(--accent-gold); }
+.kpi .v { font-family: 'JetBrains Mono', monospace; font-size: 1.42em; font-weight: 700; line-height: 1.2; color: var(--text); }
+.kpi > div:nth-child(1) .v { color: var(--accent); }
+.kpi > div:nth-child(2) .v { color: var(--accent-green); }
+.kpi > div:nth-child(3) .v { color: var(--accent-warm); }
+.kpi > div:nth-child(4) .v { color: var(--accent-gold); }
+.kpi .l { font-size: 0.75em; color: var(--text-dim); margin-top: 5px; line-height: 1.5; }
+
+/* Joke cards */
+.joke-card {
+  position: relative; margin: 16px 0; padding: 18px 20px 18px 22px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  transition: border-color 0.2s;
+}
+.joke-card:hover { border-color: rgba(79, 195, 247, 0.42); }
+.joke-card::before {
+  content: ''; position: absolute; left: 0; top: 16px; bottom: 16px; width: 2px;
+  background: linear-gradient(180deg, var(--accent), transparent); border-radius: 2px; opacity: 0.7;
+}
+.joke-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.joke-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7em; color: var(--accent);
+  letter-spacing: 0.06em; flex-shrink: 0;
+}
+.joke-title { font-size: 1.04em; font-weight: 700; line-height: 1.5; }
+.joke-card .fact, .joke-card .punch { font-size: 0.93em; line-height: 1.82; margin: 0; }
+.joke-card .fact { color: var(--text-dim); }
+.joke-card .punch { color: var(--text); margin-top: 10px; }
+.jt {
+  display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.62em;
+  letter-spacing: 0.12em; padding: 2px 6px; border-radius: 4px; margin-right: 8px;
+  vertical-align: 2px; line-height: 1.4;
+}
+.jt-fact { color: var(--text-dim); border: 1px solid var(--border); }
+.jt-bit { color: var(--accent-warm); border: 1px solid rgba(255, 138, 101, 0.35); background: rgba(255, 138, 101, 0.04); }
+
+/* Tables */
+.rtable { width: 100%; border-collapse: collapse; margin: 18px 0 22px; font-size: 0.86em; }
+.rtable caption { text-align: left; font-size: 0.78em; color: var(--text-dim); padding-bottom: 8px; letter-spacing: 0.02em; }
+.rtable th {
+  background: var(--surface-2); padding: 9px 12px; border-bottom: 2px solid var(--accent);
+  font-weight: 600; font-size: 0.9em; text-align: left;
+}
+.rtable td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.rtable tr:hover td { background: var(--surface); }
+.rtable td.num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+.rtable.awards th { border-bottom-color: var(--accent-gold); }
+.rtable.awards td:first-child { color: var(--accent-gold); font-weight: 600; white-space: nowrap; }
+.rtable.awards td:last-child { color: var(--text); }
+
+/* Notes & sources */
+.callout {
+  margin: 24px 0; padding: 16px 20px; background: var(--surface);
+  border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+}
+.callout.amber { border-left-color: var(--accent-gold); }
+.callout .tag {
+  display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.68em;
+  letter-spacing: 0.14em; color: var(--text-dim); margin-bottom: 6px;
+}
+.callout p { margin: 0; font-size: 0.88em; color: var(--text-dim); line-height: 1.75; }
+.divider { text-align: center; color: #4b5563; letter-spacing: 0.6em; margin: 34px 0; }
+.sources { margin-top: 34px; padding-top: 18px; border-top: 1px dashed var(--border); font-size: 0.82em; color: var(--text-dim); }
+.sources h2 { font-size: 1em; border-bottom: none; margin: 0 0 10px; padding: 0; color: var(--text); }
+.sources ul { padding-left: 18px; }
+.sources li { margin-bottom: 6px; line-height: 1.65; word-break: break-word; }
+
+/* Closing note */
+.closing {
+  position: relative; overflow: hidden; margin: 64px 0 0; padding: 40px 36px 34px;
+  border: 1px solid rgba(255, 213, 79, 0.22); border-radius: 16px;
+  background:
+    radial-gradient(900px 300px at 0% 0%, rgba(255, 138, 101, 0.08), transparent 62%),
+    linear-gradient(180deg, #17161a, #101014);
+}
+.closing::before {
+  content: '盛'; position: absolute; right: 18px; top: 8px; font-family: Georgia, 'Songti SC', serif;
+  font-size: 8.5em; line-height: 1; color: rgba(255, 213, 79, 0.04); pointer-events: none;
+}
+.closing-kicker {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7em; letter-spacing: 0.18em;
+  color: var(--accent-gold); text-transform: uppercase; margin-bottom: 10px;
+}
+.closing h2 {
+  font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-size: 2.2em; font-weight: 700; letter-spacing: 0.12em; line-height: 1.4;
+  color: var(--text); margin: 0 0 6px;
+}
+.closing-sub { font-size: 0.95em; color: var(--text-dim); margin: 0 0 26px; }
+.closing-body {
+  font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-size: 1.01em; line-height: 2.05; color: #dcdce2;
+}
+.closing-body p { margin-bottom: 18px; text-align: justify; }
+.closing-body .dropcap::first-letter {
+  float: left; font-family: Georgia, 'Songti SC', serif; font-size: 3.25em;
+  line-height: 0.86; padding: 4px 9px 0 0; color: var(--accent-gold);
+}
+.closing blockquote {
+  margin: 28px 0 0; padding: 18px 22px; border-left: 2px solid var(--accent-gold);
+  background: rgba(255, 213, 79, 0.045); color: #f3e7c8;
+  font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  font-size: 1.08em; line-height: 1.85;
+}
+.closing-sign { margin: 18px 0 0; font-size: 0.8em; color: var(--text-dim); text-align: right; font-family: 'JetBrains Mono', monospace; }
+
+footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); font-size: 0.82em; }
+
+@media (max-width: 640px) {
+  .container { padding: 40px 20px 60px; }
+  .blog-title { font-size: 1.7em; }
+  .kpi { grid-template-columns: repeat(2, 1fr); }
+  .kpi .v { font-size: 1.25em; }
+  .blog-content h2 { font-size: 1.2em; }
+  .joke-card { padding: 16px 16px 16px 18px; }
+  .joke-title { font-size: 1em; }
+  .rtable { font-size: 0.78em; }
+  .rtable td, .rtable th { padding: 8px 8px; }
+  .rtable.awards td:first-child { white-space: normal; }
+  .closing { margin: 48px -4px 0; padding: 30px 22px 26px; }
+  .closing h2 { font-size: 1.8em; }
+  .closing-body { font-size: 0.98em; line-height: 1.95; }
+  .closing-body p { text-align: left; }
+  .closing::before { font-size: 6em; }
+  .blog-content p { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="blog-header">
+  <a href="index.html" class="blog-back">&larr; 返回首页 / Back to Homepage</a>
+  <div class="blog-kicker">ICLR 2027 &middot; A Field Guide to the Chaos</div>
+  <h1 class="blog-title">ICLR 2027 <span class="title-accent">笑话集</span></h1>
+  <p class="blog-subtitle">从 6 万摘要到 1 万录用，人类负责按 Rebuttal</p>
+  <div class="blog-meta">
+    <span>陈德里</span>
+    <span>2026 年 12 月 18 日</span>
+    <span>约 15 分钟</span>
+  </div>
+  <p class="disclaimer"><strong>读法：</strong>FACT 是有出处的事实，BIT 是我编的段子。别把 BIT 当引用，更别拿去写 rebuttal。</p>
+</div>
+
+<main class="blog-content">
+
+<p class="lead">先看几个数字。ICLR 2027 收到 <strong>6 万+</strong> 摘要、<strong>42,762</strong> 篇正式投稿，最终录用 <strong>10,895</strong> 篇。2013 年第一届 ICLR 只有 67 篇投稿，2013&ndash;2026 十四届加起来大约 5.6 万篇&mdash;&mdash;这一届把过去十四年干过去了。</p>
+
+<p class="lead">从 9 月 25 日截稿，到 11 月 5 日首轮评审，再到 12 月 16 日终裁，全程 82 天。12 月 17 日，各种统计已经满天飞，比论文的实验部分还全。下面开始。</p>
+
+<div class="kpi">
+  <div><div class="v">42,762</div><div class="l">正式投稿</div></div>
+  <div><div class="v">10,895</div><div class="l">录用（含 19 篇有条件）</div></div>
+  <div><div class="v">7,561</div><div class="l">撤稿（17.7%）</div></div>
+  <div><div class="v">31.8<span style="font-size:0.55em">pp</span></div><div class="l">同为 2.67 分的录取率差</div></div>
+</div>
+
+<h2 id="act1"><span class="sec-num">ACT I &middot; SUBMISSION</span>投稿篇：限流限了个寂寞</h2>
+<p class="act-lead">先看看入口处发生了什么。</p>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">01</span><span class="joke-title">“不会延期”的官方改期</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>官方时间表整体调整：摘要从 9/11 挪到 9/18（+7 天），全文从 9/16 挪到 9/25（+9 天），评审与终裁也顺延一周。作者指南里至今还写着：deadlines are final，we cannot make any accommodations。<a href="https://iclr.cc/Conferences/2027/AreaChairGuidelines" target="_blank">[1]</a><a href="https://iclr.cc/Conferences/2027/AuthorGuidelines" target="_blank">[2]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>这不是延期，是改期。确实没有延期——只是把每一天都往后挪了一点。更惨的是，改期后 AAAI/NeurIPS 落选稿的转投窗口只剩一天。ICLR：我多给你一周，但你得在一天内想好。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">02</span><span class="joke-title">学术圈也有月卡</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>任何作者最多出现在 20 篇投稿中；从未在主要 AI 会议发表过论文的新作者最多投 1 篇；没有合格 reciprocal reviewer 的投稿，每位作者最多参与 1 篇。<a href="https://iclr.cc/Conferences/2027/AuthorGuidelines" target="_blank">[2]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>第一次投稿 1 篇，老作者 20 篇。原来学术圈也分免费玩家和月卡会员。建议简历统一写：“ICLR 2027，20 篇投稿选手（限流尊享版）”。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">03</span><span class="joke-title">反讽请愿</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>有研究者发起反讽请愿，反对“每人最多 20 篇”，理由是 AI Agent 已经能批量做渐进式研究，而且现在评审都交给大模型了，承认吧。<a href="https://www.c114.net.cn/industry/106972.html" target="_blank">[3]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>这不是请愿，这是行为艺术。建议下届直接设“最佳反讽提案奖”，获奖者奖励 20 个投稿名额。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">04</span><span class="joke-title">限得住账号，限不住合作者</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>限流按 OpenReview 账号计算，有网友指出合作者轮流上传即可绕开 20 篇限制。<a href="https://hub.baai.ac.cn/view/58452" target="_blank">[4]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>系统按账号计数，人类按师门计数。建议明年按课题组限流，或者按 IP、按工位、按实验室咖啡机编号限流。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">05</span><span class="joke-title">同名误伤</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>有学者在社媒上称，同事仅仅因为同名的另一个人也投稿了同一届会议，就被拒了。<a href="https://www.timeshighereducation.com/news/anger-arbitrary-conference-rejections-after-submissions-soar" target="_blank">[5]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>建议以后提交时给名字加哈希：“Zhang San#7f3a”。重名成了新的 desk reject 理由——这是学术界对“你算哪根葱”最形象的回答。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">06</span><span class="joke-title">系统先崩为敬</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>投稿期间 OpenReview 出现技术故障，投稿系统短暂下线。<a href="https://openrockets.com/groups/iclr-2027-57fad0" target="_blank">[6]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>6 万篇论文还没把审稿人吓跑，先把投稿系统干趴了。OpenReview：我承受了这个年纪不该承受的流量。</p>
+</div>
+
+<h2 id="act2"><span class="sec-num">ACT II &middot; REVIEW</span>评审篇：Certainly! Here is a review</h2>
+<p class="act-lead">投稿这一关，大家还在笑；到了评审，就笑不出来了。</p>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">01</span><span class="joke-title">请解释一下标准差</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>有审稿人要求作者解释什么是“标准差”。<a href="https://www.jiqizhixin.com/articles/2026-11-08-4" target="_blank">[7]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>作者补了一段统计学入门，审稿人回：“明白了，那你们为什么不用 t 检验？”从此 rebuttal 变成了高中数学夏令营。一篇论文的贡献可能不在标准差里，但审稿人的问题一定在高中课本里。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">02</span><span class="joke-title">最原生态的 AI</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>有评审直接以“Certainly! Here is a review of the paper”开头，提示词前缀都没删；还有两位审稿人的评语几乎逐字相同。<a href="https://www.jiqizhixin.com/articles/2026-11-08-4" target="_blank">[7]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>今年 ICLR 评审最有性价比的一句话：复制粘贴。最忠诚的一句话：绝不删提示词。最团结的一句话：同一段话，跨审稿人复用。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">03</span><span class="joke-title">主打一个诚实且自信</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>有审稿人坦承自己不具备充分专业背景；也有作者吐槽，有审稿人连该领域基础知识都没搞明白，却仍给出 3/4 的信心分。<a href="https://eu.36kr.com/en/p/4060588302029697" target="_blank">[8]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>不懂但要自信，这是审稿人的职业素养；懂但不说，这是作者的职业素养；都不懂但都要说，这是 ICLR 2027。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">04</span><span class="joke-title">“自首”反而被加刑</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>有论文按规则披露了 AI 辅助写作，却收到主要针对“使用了 AI”的负面评审。<a href="https://eu.36kr.com/en/p/4060588302029697" target="_blank">[8]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>合规披露 AI，然后因为披露 AI 被质疑。建议 ICLR 把这项规定改名为“自首加刑”制度。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">05</span><span class="joke-title">AI 会找茬，不会判案</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>有研究者指出，LLM 能列出上百条“局限”，却分不清哪些是正常局限、哪些是足以否定论文的致命缺陷。<a href="https://eu.36kr.com/en/p/4060588302029697" target="_blank">[8]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>AI 审稿：这篇文章有 100 个局限。作者：那到底录不录？AI：我再列 200 个。最后 rebuttal 写成了《关于我为什么不补第 101 个实验的说明》。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">06</span><span class="joke-title">审稿人质</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>如果审稿人同时也是作者，在完成所有审稿任务前看不到自己论文的评审；名字出现在 3 篇以上投稿的作者，需要完成至少 6 篇评审。<a href="https://iclr.cc/Conferences/2027/ReviewerGuidelines" target="_blank">[9]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>年度最狠人质交换：想看你自己的评审？先把欠的 6 篇审完。作者、审稿人、人质，三位一体。这叫 reciprocal review，也叫“以审换审，概不赊账”。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">07</span><span class="joke-title">审稿人就是竞争对手</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>有研究专门讨论 reciprocal review 下的博弈：评审人也是竞争者，理论上可以给对手压分、给盟友抬分。<a href="https://arxiv.org/html/2611.19054v3" target="_blank">[10]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>让竞争对手来审你的论文，然后再研究怎么防止他使坏。这不是审稿，这是《权力的游戏》学术版。建议摘要里加一行免责声明：“本文不讨论、不评判、不支持任何审稿人所在方向。”</p>
+</div>
+
+<h2 id="act3"><span class="sec-num">ACT III &middot; DECISIONS</span>出结果篇：同分不同命</h2>
+<p class="act-lead">熬到 12 月 16 日，分数出来了，故事才真正开始。</p>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">01</span><span class="joke-title">2.67 分的薛定谔态</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>2027 改用 1&ndash;4 分制。均分同为 2.67，录取率却差出一截；另有一篇 2/1/1（均分约 1.33）的论文被接收。<a href="https://zhuanlan.zhihu.com/p/2117017462130602341" target="_blank">[11]</a></p>
+  <table class="rtable">
+    <caption>同为 2.67，三种命运 &middot; 数据来自第三方汇总</caption>
+    <thead><tr><th>评分组合</th><th>均分</th><th>录取率</th><th>读法</th></tr></thead>
+    <tbody>
+      <tr><td>3 / 3 / 2</td><td class="num">2.67</td><td class="num">59.2%</td><td>“还有救”</td></tr>
+      <tr><td>4 / 3 / 1</td><td class="num">2.67</td><td class="num">49.3%</td><td>“看 AC 心情”</td></tr>
+      <tr><td>4 / 2 / 2</td><td class="num">2.67</td><td class="num">27.4%</td><td>“已经走了”</td></tr>
+    </tbody>
+  </table>
+  <p class="punch"><span class="jt jt-bit">BIT</span>2.67 分是薛定谔的 2.67：332 的 2.67 是“还有救”，422 的 2.67 是“已经走了”。建议以后别公布均分，直接公布“评审意见吵架指数”和“审稿人 confidence 方差”。那篇 211 中了，建议作者出书：《我如何在均值 1.33 的情况下欺骗了命运》，副标题《Rebuttal 从入门到玄学》。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">02</span><span class="joke-title">赛道比论文重要</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>第三方统计：生成模型录取率约 42.9%，机器人约 40.6%，神经符号仅约 24.7%；优化方向连 3/3/2 也不到一半（约 48.5%）。<a href="https://zhuanlan.zhihu.com/p/2117017462130602341" target="_blank">[11]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>投顶会第一步：选赛道；第二步：选赛道；第三步：拜黄历。论文质量是必要条件，领域热度是充分条件，审稿人心情是充要条件。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">03</span><span class="joke-title">录用率也是薛定谔的</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>按全部 42,762 篇算，总录用率约 25.4%；按除去撤稿和 desk reject 后进入终审的约 3.3 万篇算，约 32.9%。<a href="https://papercopilot.com/paper-list/iclr-paper-list/iclr-2027-paper-list/" target="_blank">[12]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>ICLR 2027 的录用率既是 25.4%，也是 32.9%，取决于你拿哪个分母。建议官方新闻稿写：“本届录用率约三分之一（按审稿了的算），约四分之一（按投了的算），具体取决于您想安慰谁。”</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">04</span><span class="joke-title">七千多篇先跑了</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>42,762 篇投稿中，约 7,561 篇撤稿（17.7%），2,250 篇直接拒（5.3%）。有五位 AC 自述，他们最初合计分到 66 篇，其中 20 篇撤稿、2 篇直接拒；剩下 44 篇里，12 篇建议接收、5 篇建议有名额再收、22 篇建议拒稿、5 篇未披露。<a href="https://www.zhihu.com/question/2102371112751457372/answer/2113688469633618039" target="_blank">[13]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>每六篇投稿就有一篇在结果前跑路。ICLR 的退赛率比马拉松还高。AC 打开后台：66 篇；过几天：20 篇撤稿、2 篇 desk reject；再几天：推荐接收 12 篇。AC 不是审稿人，是拆迁队。建议增设“最快撤稿奖”和“最硬挺到最后一刻奖”。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">05</span><span class="joke-title">20 个 AI 审稿人，20 个平行宇宙</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>有研究让 20 个前沿模型在结果公布前审 ICLR 2027 论文：同一篇论文换个模型版本，评语就会变，接受倾向能差 35&ndash;51 个百分点；若要求按 30% 录用率打分，两个 Opus 版本间的录用率差距可达 79 个百分点。20 个模型在 475 条评审里，有 473 条只给 2 或 3。<a href="https://export.arxiv.org/abs/2611.20608" target="_blank">[14]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>同一篇论文，在 Opus 4.6 眼里是接收，在 Opus 4.7 眼里是拒稿。这不是审稿，这是开盲盒。AI 评审的稳定性，比我周一和周五的收盘价还差。更魔幻的是：20 个模型给了 473/475 个 2 或 3。AI 的审美是“还行”，人类的审美是“两极分化”。以后论文不用写 contribution，直接写“请给我一个 2.67”。</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">06</span><span class="joke-title">188 个工作年，炼出一块玄学</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>有研究估算，首轮评审已消耗约 188 个工作年（12.5 万份评审，按每份 3 小时计），但噪声仍足以大幅改变录取名单。论文标题就很有态度：《An ICLR Acceptance Says Less Than It Used To》。<a href="https://arxiv.org/html/2611.40199v1" target="_blank">[15]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>188 个工作年砸进去，最后换来一句“3/3/2 和 4/2/2 都是 2.67”。这大概就是学术版“烧了 188 年，炼出一块玄学”。以后发朋友圈不能写“中了 ICLR”，要写“在 ICLR 2027 的随机过程里取得了一次正向抽样”。录用通知建议改成：“恭喜！但请注意，这主要是随机性的胜利。”</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">07</span><span class="joke-title">平均分 2.83 的录取</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>全体论文均分 2.18，录取论文均分 2.83（1&ndash;4 分制）。<a href="https://papercopilot.com/paper-list/iclr-paper-list/iclr-2027-paper-list/" target="_blank">[12]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>录取论文平均 2.83，意味着大量录取论文的评审意见里，至少有一个审稿人认为它不该被录取。建议录取通知改成：“经审稿人激烈争吵，我们决定矛盾地接收您。”</p>
+</div>
+
+<h2 id="awards"><span class="sec-num">THE AWARDS</span>本届 ICLR 2027 颁奖礼</h2>
+<p class="act-lead">奖项不是官方奖项，是本文自设的。颁奖词按事实与段子混合写法。</p>
+
+<table class="rtable awards">
+  <thead><tr><th>奖项</th><th>获奖者</th></tr></thead>
+  <tbody>
+    <tr><td>最佳数学启蒙奖</td><td>“请解释什么是标准差”</td></tr>
+    <tr><td>最原生态 AI 奖</td><td>“Certainly! Here is a review of the paper”</td></tr>
+    <tr><td>最强复制粘贴奖</td><td>两位审稿人逐字重复的评语</td></tr>
+    <tr><td>最诚实且自信审稿人奖</td><td>“我不懂这个方向，但我 confidence 给了 3/4”</td></tr>
+    <tr><td>最佳人质交换奖</td><td>审完 6 篇才能看自己的评审</td></tr>
+    <tr><td>最佳反讽奖</td><td>“20 篇太荒谬，请放开让 AI 写 20 篇”</td></tr>
+    <tr><td>最佳误伤奖</td><td>因同名被 desk reject 的倒霉作者</td></tr>
+    <tr><td>最佳薛定谔奖</td><td>25.4% / 32.9% 的录用率</td></tr>
+    <tr><td>最欧皇论文奖</td><td>均分 1.33 仍被接收</td></tr>
+    <tr><td>最快退赛奖</td><td>7,561 篇撤稿</td></tr>
+  </tbody>
+</table>
+
+<div class="callout amber">
+  <span class="tag">A NOTE ON THE DATA</span>
+  <p>以上是媒体、社交平台与第三方统计的混合记录，不代表全部评审，也不是官方复核结论；今年仍有大量认真、负责、专业的评审意见。数据截至 2026 年 12 月 17&ndash;18 日，不同快照和分母下数字会有小幅差异（例如接收数 10,876 与 10,895、在审数 33,136）。段子仅供吐槽，别拿去写 rebuttal。</p>
+</div>
+
+<div class="divider">&middot; &middot; &middot;</div>
+
+<div class="sources">
+  <h2>数据与来源</h2>
+  <ul>
+    <li><a href="https://iclr.cc/Conferences/2027/AreaChairGuidelines" target="_blank">ICLR 2027 Area Chair Guide</a>、<a href="https://iclr.cc/Conferences/2027/AuthorGuidelines" target="_blank">Author Guidelines</a>、<a href="https://iclr.cc/Conferences/2027/ReviewerGuidelines" target="_blank">Reviewer Guidelines</a></li>
+    <li><a href="https://www.c114.net.cn/industry/126304.html" target="_blank">C114：ICLR 2027 投稿冲到 6 万，比过去十几年加起来都多</a></li>
+    <li><a href="https://papercopilot.com/paper-list/iclr-paper-list/iclr-2027-paper-list/" target="_blank">Paper Copilot: ICLR 2027 paper list &amp; statistics</a></li>
+    <li><a href="https://www.jiqizhixin.com/articles/2026-11-08-4" target="_blank">机器之心：ICLR 2027 首轮评审，槽点有点多</a>、<a href="https://eu.36kr.com/en/p/4060588302029697" target="_blank">36Kr English: First Round Reviews</a></li>
+    <li><a href="https://www.c114.net.cn/industry/106972.html" target="_blank">C114：每人最多 20 篇？ICLR 新规遭 DeepMind 研究者反讽请愿</a></li>
+    <li><a href="https://hub.baai.ac.cn/view/58452" target="_blank">BAAI：合作者轮流上传可绕开投稿限流</a></li>
+    <li><a href="https://www.timeshighereducation.com/news/anger-arbitrary-conference-rejections-after-submissions-soar" target="_blank">Times Higher Education: Anger at 'arbitrary' conference rejections</a></li>
+    <li><a href="https://zhuanlan.zhihu.com/p/2117017462130602341" target="_blank">知乎：ICLR 放榜，同分录取率差 31.8%</a>、<a href="https://www.zhihu.com/question/2102371112751457372/answer/2113688469633618039" target="_blank">知乎：五位 AC 的投稿与推荐统计</a></li>
+    <li><a href="https://export.arxiv.org/abs/2611.20608" target="_blank">Same Papers, Different Verdicts: Tracing Version Drift in LLM Peer Review</a></li>
+    <li><a href="https://arxiv.org/html/2611.40199v1" target="_blank">An ICLR Acceptance Says Less Than It Used To</a></li>
+    <li><a href="https://arxiv.org/html/2611.19054v3" target="_blank">When Reviews Gate Access: Collusion, Sabotage and the Scale of Peer Review</a></li>
+    <li><a href="https://openrockets.com/groups/iclr-2027-57fad0" target="_blank">OpenRockets：ICLR 2027 投稿系统短暂故障记录</a></li>
+  </ul>
+</div>
+
+</main>
+
+<section class="closing" id="closing">
+  <div class="closing-kicker">Closing Note &middot; 2026-12-18</div>
+  <h2>盛筵将覆</h2>
+  <p class="closing-sub">AI 时代的学术范式大转变，与转变时期混乱的我们</p>
+  <div class="closing-body">
+    <p class="dropcap">把这一届 ICLR 当成笑话看，很容易；把它当成一份体检报告，难一点。</p>
+
+    <p>6 万摘要、4.2 万投稿、1.25 万份评审、188 个工作年、31.8 个百分点的同分差&mdash;&mdash;这些数字拼起来，不是某几个审稿人集体失灵，而是一套制度的成本结构失效了。</p>
+
+    <p>过去二十年的学术会议，靠的是一组彼此咬合的稀缺性：能写出论文的人稀缺，能读懂论文的人更稀缺，能把一篇论文判断到“可接收”的人最稀缺。会议把这种稀缺变成声望，声望再变成职位、经费和话语权。同行评审是这套循环的仪式：它当然不完美，但在“生成”昂贵、“判断”相对便宜的年代，它至少能筛。</p>
+
+    <p>AI 改变的第一件事，不是“写论文”，而是“生产一篇看起来像论文的东西”的边际成本。当生成接近免费，稀缺性就整体移位：写作不再稀缺，投稿不再稀缺，注意力、验证、判断和承担责任变得稀缺。于是评审不再是在“好论文”里挑“更好的论文”，而变成了在一场洪水中决定哪些水花值得看一眼。</p>
+
+    <p>于是有了这届会议的全套补丁：20 篇上限、新作者 1 篇、互审配额、4 分制、AI 披露、迟交审稿连坐。它们不是坏主意，甚至是用心良苦的应急处理；但它们都只是在旧协议的表面打补丁。你不能一边用“每人最多 20 篇”限制产量，一边用“评审必须由作者本人完成”提供人力，一边还要求“每篇三份认真评审”——这三件事在数学上就不自洽。</p>
+
+    <p>所以笑话才这么多。让作者解释标准差，是评审供给不足的外显；把提示词贴在评审里，是评审被外包给模型的痕迹；同名的两个人互相伤害，是自动化配额在身份数据上撞出来的坑。每一则荒诞都在说同一件事：这套系统还在按旧世界的接口运行，而输入端的流量已经换了时代。</p>
+
+    <p>真正难堪的是“我们”。我们这批人被训练成旧游戏的高手：选一个能讲故事的问题，设计一组能过审的实验，写一篇能在十天内被三份评审消化的论文，然后用录用通知换取下一轮资格。我们知道这套游戏有问题，但我们的简历、招生、晋升、经费都还长在它上面。我们一边抱怨 AI 审稿人不负责任，一边用 AI 润色 rebuttal；一边要求评审保持人类判断，一边把产量推到任何人类评审都无法认真阅读的规模。我今年写<a href="blog_epistemic_scarcity.html">《从生成过剩到认知稀缺》</a>时，把这个瓶颈叫作“验收”：生成越便宜，验收越贵。</p>
+
+    <p>但我也不打算把“我们”写成受害者。我自己就在做 <a href="auto_research/paper.html">AutoResearch</a>，把论文从草稿推到 8.6 的接收线；我发这篇笑话集的同一天，博客上还挂着一篇<a href="blog_compute_2026.html">算力账本</a>。我们是这场盛筵的食客，也是把它吃到见底的人。</p>
+
+    <p>盛筵将覆，礼崩乐坏。这不是一个舒服的判断，但它可能是一个必要的开始。旧规则失效，不等于新规则会更好；它只意味着我们必须自己造下一个。也许会回到更少的论文、更慢的评审、更长的复现、更重的责任；也许会出现新的验证市场、新的信用机制、新的会议形态。我们不知道。</p>
+
+    <p>我们既不在旧世界，也还没进入新世界。我们站在两张桌子之间，手里还端着一篇没写完的 rebuttal。</p>
+
+    <p>但有一件事现在就可以做：不要把“中了一篇 ICLR”当成世界的尽头，也不要把“AI 审了稿”当成世界的末日。在这场转变里，最稀缺的不是论文，也不是审稿，而是有人愿意在噪声里停下来，认真看一眼，然后说：这件事，我负责。</p>
+  </div>
+  <blockquote>盛筵将覆，而我们还在席间争论：下一道菜，该由谁来评。</blockquote>
+  <p class="closing-sign">陈德里 &middot; 2026 年 12 月 18 日</p>
+</section>
+
+</div>
+
+<footer>
+  <div class="container" style="padding-top:0; padding-bottom:0;">
+    <p>&copy; 2026 Deli Chen &middot; <a href="index.html">Homepage</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
