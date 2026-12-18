@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ICLR 2027 笑话集：从 6 万摘要到 1 万录用 — Deli Chen</title>
-<meta name="description" content="ICLR 2027 从投稿、评审到放榜的荒诞记录：限流、同名误伤、标准差、Certainly!、同分不同命，以及 20 个 AI 审稿人的平行宇宙。末尾评语《盛筵将覆》。">
+<title>ICLR 2027 Joke Collection / 笑话集 — Deli Chen</title>
+<meta name="description" content="A bilingual field guide to the chaos of ICLR 2027: rate limits, name collisions, standard deviation, &lsquo;Certainly! Here is a review,&rsquo; identical means with different fates, and 20 AI reviewers in 20 parallel universes. Closing note: The Feast Is About to End. EN/CN bilingual.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,6 +161,7 @@ a:hover { opacity: 0.8; }
   font-size: 2.2em; font-weight: 700; letter-spacing: 0.12em; line-height: 1.4;
   color: var(--text); margin: 0 0 6px;
 }
+.closing h2.lang-en { letter-spacing: 0.01em; }
 .closing-sub { font-size: 0.95em; color: var(--text-dim); margin: 0 0 26px; }
 .closing-body {
   font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
@@ -199,6 +200,19 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
   .closing::before { font-size: 6em; }
   .blog-content p { text-align: left; }
 }
+
+/* Language toggle */
+.lang-en, .lang-zh { display: none; }
+.lang-en.active, .lang-zh.active { display: block; }
+.lang-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-left: auto; flex-shrink: 0; }
+.lang-btn {
+  padding: 5px 14px; font-size: 0.82em; cursor: pointer; transition: all 0.2s;
+  background: transparent; color: var(--text-dim); border: none; font-family: inherit;
+}
+.lang-btn.active { background: var(--accent); color: #000; font-weight: 600; }
+.lang-btn:hover:not(.active) { color: var(--text); }
+.sources ol { padding-left: 20px; }
+
 </style>
 </head>
 <body>
@@ -207,20 +221,214 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
 <div class="blog-header">
   <a href="index.html" class="blog-back">&larr; 返回首页 / Back to Homepage</a>
-  <div class="blog-kicker">ICLR 2027 &middot; A Field Guide to the Chaos</div>
-  <h1 class="blog-title">ICLR 2027 <span class="title-accent">笑话集</span></h1>
-  <p class="blog-subtitle">从 6 万摘要到 1 万录用，人类负责按 Rebuttal</p>
-  <div class="blog-meta">
-    <span>陈德里</span>
-    <span>2026 年 12 月 18 日</span>
-    <span>约 15 分钟</span>
+  <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:12px;">
+    <div style="flex:1; min-width:260px;">
+      <div class="lang-en active">
+        <div class="blog-kicker">ICLR 2027 &middot; A Field Guide to the Chaos</div>
+        <h1 class="blog-title">ICLR 2027 <span class="title-accent">Joke Collection</span></h1>
+        <p class="blog-subtitle">From 60,000 abstracts to 10,000 acceptances, humans on Rebuttal duty</p>
+      </div>
+      <div class="lang-zh">
+        <div class="blog-kicker">ICLR 2027 &middot; 投稿、评审与放榜的田野观察</div>
+        <h1 class="blog-title">ICLR 2027 <span class="title-accent">笑话集</span></h1>
+        <p class="blog-subtitle">从 6 万摘要到 1 万录用，人类负责按 Rebuttal</p>
+      </div>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en" onclick="switchLang('en')">EN</button>
+      <button class="lang-btn" data-lang="zh" onclick="switchLang('zh')">ZH</button>
+    </div>
   </div>
-  <p class="disclaimer"><strong>读法：</strong>FACT 是有出处的事实，BIT 是我编的段子。别把 BIT 当引用，更别拿去写 rebuttal。</p>
+  <div class="lang-en active">
+    <div class="blog-meta"><span>Deli Chen</span><span>December 18, 2026</span><span>~15 min read</span></div>
+    <p class="disclaimer"><strong>How to read this:</strong> FACT is a sourced fact; BIT is a joke I made up. Do not cite a BIT, and definitely do not put one in your rebuttal.</p>
+  </div>
+  <div class="lang-zh">
+    <div class="blog-meta"><span>陈德里</span><span>2026 年 12 月 18 日</span><span>约 15 分钟</span></div>
+    <p class="disclaimer"><strong>读法：</strong>FACT 是有出处的事实，BIT 是我编的段子。别把 BIT 当引用，更别拿去写 rebuttal。</p>
+  </div>
 </div>
 
-<main class="blog-content">
+<main class="blog-content lang-en active">
 
-<p class="lead">先看几个数字。ICLR 2027 收到 <strong>6 万+</strong> 摘要、<strong>42,762</strong> 篇正式投稿，最终录用 <strong>10,895</strong> 篇。2013 年第一届 ICLR 只有 67 篇投稿，2013&ndash;2026 十四届加起来大约 5.6 万篇&mdash;&mdash;这一届把过去十四年干过去了。</p>
+<p class="lead">First, a few numbers. ICLR 2027 received <strong>60,000+</strong> abstracts and <strong>42,762</strong> full submissions, and accepted <strong>10,895</strong> papers. The first ICLR, in 2013, had 67 submissions; the fourteen editions from 2013 to 2026 add up to about 56,000. This one edition ate the previous fourteen years for breakfast.<a href="https://www.c114.net.cn/industry/126304.html" target="_blank">[16]</a></p>
+
+<p class="lead">From the September 25 deadline to the first-round reviews on November 5 and the final decisions on December 16, the cycle took 82 days. By December 17, third-party statistics were already everywhere&mdash;more complete than the experimental sections of most papers. Let's begin.</p>
+
+<div class="kpi">
+  <div><div class="v">42,762</div><div class="l">Formal submissions</div></div>
+  <div><div class="v">10,895</div><div class="l">Accepted (incl. 19 conditional)</div></div>
+  <div><div class="v">7,561</div><div class="l">Withdrawn (17.7%)</div></div>
+  <div><div class="v">31.8<span style="font-size:0.55em">pp</span></div><div class="l">Gap at the same mean of 2.67</div></div>
+</div>
+
+<h2 id="act1-en"><span class="sec-num">ACT I &middot; SUBMISSION</span>The Rate Limit That Limited Nothing</h2>
+<p class="act-lead">First, the front door.</p>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">01</span><span class="joke-title">The &ldquo;no extension&rdquo; schedule</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>The official timeline moved wholesale: abstracts from Sep 11 to Sep 18 (+7 days), full papers from Sep 16 to Sep 25 (+9 days), and reviews and decisions slipped a week as well. The author guidelines still say: deadlines are final, and we cannot make any accommodations.<a href="https://iclr.cc/Conferences/2027/AreaChairGuidelines" target="_blank">[1]</a><a href="https://iclr.cc/Conferences/2027/AuthorGuidelines" target="_blank">[2]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>This was not an extension. It was a reschedule. Nothing was extended&mdash;every date just moved a little later. Worse, the shift left exactly one day for AAAI/NeurIPS rejects to pivot. ICLR: I gave you an extra week; I just need you to make up your mind within a day.</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">02</span><span class="joke-title">Academia has a monthly pass too</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>No author may appear on more than 20 submissions; a &ldquo;new author&rdquo;&mdash;someone who has never published at a major AI conference&mdash;may submit at most one paper; and any submission whose authors have no eligible reciprocal reviewer is capped at one per author.<a href="https://iclr.cc/Conferences/2027/AuthorGuidelines" target="_blank">[2]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>First-timers get one paper; veterans get 20. It turns out academia has free-tier users and monthly-pass subscribers. Update your CV to: &ldquo;ICLR 2027, 20-submission player (rate-limited deluxe edition).&rdquo;</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">03</span><span class="joke-title">The satirical petition</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>A researcher launched a satirical petition against the 20-paper cap, arguing that AI agents can already mass-produce incremental work&mdash;and that reviews are now handled by LLMs anyway. &ldquo;Admit it.&rdquo;<a href="https://www.c114.net.cn/industry/106972.html" target="_blank">[3]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>That's not a petition; that's performance art. I propose a &ldquo;Best Satirical Proposal&rdquo; award next year. The prize: 20 submission slots.</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">04</span><span class="joke-title">You can cap accounts, not collaborators</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>The cap is counted by OpenReview account, and commenters pointed out that collaborators can simply take turns uploading to get around it.<a href="https://hub.baai.ac.cn/view/58452" target="_blank">[4]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>Systems count accounts; humans count labs. Next year, cap by research group&mdash;or by IP, desk, or the serial number of the lab coffee machine.</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">05</span><span class="joke-title">Name-collision collateral damage</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>A scholar posted that a colleague was rejected simply because another person with the same name had also submitted to the same conference.<a href="https://www.timeshighereducation.com/news/anger-arbitrary-conference-rejections-after-submissions-soar" target="_blank">[5]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>Add a hash to your name: Zhang San#7f3a. A name collision is now a desk-reject reason&mdash;academia's most vivid answer to &ldquo;who do you think you are?&rdquo;</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">06</span><span class="joke-title">The system goes down first</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>During submission, OpenReview had a technical failure and the submission site was briefly offline.<a href="https://openrockets.com/groups/iclr-2027-57fad0" target="_blank">[6]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>60,000 papers failed to scare off the reviewers; they did knock the submission system over first. OpenReview: &ldquo;I am bearing traffic I should not have to bear at this age.&rdquo;</p>
+</div>
+
+<h2 id="act2-en"><span class="sec-num">ACT II &middot; REVIEW</span>Certainly! Here Is a Review</h2>
+<p class="act-lead">By the submission stage, everyone was still laughing. Then the reviews came out.</p>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">01</span><span class="joke-title">Please explain standard deviation</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>A reviewer asked the authors to explain what &ldquo;standard deviation&rdquo; means.<a href="https://www.jiqizhixin.com/articles/2026-11-08-4" target="_blank">[7]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>The authors added a statistics primer. The reviewer replied: &ldquo;Got it. Then why didn't you use a t-test?&rdquo; Rebuttal became a high-school math summer camp. A paper's contribution may not lie in the standard deviation, but the reviewer's question definitely lies in a high-school textbook.</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">02</span><span class="joke-title">The rawest AI</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>One review began with &ldquo;Certainly! Here is a review of the paper,&rdquo; prompt prefix intact. Two other reviewers produced nearly word-for-word identical comments.<a href="https://www.jiqizhixin.com/articles/2026-11-08-4" target="_blank">[7]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>The most cost-effective sentence in ICLR 2027: copy and paste. The most loyal: never delete the prompt. The most united: reuse the same paragraph across reviewers.</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">03</span><span class="joke-title">Honest and confident</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>One reviewer admitted they lacked the background to evaluate the paper. Another author complained that a reviewer did not understand basic concepts in the field and still gave a confidence score of 3/4.<a href="https://eu.36kr.com/en/p/4060588302029697" target="_blank">[8]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>Not knowing but sounding confident is a reviewer's professional duty; knowing but not saying it is the authors'; not knowing and saying it anyway is ICLR 2027.</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">04</span><span class="joke-title">Confessing gets you a longer sentence</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>A paper properly disclosed AI-assisted writing, then received a negative review aimed mainly at the fact that it used AI.<a href="https://eu.36kr.com/en/p/4060588302029697" target="_blank">[8]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>You disclose AI as required, then get penalized for disclosing it. ICLR should rename this the &ldquo;confess-and-get-a-longer-sentence&rdquo; policy.</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">05</span><span class="joke-title">AI can find flaws; it cannot pass judgment</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>A researcher noted that LLMs can list hundreds of &ldquo;limitations&rdquo; but cannot tell an ordinary limitation from a fatal flaw that invalidates the paper.<a href="https://eu.36kr.com/en/p/4060588302029697" target="_blank">[8]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>AI reviewer: This paper has 100 limitations. Authors: So do we get in? AI: Let me list 200 more. The rebuttal eventually became &ldquo;A note on why I did not run experiment #101.&rdquo;</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">06</span><span class="joke-title">Reviewer hostage</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>If a reviewer is also an author, they cannot see the reviews of their own submissions until they have completed all assigned reviews. Authors with names on three or more submissions must complete at least six reviews.<a href="https://iclr.cc/Conferences/2027/ReviewerGuidelines" target="_blank">[9]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>The hostage exchange of the year: want to see your own reviews? Finish the six you owe first. Author, reviewer, hostage&mdash;three roles, one person. It's called reciprocal review, or &ldquo;review-for-review, no credit.&rdquo;</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">07</span><span class="joke-title">Your reviewer is your competitor</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>A paper studies the game under reciprocal review: reviewers are also competitors, so in theory they can depress a rival's score and boost an ally's.<a href="https://arxiv.org/html/2611.19054v3" target="_blank">[10]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>Ask a competitor to review your paper, then study how to stop them from sabotaging it. That's not peer review; that's <em>Game of Thrones: Academia</em>. Suggested disclaimer for every abstract: &ldquo;This paper does not discuss, evaluate, or endorse any reviewer's research direction.&rdquo;</p>
+</div>
+
+<h2 id="act3-en"><span class="sec-num">ACT III &middot; DECISIONS</span>Same Score, Different Fate</h2>
+<p class="act-lead">Then came December 16. The scores arrived, and the real story began.</p>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">01</span><span class="joke-title">Schr&ouml;dinger's 2.67</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>2027 switched to a 1&ndash;4 scale. Three papers with the same mean of 2.67 met different fates&mdash;and one paper with 2/1/1 (mean 1.33) was accepted.<a href="https://zhuanlan.zhihu.com/p/2117017462130602341" target="_blank">[11]</a></p>
+  <table class="rtable">
+    <caption>Same 2.67, three fates &middot; third-party tabulation</caption>
+    <thead><tr><th>Scores</th><th>Mean</th><th>Accept rate</th><th>Reading</th></tr></thead>
+    <tbody>
+      <tr><td>3 / 3 / 2</td><td class="num">2.67</td><td class="num">59.2%</td><td>&ldquo;Still alive&rdquo;</td></tr>
+      <tr><td>4 / 3 / 1</td><td class="num">2.67</td><td class="num">49.3%</td><td>&ldquo;AC's mood&rdquo;</td></tr>
+      <tr><td>4 / 2 / 2</td><td class="num">2.67</td><td class="num">27.4%</td><td>&ldquo;Already gone&rdquo;</td></tr>
+    </tbody>
+  </table>
+  <p class="punch"><span class="jt jt-bit">BIT</span>2.67 is Schr&ouml;dinger's 2.67: 332 is &ldquo;still alive,&rdquo; 422 is &ldquo;already gone.&rdquo; Stop publishing the mean; publish an &ldquo;argument index&rdquo; and &ldquo;reviewer-confidence variance&rdquo; instead. The 211 paper got in, so the authors should write a book: <em>How I Fooled Fate with a Mean of 1.33</em>, subtitle <em>Rebuttal: From Beginner to Metaphysics</em>.</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">02</span><span class="joke-title">Track matters more than paper</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>Third-party statistics: generative models accepted at ~42.9%, robotics ~40.6%, neurosymbolic only ~24.7%; optimization did not even get half of its 3/3/2 papers in (~48.5%).<a href="https://zhuanlan.zhihu.com/p/2117017462130602341" target="_blank">[11]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>Step one of getting into a top conference: pick a track. Step two: pick a track. Step three: consult the almanac. Paper quality is necessary, field heat is sufficient, and reviewer mood is necessary and sufficient.</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">03</span><span class="joke-title">The acceptance rate is also Schr&ouml;dinger's</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>Measured against all 42,762 submissions, the overall acceptance rate is ~25.4%; measured against the ~33,000 that made it to final review after withdrawals and desk rejects, it is ~32.9%.<a href="https://papercopilot.com/paper-list/iclr-paper-list/iclr-2027-paper-list/" target="_blank">[12]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>ICLR 2027's acceptance rate is both 25.4% and 32.9%, depending on the denominator. The official press release should say: &ldquo;This year's acceptance rate is roughly one-third (of papers reviewed) and roughly one-quarter (of papers submitted), depending on whom you wish to comfort.&rdquo;</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">04</span><span class="joke-title">7,000+ papers ran away first</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>Of 42,762 submissions, ~7,561 were withdrawn (17.7%) and 2,250 desk-rejected (5.3%). Five ACs reported that they had been assigned 66 papers in total, of which 20 were withdrawn and 2 desk-rejected; of the remaining 44, they recommended 12 for acceptance, 5 for &ldquo;accept if space allows,&rdquo; 22 for rejection, and left 5 undisclosed.<a href="https://www.zhihu.com/question/2102371112751457372/answer/2113688469633618039" target="_blank">[13]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>One in six submissions ran away before the result. ICLR's dropout rate is higher than a marathon's. An AC opens the console: 66 papers. A few days later: 20 withdrawals, 2 desk rejects. A few days after that: 12 accept recommendations. The AC is not a reviewer; the AC is a demolition crew. Add awards for &ldquo;Fastest Withdrawal&rdquo; and &ldquo;Held Out Till the Last Second.&rdquo;</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">05</span><span class="joke-title">20 AI reviewers, 20 parallel universes</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>A study had 20 frontier models review ICLR 2027 submissions before decisions. Swap in a different version of the same model and the review changes; the accept tendency can move 35&ndash;51 percentage points. If asked to target a 30% acceptance rate, two Opus versions differed by 79 points. Across 475 reviews, 20 models gave a 2 or a 3 in 473 of them.<a href="https://export.arxiv.org/abs/2611.20608" target="_blank">[14]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>The same paper is an accept to Opus 4.6 and a reject to Opus 4.7. That's not review; that's a blind box. AI reviewing is less stable than my portfolio from Monday to Friday. Even stranger: 20 models produced 473/475 reviews of 2 or 3. AI taste is &ldquo;fine&rdquo;; human taste is &ldquo;polarized.&rdquo; Stop writing contributions; write &ldquo;please give me a 2.67.&rdquo;</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">06</span><span class="joke-title">188 working years, one lump of metaphysics</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>One estimate puts the first round of reviewing at ~188 working years (125,000 reviews at three hours each)&mdash;and the noise was still enough to substantially reshuffle the accepted list. The paper's title says it well: <em>An ICLR Acceptance Says Less Than It Used To</em>.<a href="https://arxiv.org/html/2611.40199v1" target="_blank">[15]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>188 working years go in, and the answer is &ldquo;3/3/2 and 4/2/2 both average 2.67.&rdquo; That is the academic version of &ldquo;burn 188 years, produce one lump of metaphysics.&rdquo; Don't post &ldquo;I got into ICLR&rdquo; anymore; post &ldquo;I obtained one positive sample from the stochastic process called ICLR 2027.&rdquo; Change the acceptance email to: &ldquo;Congratulations! Please note, however, that this is mostly a victory of randomness.&rdquo;</p>
+</div>
+
+<div class="joke-card">
+  <div class="joke-head"><span class="joke-num">07</span><span class="joke-title">Accepted with a mean of 2.83</span></div>
+  <p class="fact"><span class="jt jt-fact">FACT</span>The overall mean rating was 2.18; the mean for accepted papers was 2.83 (1&ndash;4 scale).<a href="https://papercopilot.com/paper-list/iclr-paper-list/iclr-2027-paper-list/" target="_blank">[12]</a></p>
+  <p class="punch"><span class="jt jt-bit">BIT</span>An accepted mean of 2.83 means that for many accepted papers, at least one reviewer thought it should not be accepted. Change the acceptance letter to: &ldquo;After a heated argument among reviewers, we have decided to accept you, ambivalently.&rdquo;</p>
+</div>
+
+<h2 id="awards-en"><span class="sec-num">THE AWARDS</span>The ICLR 2027 Awards</h2>
+<p class="act-lead">Not official. Awarded by this post.</p>
+
+<table class="rtable awards">
+  <thead><tr><th>Award</th><th>Winner</th></tr></thead>
+  <tbody>
+    <tr><td>Best Math Refresher</td><td>&ldquo;Please explain standard deviation&rdquo;</td></tr>
+    <tr><td>Rawest AI Award</td><td>&ldquo;Certainly! Here is a review of the paper&rdquo;</td></tr>
+    <tr><td>Best Copy-Paste</td><td>Two reviewers, word for word</td></tr>
+    <tr><td>Most Honest and Confident Reviewer</td><td>&ldquo;I don't know this field, but I gave confidence 3/4&rdquo;</td></tr>
+    <tr><td>Best Hostage Exchange</td><td>&ldquo;Finish 6 reviews before you can see your own&rdquo;</td></tr>
+    <tr><td>Best Satirical Proposal</td><td>&ldquo;A 20-paper cap is absurd; let AI write all 20&rdquo;</td></tr>
+    <tr><td>Best Collateral Damage</td><td>The author rejected for having the same name</td></tr>
+    <tr><td>Best Schr&ouml;dinger Award</td><td>25.4% / 32.9% acceptance rate</td></tr>
+    <tr><td>Luckiest Paper</td><td>Accepted with a mean of 1.33</td></tr>
+    <tr><td>Fastest Exit</td><td>7,561 withdrawals</td></tr>
+  </tbody>
+</table>
+
+<div class="callout amber">
+  <span class="tag">A NOTE ON THE DATA</span>
+  <p>This is a mix of media reports, social-media anecdotes, and third-party tabulations. It is not a complete audit, nor an official finding; many careful, professional reviews were written this year. Data as of Dec 17&ndash;18, 2026; different snapshots and denominators vary slightly (e.g., 10,876 vs 10,895 accepts, 33,136 in review). The bits are for complaining, not for your rebuttal.</p>
+</div>
+
+</main>
+
+<main class="blog-content lang-zh">
+
+<p class="lead">先看几个数字。ICLR 2027 收到 <strong>6 万+</strong> 摘要、<strong>42,762</strong> 篇正式投稿，最终录用 <strong>10,895</strong> 篇。2013 年第一届 ICLR 只有 67 篇投稿，2013&ndash;2026 十四届加起来大约 5.6 万篇&mdash;&mdash;这一届把过去十四年干过去了。<a href="https://www.c114.net.cn/industry/126304.html" target="_blank">[16]</a></p>
 
 <p class="lead">从 9 月 25 日截稿，到 11 月 5 日首轮评审，再到 12 月 16 日终裁，全程 82 天。12 月 17 日，各种统计已经满天飞，比论文的实验部分还全。下面开始。</p>
 
@@ -392,35 +600,64 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
   <span class="tag">A NOTE ON THE DATA</span>
   <p>以上是媒体、社交平台与第三方统计的混合记录，不代表全部评审，也不是官方复核结论；今年仍有大量认真、负责、专业的评审意见。数据截至 2026 年 12 月 17&ndash;18 日，不同快照和分母下数字会有小幅差异（例如接收数 10,876 与 10,895、在审数 33,136）。段子仅供吐槽，别拿去写 rebuttal。</p>
 </div>
+</main>
 
 <div class="divider">&middot; &middot; &middot;</div>
 
 <div class="sources">
-  <h2>数据与来源</h2>
-  <ul>
-    <li><a href="https://iclr.cc/Conferences/2027/AreaChairGuidelines" target="_blank">ICLR 2027 Area Chair Guide</a>、<a href="https://iclr.cc/Conferences/2027/AuthorGuidelines" target="_blank">Author Guidelines</a>、<a href="https://iclr.cc/Conferences/2027/ReviewerGuidelines" target="_blank">Reviewer Guidelines</a></li>
-    <li><a href="https://www.c114.net.cn/industry/126304.html" target="_blank">C114：ICLR 2027 投稿冲到 6 万，比过去十几年加起来都多</a></li>
+  <h2>Sources / 数据与来源</h2>
+  <p style="font-size:0.9em; color:var(--text-dim); margin-bottom:10px;">Numbers in brackets refer to this list. / 文中方括号数字对应此列表。</p>
+  <ol>
+    <li><a href="https://iclr.cc/Conferences/2027/AreaChairGuidelines" target="_blank">ICLR 2027 Area Chair Guide</a> (dates)</li>
+    <li><a href="https://iclr.cc/Conferences/2027/AuthorGuidelines" target="_blank">ICLR 2027 Author Guidelines</a> (quotas, deadlines)</li>
+    <li><a href="https://www.c114.net.cn/industry/106972.html" target="_blank">C114: 20 篇上限与反讽请愿</a></li>
+    <li><a href="https://hub.baai.ac.cn/view/58452" target="_blank">BAAI: 合作者轮流上传可绕开限流</a></li>
+    <li><a href="https://www.timeshighereducation.com/news/anger-arbitrary-conference-rejections-after-submissions-soar" target="_blank">Times Higher Education: Anger at &lsquo;arbitrary&rsquo; conference rejections</a></li>
+    <li><a href="https://openrockets.com/groups/iclr-2027-57fad0" target="_blank">OpenRockets: ICLR 2027 投稿系统短暂故障记录</a></li>
+    <li><a href="https://www.jiqizhixin.com/articles/2026-11-08-4" target="_blank">机器之心: ICLR 2027 首轮评审，槽点有点多</a></li>
+    <li><a href="https://eu.36kr.com/en/p/4060588302029697" target="_blank">36Kr English: ICLR 2027 First Round Reviews</a></li>
+    <li><a href="https://iclr.cc/Conferences/2027/ReviewerGuidelines" target="_blank">ICLR 2027 Reviewer Guidelines</a> (review duties)</li>
+    <li><a href="https://arxiv.org/html/2611.19054v3" target="_blank">When Reviews Gate Access: Collusion, Sabotage and the Scale of Peer Review</a></li>
+    <li><a href="https://zhuanlan.zhihu.com/p/2117017462130602341" target="_blank">知乎: ICLR 放榜，同分录取率差 31.8%</a></li>
     <li><a href="https://papercopilot.com/paper-list/iclr-paper-list/iclr-2027-paper-list/" target="_blank">Paper Copilot: ICLR 2027 paper list &amp; statistics</a></li>
-    <li><a href="https://www.jiqizhixin.com/articles/2026-11-08-4" target="_blank">机器之心：ICLR 2027 首轮评审，槽点有点多</a>、<a href="https://eu.36kr.com/en/p/4060588302029697" target="_blank">36Kr English: First Round Reviews</a></li>
-    <li><a href="https://www.c114.net.cn/industry/106972.html" target="_blank">C114：每人最多 20 篇？ICLR 新规遭 DeepMind 研究者反讽请愿</a></li>
-    <li><a href="https://hub.baai.ac.cn/view/58452" target="_blank">BAAI：合作者轮流上传可绕开投稿限流</a></li>
-    <li><a href="https://www.timeshighereducation.com/news/anger-arbitrary-conference-rejections-after-submissions-soar" target="_blank">Times Higher Education: Anger at 'arbitrary' conference rejections</a></li>
-    <li><a href="https://zhuanlan.zhihu.com/p/2117017462130602341" target="_blank">知乎：ICLR 放榜，同分录取率差 31.8%</a>、<a href="https://www.zhihu.com/question/2102371112751457372/answer/2113688469633618039" target="_blank">知乎：五位 AC 的投稿与推荐统计</a></li>
+    <li><a href="https://www.zhihu.com/question/2102371112751457372/answer/2113688469633618039" target="_blank">知乎: 五位 AC 的投稿与推荐统计</a></li>
     <li><a href="https://export.arxiv.org/abs/2611.20608" target="_blank">Same Papers, Different Verdicts: Tracing Version Drift in LLM Peer Review</a></li>
     <li><a href="https://arxiv.org/html/2611.40199v1" target="_blank">An ICLR Acceptance Says Less Than It Used To</a></li>
-    <li><a href="https://arxiv.org/html/2611.19054v3" target="_blank">When Reviews Gate Access: Collusion, Sabotage and the Scale of Peer Review</a></li>
-    <li><a href="https://openrockets.com/groups/iclr-2027-57fad0" target="_blank">OpenRockets：ICLR 2027 投稿系统短暂故障记录</a></li>
-  </ul>
+    <li><a href="https://www.c114.net.cn/industry/126304.html" target="_blank">C114: ICLR 2027 投稿冲到 6 万，比过去十几年加起来都多</a></li>
+  </ol>
 </div>
-
-</main>
 
 <section class="closing" id="closing">
   <div class="closing-kicker">Closing Note &middot; 2026-12-18</div>
-  <h2>盛筵将覆</h2>
-  <p class="closing-sub">AI 时代的学术范式大转变，与转变时期混乱的我们</p>
-  <div class="closing-body">
-    <p class="dropcap">把这一届 ICLR 当成笑话看，很容易；把它当成一份体检报告，难一点。</p>
+  <h2 class="lang-en active">The Feast Is About to End</h2>
+  <h2 class="lang-zh">盛筵将覆</h2>
+  <p class="closing-sub lang-en active">The AI-era paradigm shift in academia&mdash;and the confused &ldquo;we&rdquo; in the middle</p>
+  <p class="closing-sub lang-zh">AI 时代的学术范式大转变，与转变时期混乱的我们</p>
+  <div class="closing-body lang-en active">
+<p class="dropcap">Reading this year's ICLR as a joke is easy. Reading it as a medical report is harder.</p>
+
+    <p>60,000 abstracts, 42,000 submissions, 125,000 reviews, 188 working years, a 31.8-point gap between identical means&mdash;stack these numbers up and they do not describe a few reviewers failing together. They describe the cost structure of an institution collapsing.</p>
+
+    <p>For twenty years, academic conferences ran on a set of interlocking scarcities: people who could write papers were scarce; people who could read them were scarcer; people who could judge one as &ldquo;acceptable&rdquo; were scarcest. The conference turned that scarcity into prestige, and prestige turned into jobs, grants, and authority. Peer review was the ritual of that cycle. It was never perfect, but when generation was expensive and judgment relatively cheap, it could at least filter.</p>
+
+    <p>The first thing AI changed was not &ldquo;writing papers.&rdquo; It was the marginal cost of producing something that looks like a paper. When generation approaches free, scarcity moves: writing is no longer scarce, submission is no longer scarce; attention, verification, judgment, and accountability are. Review is no longer choosing the better paper among good papers. It is deciding, in a flood, which splashes deserve a second look.</p>
+
+    <p>Hence the full patch kit this year: the 20-paper cap, the one-paper limit for new authors, reciprocal-review quotas, the 4-point scale, AI disclosure, late-review hostage rules. These are not bad ideas; some are earnest emergency measures. But all of them are patches on the surface of an old protocol. You cannot simultaneously cap output at 20 papers per author, source labor from the requirement that authors review, and demand three serious reviews per paper. The three do not add up.</p>
+
+    <p>Which is why there are so many jokes. Asking authors to explain standard deviation is the visible symptom of a review-labor shortage. A prompt prefix left in a review is the trace of review outsourced to a model. Two people with the same name hurting each other is an automated quota colliding with identity data. Every absurdity says the same thing: the system is still running on the interfaces of the old world, while the input traffic already belongs to a new one.</p>
+
+    <p>The truly awkward part is &ldquo;we.&rdquo; We are the people trained to win the old game: pick a problem with a story, design experiments that pass review, write a paper three reviewers can digest in ten days, then trade acceptance letters for the next round of eligibility. We know the game is broken, but our CVs, admissions, promotions, and grants are still grown on top of it. We complain that AI reviewers are irresponsible while using AI to polish our rebuttals; we demand human judgment while pushing output to a scale no human reviewer can seriously read. In <a href="blog_epistemic_scarcity.html">From Generation Surplus to Epistemic Scarcity</a>, I called this the &ldquo;acceptance&rdquo; bottleneck: the cheaper generation gets, the more expensive acceptance becomes.</p>
+
+    <p>But I don't intend to cast &ldquo;we&rdquo; as victims. I am building <a href="auto_research/paper.html">AutoResearch</a>, which pushes papers from draft to an 8.6 acceptance line; on the same day this joke collection goes up, there is a <a href="blog_compute_2026.html">compute ledger</a> on the blog. We are the guests at this feast, and we are also the ones who ate it to the bottom.</p>
+
+    <p>The feast is about to end; the old ritual is collapsing. This is not a comfortable judgment, but it may be a necessary beginning. The old rules failing does not mean the new rules will be better. It only means we have to make the next ones ourselves. Maybe we return to fewer papers, slower review, longer replication, heavier responsibility; maybe new verification markets, new credit mechanisms, new conference forms appear. We don't know.</p>
+
+    <p>We are neither in the old world nor in the new. We stand between two tables, holding an unfinished rebuttal.</p>
+
+    <p>But one thing we can do now: do not treat &ldquo;I got into ICLR&rdquo; as the end of the world, and do not treat &ldquo;AI reviewed my paper&rdquo; as the end of it either. In this transition, the scarce thing is not papers, and not reviews, but someone willing to stop in the noise, look carefully, and say: this, I am responsible for.</p>
+  </div>
+  <div class="closing-body lang-zh">
+<p class="dropcap">把这一届 ICLR 当成笑话看，很容易；把它当成一份体检报告，难一点。</p>
 
     <p>6 万摘要、4.2 万投稿、1.25 万份评审、188 个工作年、31.8 个百分点的同分差&mdash;&mdash;这些数字拼起来，不是某几个审稿人集体失灵，而是一套制度的成本结构失效了。</p>
 
@@ -442,8 +679,14 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
 
     <p>但有一件事现在就可以做：不要把“中了一篇 ICLR”当成世界的尽头，也不要把“AI 审了稿”当成世界的末日。在这场转变里，最稀缺的不是论文，也不是审稿，而是有人愿意在噪声里停下来，认真看一眼，然后说：这件事，我负责。</p>
   </div>
-  <blockquote>盛筵将覆，而我们还在席间争论：下一道菜，该由谁来评。</blockquote>
+  <div class="lang-en active">
+<blockquote>The feast is about to end, and we are still arguing at the table: who gets to review the next dish?</blockquote>
+  <p class="closing-sign">Deli Chen &middot; December 18, 2026</p>
+  </div>
+  <div class="lang-zh">
+<blockquote>盛筵将覆，而我们还在席间争论：下一道菜，该由谁来评。</blockquote>
   <p class="closing-sign">陈德里 &middot; 2026 年 12 月 18 日</p>
+  </div>
 </section>
 
 </div>
@@ -453,6 +696,22 @@ footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: cente
     <p>&copy; 2026 Deli Chen &middot; <a href="index.html">Homepage</a></p>
   </div>
 </footer>
+
+<script>
+function switchLang(lang) {
+  document.querySelectorAll('.lang-en, .lang-zh').forEach(function (el) { el.classList.remove('active'); });
+  document.querySelectorAll('.lang-' + lang).forEach(function (el) { el.classList.add('active'); });
+  document.querySelectorAll('.lang-btn').forEach(function (btn) { btn.classList.toggle('active', btn.getAttribute('data-lang') === lang); });
+  document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+  if (history.replaceState) { history.replaceState(null, '', '#' + lang); }
+}
+(function () {
+  var h = (location.hash || '').replace('#', '');
+  var lang = (h === 'zh' || h === 'en') ? h
+    : ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  switchLang(lang);
+})();
+</script>
 
 </body>
 </html>
