@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>昇腾与 DeepSeek：中国 AI 全栈的结构性转折 — Deli Chen</title>
+<meta name="description" content="从一颗芯片的实测数字讲起，说清楚中国 AI 现在到底卡在哪、已经绕过了什么，以及 2027 年最可能发生什么。写给不做芯片的人。">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0c0f; --surface: #16161a; --surface-2: #1e1e24;
+  --text: #e8e8ed; --text-dim: #94949e; --accent: #4fc3f7;
+  --accent-warm: #ff8a65; --accent-green: #66bb6a; --accent-gold: #ffd54f;
+  --accent-red: #ef5350;
+  --border: #2a2a32; --glow: rgba(79, 195, 247, 0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.85; min-height: 100vh; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+a:hover { opacity: 0.8; }
+
+.container { max-width: 760px; margin: 0 auto; padding: 60px 32px 80px; }
+
+.blog-header { margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+.blog-back { font-size: 0.85em; color: var(--text-dim); margin-bottom: 24px; display: inline-block; }
+.blog-back:hover { color: var(--accent); }
+.blog-kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.72em; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.blog-title { font-size: 2.3em; font-weight: 700; line-height: 1.25; margin-bottom: 14px; letter-spacing: -0.02em; }
+.blog-subtitle { font-size: 1.08em; color: var(--text-dim); margin-bottom: 18px; line-height: 1.6; }
+.blog-meta { font-size: 0.85em; color: var(--text-dim); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.blog-meta span + span::before { content: '\00B7'; margin-right: 10px; color: #6b7280; }
+
+.lang-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-left: auto; flex-shrink: 0; }
+.lang-btn {
+  padding: 5px 14px; font-size: 0.82em; cursor: pointer; transition: all 0.2s;
+  background: transparent; color: var(--text-dim); border: none; font-family: inherit;
+}
+.lang-btn.active { background: var(--accent); color: #000; font-weight: 600; }
+.lang-btn:hover:not(.active) { color: var(--text); }
+
+.blog-content { font-size: 1.02em; }
+.blog-content h2 {
+  font-size: 1.32em; font-weight: 700; margin: 52px 0 18px; line-height: 1.4;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.blog-content h2 .sec-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7em; font-weight: 700;
+  color: var(--accent); letter-spacing: 0.08em; display: block; margin-bottom: 4px;
+}
+.blog-content h3 { font-size: 1.02em; font-weight: 700; margin: 28px 0 12px; color: var(--accent); }
+.blog-content p { margin-bottom: 16px; }
+.blog-content ul, .blog-content ol { margin-bottom: 16px; padding-left: 24px; }
+.blog-content .stack, .blog-content .mech, .blog-content .refs { padding-left: 0; }
+.blog-content li { margin-bottom: 8px; }
+.blog-content strong { color: var(--text); }
+.blog-content em { color: var(--text); }
+.blog-content code {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.88em;
+  background: var(--surface-2); padding: 2px 6px; border-radius: 4px;
+}
+
+.disclaimer { font-size: 0.82rem; color: #8b949e; padding: 0.6rem 1rem; border-left: 3px solid #2a2a32; margin: 1rem 0 1.6rem; }
+
+/* Epigraph */
+.epigraph {
+  margin: 8px 0 36px; padding: 26px 30px; text-align: center;
+  background: linear-gradient(135deg, rgba(79,195,247,0.07), rgba(255,213,79,0.04));
+  border: 1px solid var(--border); border-radius: 12px; position: relative;
+}
+.epigraph::before {
+  content: '\201C'; position: absolute; top: -6px; left: 18px; font-size: 3.6em; line-height: 1;
+  color: var(--accent); opacity: 0.35; font-family: Georgia, serif;
+}
+.epigraph p { font-size: 1.08em; line-height: 1.75; margin: 0; color: var(--text); }
+.epigraph p + p { margin-top: 12px; color: var(--text-dim); font-size: 0.98em; }
+.epigraph.closing { margin: 40px 0 8px; }
+.epigraph.closing p { font-weight: 500; }
+.epigraph.closing p + p { font-weight: 400; }
+
+/* Judgment grid */
+.judgment-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0 8px; }
+.judgment-card {
+  padding: 18px 20px 16px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; position: relative; overflow: hidden; transition: border-color 0.2s;
+}
+.judgment-card:hover { border-color: var(--accent); }
+.judgment-card .jc-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 2.1em; font-weight: 700; line-height: 1;
+  color: var(--accent); opacity: 0.22; position: absolute; right: 14px; top: 10px;
+}
+.judgment-card .jc-title { font-weight: 700; margin-bottom: 6px; color: var(--text); font-size: 0.98em; padding-right: 36px; }
+.judgment-card .jc-body { font-size: 0.86em; color: var(--text-dim); line-height: 1.65; }
+
+/* Formula callout */
+.formula {
+  margin: 24px 0; padding: 18px 22px; text-align: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.92em; line-height: 1.9; color: var(--text);
+}
+.formula .op { color: var(--accent); }
+.formula .neg { color: var(--accent-warm); }
+.formula .hl { color: var(--accent-gold); font-weight: 700; }
+.formula .dim { color: var(--text-dim); }
+.formula.split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; overflow: hidden; }
+.formula.split > div { padding: 16px 18px; }
+.formula.split > div + div { border-left: 1px solid var(--border); }
+.formula.split .who { display: block; font-size: 0.72em; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; }
+.formula .arrow-chain { font-size: 1.05em; font-weight: 700; letter-spacing: 0.02em; }
+
+/* Verification stack */
+.stack { list-style: none; padding: 0; margin: 20px 0 8px; counter-reset: st; position: relative; }
+.stack li {
+  counter-increment: st; position: relative; padding: 12px 16px 12px 58px; margin: 0 0 8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 0.95em;
+}
+.stack li::before {
+  content: counter(st, decimal-leading-zero); position: absolute; left: 16px; top: 12px;
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--accent); font-size: 0.9em;
+}
+.stack li.human { border-color: rgba(255,213,79,0.4); background: linear-gradient(135deg, rgba(255,213,79,0.05), var(--surface)); }
+.stack li.human::before { color: var(--accent-gold); }
+.stack li .st-tag { float: right; font-family: 'JetBrains Mono', monospace; font-size: 0.72em; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-left: 12px; }
+
+/* Comparison table */
+.comparison-table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 0.88em; }
+.comparison-table th {
+  background: var(--surface-2); padding: 10px 12px; text-align: left;
+  border-bottom: 2px solid var(--accent); font-weight: 600; font-size: 0.82em;
+  text-transform: uppercase; letter-spacing: 0.03em;
+}
+.comparison-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.comparison-table td:first-child { color: var(--text-dim); font-weight: 600; white-space: nowrap; }
+.comparison-table tr:hover td { background: var(--surface); }
+
+/* Tax grid */
+.tax-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0 8px; }
+.tax-card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; border-top: 3px solid var(--accent-warm); }
+.tax-card .tc-title { font-weight: 700; font-size: 0.95em; margin-bottom: 4px; }
+.tax-card .tc-body { font-size: 0.85em; color: var(--text-dim); line-height: 1.6; }
+
+/* Definition list (compression output) */
+.deflist { margin: 18px 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.deflist .dl-row { display: grid; grid-template-columns: 120px 1fr; }
+.deflist .dl-row + .dl-row { border-top: 1px solid var(--border); }
+.deflist .dl-k { padding: 12px 16px; background: var(--surface-2); font-weight: 700; color: var(--accent); font-size: 0.92em; }
+.deflist .dl-v { padding: 12px 16px; font-size: 0.92em; color: var(--text); background: var(--surface); }
+
+/* Mechanism list */
+.mech { list-style: none; padding: 0; margin: 20px 0; counter-reset: mc; }
+.mech li { counter-increment: mc; padding: 14px 0 14px 44px; position: relative; border-bottom: 1px solid var(--border); margin: 0; }
+.mech li:last-child { border-bottom: none; }
+.mech li::before {
+  content: counter(mc); position: absolute; left: 0; top: 14px; width: 28px; height: 28px;
+  border-radius: 50%; background: var(--glow); border: 1px solid var(--accent); color: var(--accent);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.8em; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.mech .m-title { font-weight: 700; display: block; margin-bottom: 3px; }
+.mech .m-body { font-size: 0.9em; color: var(--text-dim); line-height: 1.65; }
+
+.note-box {
+  margin: 24px 0; padding: 16px 20px; background: var(--surface);
+  border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0;
+}
+.note-box.warn { border-left-color: var(--accent-warm); }
+.note-box .nb-title { font-weight: 700; margin-bottom: 6px; color: var(--text); }
+.note-box .nb-body { font-size: 0.9em; color: var(--text-dim); line-height: 1.65; }
+
+.cta-box {
+  margin: 36px 0 8px; padding: 20px 24px; background: linear-gradient(135deg, rgba(79,195,247,0.05), var(--surface));
+  border: 1px solid var(--accent); border-radius: 10px; text-align: center;
+}
+.cta-box p { margin: 0; }
+.cta-box a.btn {
+  display: inline-block; margin-top: 12px; padding: 10px 24px;
+  background: var(--accent); color: #000; border-radius: 6px;
+  font-weight: 600; font-size: 0.92em;
+}
+.cta-box .cta-sub { display: block; margin-top: 10px; font-size: 0.8em; color: var(--text-dim); }
+
+.refs { font-size: 0.85em; color: var(--text-dim); padding-left: 0; list-style: none; }
+.refs li { margin-bottom: 10px; padding-left: 30px; position: relative; word-break: break-word; }
+.refs li .rn { position: absolute; left: 0; font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+.refs-note { font-size: 0.82em; color: var(--text-dim); margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+
+.lang-en, .lang-zh { display: none; }
+.lang-en.active, .lang-zh.active { display: block; }
+
+footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-dim); font-size: 0.82em; }
+
+@media (max-width: 640px) {
+  .container { padding: 40px 20px 60px; }
+  .blog-title { font-size: 1.65em; }
+  .judgment-grid, .tax-grid { grid-template-columns: 1fr; }
+  .formula.split { grid-template-columns: 1fr; }
+  .formula.split > div + div { border-left: none; border-top: 1px solid var(--border); }
+  .deflist .dl-row { grid-template-columns: 90px 1fr; }
+  .comparison-table { font-size: 0.8em; }
+  .comparison-table td:first-child { white-space: normal; }
+}
+
+/* ====== report components ====== */
+.blog-content h4 { font-size:0.98em; font-weight:700; margin:22px 0 10px; color:var(--text); }
+.blog-content p { text-align:justify; }
+.rtable { width:100%; border-collapse:collapse; margin:20px 0; font-size:0.84em; }
+.rtable caption { text-align:left; font-size:0.78em; color:var(--text-dim); padding-bottom:8px; letter-spacing:0.02em; }
+.rtable th { background:var(--surface-2); padding:9px 10px; border-bottom:2px solid var(--accent); font-weight:600; font-size:0.92em; }
+.rtable td { padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+.rtable tr:hover td { background:var(--surface); }
+.rtable td.n, .rtable th.n { text-align:right; font-variant-numeric:tabular-nums; }
+.rtable td.c, .rtable th.c { text-align:center; }
+.hi { color:var(--accent); font-weight:700; }
+.warn { color:var(--accent-warm); font-weight:700; }
+.ok { color:var(--accent-green); font-weight:700; }
+.callout { margin:22px 0; padding:16px 20px; background:var(--surface); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; }
+.callout.warn { border-left-color:var(--accent-warm); }
+.callout.ok { border-left-color:var(--accent-green); }
+.callout.amber { border-left-color:var(--accent-gold); }
+.callout .tag { display:block; font-family:'JetBrains Mono',monospace; font-size:0.7em; letter-spacing:0.14em; color:var(--text-dim); margin-bottom:6px; }
+.callout p { margin:0; font-size:0.92em; color:var(--text-dim); }
+.callout p + p { margin-top:8px; }
+.verdict { margin:28px 0; padding:22px 24px; background:linear-gradient(135deg, rgba(79,195,247,0.08), var(--surface)); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:10px; font-size:0.95em; line-height:1.8; }
+.verdict .tag { display:block; font-family:'JetBrains Mono',monospace; font-size:0.68em; letter-spacing:0.2em; color:var(--accent); margin-bottom:8px; }
+.verdict b { color:var(--text); }
+.kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0; }
+.kpi > div { background:var(--surface); border:1px solid var(--border); border-top:2px solid var(--accent); border-radius:8px; padding:14px; }
+.kpi .v { font-family:'JetBrains Mono',monospace; font-size:1.45em; font-weight:700; color:var(--accent); line-height:1.2; }
+.kpi .l { font-size:0.78em; color:var(--text-dim); margin-top:6px; line-height:1.55; }
+.kpi .u { font-size:0.7em; color:var(--text); }
+.src { font-size:0.78em; color:var(--text-dim); margin:-6px 0 20px; line-height:1.6; }
+.note { font-size:0.78em; color:var(--text-dim); border-top:1px dashed var(--border); padding-top:10px; margin-top:14px; line-height:1.6; }
+.lead { font-size:1.02em; color:var(--text-dim); }
+.divider { text-align:center; color:#4b5563; letter-spacing:0.6em; margin:34px 0; }
+.dl-row-top { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+.dl-btn { display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border:1px solid var(--accent); border-radius:8px; font-size:0.84em; color:var(--accent); }
+.dl-btn:hover { background:var(--glow); }
+@media (max-width:640px) {
+  .kpi { grid-template-columns:repeat(2,1fr); }
+  .rtable { font-size:0.72em; }
+  .rtable td, .rtable th { padding:7px 6px; }
+  .rtable td.n, .rtable th.n { white-space:nowrap; }
+  .blog-content p { text-align:left; }
+}
+</style>
+<style>
+.blog-content table { font-size: 0.72em; }
+.blog-content table th, .blog-content table td { white-space: nowrap; padding: 7px 12px; }
+.blog-content table td:first-child { white-space: nowrap; }
+.blog-content table caption { white-space: normal; text-align: left; justify-content: flex-start; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="blog-header">
+  <a href="index.html" class="blog-back">&larr; 返回首页 / Back to Homepage</a>
+  <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:12px;">
+    <div style="flex:1; min-width:260px;">
+      <div class="blog-kicker lang-en active">Hardware Ledger &middot; AI Compute 2026</div>
+      <div class="blog-kicker lang-zh">硬件账本 &middot; AI 算力 2026</div>
+      <h1 class="blog-title lang-en active">The 2026 Compute Ledger: NVIDIA Rubin vs. Huawei Ascend</h1>
+      <h1 class="blog-title lang-zh">2026 算力对照：英伟达 Rubin 与华为昇腾</h1>
+      <p class="blog-subtitle lang-en active">Single chip, one rack, one supernode, and the copper-to-light boundary</p>
+      <p class="blog-subtitle lang-zh">单卡、整机架、超节点，以及铜与光的分界线</p>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en" onclick="switchLang('en')">EN</button>
+      <button class="lang-btn" data-lang="zh" onclick="switchLang('zh')">ZH</button>
+    </div>
+  </div>
+  <div class="blog-meta lang-en active">
+    <span>Deli Chen</span>
+    <span>December 18, 2026</span>
+    <span>~10 min read</span>
+  </div>
+  <div class="blog-meta lang-zh">
+    <span>陈德里</span>
+    <span>2026 年 12 月 18 日</span>
+    <span>约 10 分钟</span>
+  </div>
+  <p class="disclaimer lang-en active">
+    A data ledger, not an essay. Every figure comes from a vendor page, a datasheet, or a named analyst report; the few third-party estimates are labelled. The main thing to watch is the sparsity/dense convention &mdash; it changes some comparisons by 2&times;.
+  </p>
+  <p class="disclaimer lang-zh">
+    这是一份数据账本，不是评论。所有数字来自厂商页面、规格书或具名分析报告，少数第三方估算会单独标注。最需要注意的一点是稀疏/稠密口径：它会让某些对比相差 2 倍。
+  </p>
+</div>
+<div class="blog-content lang-en active">
+<p>Over the past two weeks I have been collecting specifications for the 2026 accelerator generation: NVIDIA's Rubin, Huawei's Ascend 950/960, the rack-scale systems built around them, and the optical links that connect the racks. This post puts all of it in one place, with the conventions made explicit.</p>
+
+<p>The short version: <strong>NVIDIA's lead is now concentrated in compute density, not memory.</strong> Huawei closed the memory-capacity and memory-bandwidth gap with 950/960; its scale-up domains are far larger; but per-chip floating-point throughput is still roughly one generation behind, and the FP4 numbers make that gap look bigger than it is.</p>
+
+<h2>1. Single accelerator</h2>
+<div style="overflow-x:auto"><table>
+<caption>Table 1 &mdash; Single accelerator. NVIDIA FP4/FP8 quoted as sparse | dense; Huawei numbers are as published (no sparsity label). All FP values in PFLOPS; for NVIDIA, sparse is about 2&times; dense.</caption>
+<thead><tr><th>Chip</th><th>Memory</th><th>Bandwidth</th><th>FP8 (dense)</th><th>FP4 (dense)</th><th>Year</th></tr></thead>
+<tbody><tr><td>H200</td><td>141 GB HBM3e</td><td>4.8 TB/s</td><td>1.98</td><td>&mdash;</td><td>2024</td></tr><tr><td>B200</td><td>192 GB HBM3e</td><td>8 TB/s</td><td>4.5</td><td>9</td><td>2025</td></tr><tr><td>B300</td><td>288 GB HBM3e</td><td>8 TB/s</td><td>4.5</td><td>13.5</td><td>2025</td></tr><tr><td>Rubin</td><td>288 GB HBM4</td><td>19.2 TB/s</td><td>17.5</td><td>35</td><td>2026</td></tr><tr><td>Ascend 910C</td><td>128 GB HBM2e</td><td>3.2 TB/s</td><td>&mdash; (FP16 &asymp;780)</td><td>&mdash;</td><td>2025</td></tr><tr><td>Ascend 950PR</td><td>128 GB (HiBL 1.0)</td><td>1.6 TB/s</td><td>1</td><td>2</td><td>2026 H1</td></tr><tr><td>Ascend 950DT</td><td>144 GB (HiZQ 2.0)</td><td>4 TB/s</td><td>1</td><td>2</td><td>2026 H2</td></tr><tr><td>Ascend 960DT</td><td>288 GB</td><td>9.6 TB/s</td><td>2</td><td>4</td><td>2027 Q1</td></tr></tbody></table></div>
+<p>Three things stand out. First, HBM bandwidth jumped 2.4&times; from B200 to Rubin (8 to 19.2 TB/s) while capacity stayed at 288 GB &mdash; this generation is about feeding the chip, not storing more. Second, FP8 rose 3.9&times; (4.5 to 17.5 PFLOPS dense), which is a larger relative jump than the headline FP4 number suggests. Third, Ascend 910C had neither FP4 nor a published FP8 figure; FP4 arrives only with 950.</p>
+<p>On-chip links moved less: NVIDIA went from NVLink 4 at 900 GB/s (H200) to NVLink 5 at 1.8 TB/s (B200/B300) to NVLink 6 at 3 TB/s (Rubin); Huawei went from HCCS 200 Gbps on 910C to 2 TB/s on the 950 series.</p>
+
+<h2>2. One rack: GB200 &rarr; GB300 &rarr; Vera Rubin NVL72</h2>
+<div style="overflow-x:auto"><table>
+<caption>Table 2 &mdash; One rack (NVL72) and the next step up. NVFP4 in PFLOPS (sparse / dense). Power and per-rack figures are vendor/analyst numbers, not measured.</caption>
+<thead><tr><th>Rack</th><th>GPU</th><th>Memory</th><th>BW</th><th>NVFP4</th><th>NVLink</th><th>Year</th></tr></thead>
+<tbody><tr><td>GB200 NVL72</td><td>72 Blackwell</td><td>13.4 TB HBM3E</td><td>576 TB/s</td><td>1,440 sparse / 720 dense</td><td>130 TB/s &middot; NVLink 5</td><td>2024-25</td></tr><tr><td>GB300 NVL72</td><td>72 Blackwell Ultra</td><td>20 TB HBM3E</td><td>576 TB/s</td><td>1,440 / 1,080</td><td>130 TB/s &middot; NVLink 5</td><td>2025</td></tr><tr><td>Vera Rubin NVL72</td><td>72 Rubin</td><td>20.7 TB HBM4</td><td>1,400 TB/s</td><td>3,600 sparse</td><td>216 TB/s &middot; NVLink 6</td><td>2026</td></tr><tr><td>Rubin Ultra NVL576</td><td>576 Rubin Ultra (8 racks)</td><td>4.6 PB HBM4e</td><td>&mdash;</td><td>14&times; GB300 NVL72 (claim)</td><td>1.5 PB/s &middot; NVLink 7</td><td>2027 H2*</td></tr></tbody></table></div>
+<p>A "rack" here means 72 GPUs plus 36 Arm CPUs. Three numbers changed across the generations: GPU memory 13.4 &rarr; 20 &rarr; 20.7 TB, GPU memory bandwidth 576 &rarr; 576 &rarr; 1,400 TB/s, and NVLink bandwidth 130 &rarr; 130 &rarr; 216 TB/s. The jump from GB300 to Rubin is mostly bandwidth and CPU (Grace to Vera, 88 cores each, 3,168 total), not capacity.</p>
+
+<p>Note the naming: NVL144 counts GPU dies (two per Rubin package), NVL72 counts packages. They describe the same machine.</p>
+
+<h2>3. Supernodes: Huawei's much larger scale-up domain</h2>
+<div style="overflow-x:auto"><table>
+<caption>Table 3 &mdash; Supernodes. Huawei's scale-up domain is 5&ndash;100&times; larger than NVIDIA's; per-card bandwidth is 2&ndash;6&times; smaller.</caption>
+<thead><tr><th>Supernode</th><th>Cards</th><th>Scale-up fabric</th><th>Per-card BW</th><th>Aggregate BW</th><th>FP8</th><th>Memory</th></tr></thead>
+<tbody><tr><td>Ascend 384</td><td>384 &times; 910C</td><td>MatrixLink / UB, all-peer, optical modules</td><td>392 GB/s uni</td><td>269 TB/s</td><td>300 (FP16)</td><td>&asymp;49 TB</td></tr><tr><td>Atlas 950 SuperPoD</td><td>8,192 &times; 950DT</td><td>UnifiedBus, all-optical</td><td>2 TB/s</td><td>publish pending</td><td>&asymp;8.2 EFLOPS</td><td>&asymp;1.18 PB</td></tr><tr><td>Atlas 960 SuperPoD</td><td>4,096 &times; 960DT</td><td>UnifiedBus + NPO</td><td>2 TB/s</td><td>publish pending</td><td>8 EFLOPS</td><td>&asymp;1.18 PB</td></tr><tr><td>Vera Rubin NVL72</td><td>72 &times; Rubin</td><td>NVLink 6, copper</td><td>3 TB/s</td><td>216 TB/s</td><td>1,260 dense</td><td>20.7 TB</td></tr><tr><td>Rubin Ultra NVL576</td><td>576 &times; Rubin Ultra</td><td>NVLink 7, copper inside, CPO between</td><td>&mdash;</td><td>1.5 PB/s</td><td>&mdash;</td><td>4.6 PB</td></tr></tbody></table></div>
+<p>The structural difference is domain size. NVIDIA keeps the scale-up domain at 72 GPUs and scales out with InfiniBand/Ethernet; Huawei builds one scale-up domain of 384, then 8,192, then a revised 4,096 chips (Atlas 950 is assembled in 64-card cabinets). The trade-off is explicit in the table: Huawei's per-card link is 392 GB/s (910C) to 2 TB/s (950), against 1.8&ndash;3 TB/s for NVIDIA, but the aggregate is larger because there are far more cards.</p>
+
+<p>Two numbers are easy to misread. <strong>Atlas 950 SuperPoD's FP8 is about 8.2 EFLOPS</strong> (8,192 &times; 1 PFLOPS), which is 11.4&times; the 720 PFLOPS NVIDIA quotes for GB200 NVL72 &mdash; but that 720 is a sparse number; on a dense basis it is 25&times;. And <strong>Atlas 960 SuperPoD</strong> uses half as many cards (4,096) at twice the per-card rate, leaving total FP8 roughly unchanged at 8 EFLOPS. That is a scale-down, not a scale-up; the stated reason is near-packaged optics (NPO). Early reports of 15,488 chips for 960 SuperPoD were superseded.</p>
+
+<h2>4. Copper and light</h2>
+
+<p>Up to and including Rubin, the rule is: <strong>copper inside the rack, optics between racks.</strong> A Rubin NVL72 rack carries over 5,000 coaxial copper cables (roughly 3.2 km). The optical part is the scale-out fabric: Spectrum-X Ethernet Photonics and Quantum-X InfiniBand Photonics, co-packaged optics (CPO) on 200G SerDes, up to 409.6 Tb/s per switch. NVIDIA claims 5&times; better power efficiency, 15&times; higher reliability and 10% lower latency than pluggable transceivers; first named adopters are CoreWeave, Lambda, Meta, Microsoft and Oracle Cloud Infrastructure, with Lambda running what NVIDIA calls the first large-scale CPO deployment.</p>
+
+<p>Rubin Ultra's <strong>NVL576</strong> is the first product to move optics into scale-up: eight NVL72 racks joined by CPO between their NVSwitches in a two-tier all-to-all topology. Copper stays inside each rack. The slide numbers are 576 GPUs, NVLink 7 at 1.5 PB/s, ConnectX-9 at 115.2 TB/s, 4.6 PB of HBM4e and about 600 kW per rack, for 2027 H2. SemiAnalysis has reported that the Kyber rack behind it may slip to 2028 and that NVL576 could be delayed or low-volume; NVIDIA has not confirmed that.</p>
+
+<p>Huawei reached the optical side earlier. The 384 supernode already uses custom optical modules (392 GB/s per card, latency under 1 &micro;s, which Huawei compares with about 10 &micro;s for RoCE); Atlas 950 is all-optical UnifiedBus; and Atlas 960 introduces NPO. Huawei has been forced to use optical links at smaller scale because its per-chip bandwidth is lower.</p>
+
+<h2>5. Why the FP4 gap looks larger than the compute gap</h2>
+
+<p>On both sides FP4 runs at twice the FP8 rate. So 960DT's FP4 (4 PFLOPS) versus Rubin's (35 PFLOPS dense) is the same 8.75&times; ratio as their FP8 numbers. The gap is not specific to FP4. Four things produce it: TSMC N3P is about twice as dense as SMIC N+3 (roughly 224 versus 113 MTr/mm&#178;); NVIDIA's FP4 support is a generation older (Blackwell, 2025) while Huawei's starts with 950; Huawei has prioritised HBM and interconnect over raw throughput; and the two vendors report differently around sparsity.</p>
+
+<p>The practical consequence: for decode, token throughput tracks memory bandwidth. With 9.6 TB/s against 19.2 TB/s, the gap is about 2&times;, not 8.75&times;. For training and long prefill, which are compute-bound, the 8.75&times; is real.</p>
+
+<h2>6. Ratios at a glance</h2>
+<div style="overflow-x:auto"><table>
+<caption>Table 4 &mdash; The numbers that matter when you put them side by side.</caption>
+<thead><tr><th>Comparison</th><th>Ratio</th></tr></thead>
+<tbody>
+<tr><td>Rubin vs B200 memory bandwidth</td><td>19.2 / 8 = <strong>2.4&times;</strong></td></tr>
+<tr><td>Rubin vs B200 FP8 (dense)</td><td>17.5 / 4.5 = <strong>3.9&times;</strong></td></tr>
+<tr><td>Rubin vs B200 FP4 (dense)</td><td>35 / 9 = <strong>3.9&times;</strong></td></tr>
+<tr><td>Rubin vs H200 FP8 (dense)</td><td>17.5 / 1.98 = <strong>8.8&times;</strong></td></tr>
+<tr><td>Ascend 960DT vs Rubin FP8 (dense)</td><td>2 / 17.5 = <strong>8.75&times;</strong> behind</td></tr>
+<tr><td>Ascend 960DT vs Rubin FP4 (dense)</td><td>4 / 35 = <strong>8.75&times;</strong> behind</td></tr>
+<tr><td>Ascend 950 SuperPoD vs GB200 NVL72 FP8</td><td>8.2 EFLOPS / 720 = <strong>11.4&times;</strong></td></tr>
+<tr><td>&hellip; on a dense-vs-dense basis</td><td>8,192 / 324 = <strong>25&times;</strong></td></tr>
+<tr><td>Huawei 384 vs NVL72 aggregate scale-up BW</td><td>269 / 130 = <strong>2.1&times;</strong></td></tr>
+<tr><td>Vera Rubin NVL72 vs GB200 NVL72 memory BW</td><td>1,400 / 576 = <strong>2.4&times;</strong></td></tr>
+</tbody></table></div>
+<h2>7. Caveats</h2>
+<ul>
+<li><strong>Sparsity.</strong> NVIDIA publishes FP4 and often FP8 as sparse numbers; Huawei does not label its figures. Always check before comparing.</li>
+<li><strong>Third-party estimates.</strong> 910C's ~780 TFLOPS FP16 and its 128 GB / 3.2 TB/s come from third-party trackers, not a Huawei datasheet.</li>
+<li><strong>Schedules.</strong> 950PR is listed for 2026 H1 and 950DT for 2026 H2; 960DT for Q1 2027 and 960PR for Q3 2027. Vendor roadmaps have moved before.</li>
+<li><strong>NVL576.</strong> 2027 H2 is a target; the Kyber delay report is not confirmed. Treat it as provisional.</li>
+<li><strong>Interconnect definitions.</strong> Per-card NVLink is bidirectional; Huawei's 392 GB/s is quoted one-way. Aggregate bandwidth figures are not always measured under the same bisection or all-to-all conditions.</li>
+</ul>
+
+<div class="divider">&middot; &middot; &middot;</div>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/" target="_blank">NVIDIA Vera Rubin NVL72 &mdash; specifications</a></li>
+<li><a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/" target="_blank">NVIDIA GB200 NVL72 &mdash; specifications</a></li>
+<li><a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/" target="_blank">NVIDIA GB300 NVL72 &mdash; specifications</a></li>
+<li><a href="https://www.nvidia.com/en-us/data-center/hgx/" target="_blank">NVIDIA HGX B200 / B300 &mdash; specifications</a></li>
+<li><a href="https://www.nvidia.com/en-us/data-center/h200/" target="_blank">NVIDIA H200 &mdash; specifications</a></li>
+<li><a href="https://www.nvidia.com/en-us/networking/products/silicon-photonics/" target="_blank">NVIDIA Silicon Photonics / CPO</a></li>
+<li><a href="https://www.silicon.co.uk/cloud/datacenter/huawei-ai-clusters-631619" target="_blank">Huawei Atlas 950 / 960 SuperPoD (Silicon UK)</a></li>
+<li><a href="http://www.c114.net.cn/module/132960.html" target="_blank">NVL576: copper inside, optical between (c114)</a></li>
+<li><a href="https://newsletter.semianalysis.com/p/nvidia-the-inference-kingdom-expands" target="_blank">SemiAnalysis &mdash; GTC 2026, Rubin Ultra / NVL576</a></li>
+<li><a href="https://www.datacenterdynamics.com/en/news/nvidias-rubin-ultra-nvl576-rack-expected-to-be-600kw-coming-second-half-of-2027/" target="_blank">DCD &mdash; Rubin Ultra NVL576, 600 kW</a></li>
+<li><a href="https://www.sdxcentral.com/news/huawei-to-release-3-ascend-ai-chips-by-2028-with-nvidia-beating-supernode/" target="_blank">SDxCentral &mdash; Ascend 950/960 roadmap</a></li>
+</ul>
+</div>
+<div class="blog-content lang-zh">
+<p>这两周我在收集 2026 这一代加速卡的规格：英伟达的 Rubin、华为的昇腾 950/960、围绕它们搭的整机架，以及连机柜之间那一段的光互联。这篇把数字都放在一处，并把口径讲清楚。</p>
+
+<p>先说结论：<strong>英伟达现在的领先集中在“算力密度”，不在“内存”。</strong>华为用 950/960 追平了显存容量与带宽，scale-up 域也做得大得多；但单芯片的浮点吞吐仍大约落后一代，而 FP4 的数字会让这个差距看起来比实际更大。</p>
+
+<h2>1. 单卡</h2>
+<div style="overflow-x:auto"><table>
+<caption>表 1 &mdash; 单卡对照。NVIDIA 的 FP4/FP8 按“稀疏 | 稠密”标注；华为数字按官方口径（未标稀疏）。表中浮点值单位均为 PFLOPS；对 NVIDIA，稀疏约为稠密的 2 倍。</caption>
+<thead><tr><th>芯片</th><th>显存</th><th>带宽</th><th>FP8（稠密）</th><th>FP4（稠密）</th><th>上市</th></tr></thead>
+<tbody><tr><td>H200</td><td>141 GB HBM3e</td><td>4.8 TB/s</td><td>1.98</td><td>&mdash;</td><td>2024</td></tr><tr><td>B200</td><td>192 GB HBM3e</td><td>8 TB/s</td><td>4.5</td><td>9</td><td>2025</td></tr><tr><td>B300</td><td>288 GB HBM3e</td><td>8 TB/s</td><td>4.5</td><td>13.5</td><td>2025</td></tr><tr><td>Rubin</td><td>288 GB HBM4</td><td>19.2 TB/s</td><td>17.5</td><td>35</td><td>2026</td></tr><tr><td>昇腾 910C</td><td>128 GB HBM2e</td><td>3.2 TB/s</td><td>&mdash;（FP16 ≈780）</td><td>&mdash;</td><td>2025</td></tr><tr><td>昇腾 950PR</td><td>128 GB（HiBL 1.0）</td><td>1.6 TB/s</td><td>1</td><td>2</td><td>2026 H1</td></tr><tr><td>昇腾 950DT</td><td>144 GB（HiZQ 2.0）</td><td>4 TB/s</td><td>1</td><td>2</td><td>2026 H2</td></tr><tr><td>昇腾 960DT</td><td>288 GB</td><td>9.6 TB/s</td><td>2</td><td>4</td><td>2027 Q1</td></tr></tbody></table></div>
+<p>三点值得注意。第一，B200 到 Rubin，HBM 带宽涨了 2.4 倍（8 → 19.2 TB/s），容量仍停在 288 GB——这一代是喂得饱芯片，不是装更多。第二，FP8 从 4.5 涨到 17.5 PFLOPS（稠密），3.9 倍，比 FP4 的宣传数字更能说明这一代的算力提升。第三，昇腾 910C 既没有 FP4，也没有公布 FP8 数字；FP4 是 950 才开始的。</p>
+<p>单卡互联变化没那么大：英伟达从 H200 的 NVLink 4（900 GB/s）到 B200/B300 的 NVLink 5（1.8 TB/s），再到 Rubin 的 NVLink 6（3 TB/s）；华为从 910C 的 HCCS 200 Gbps 到 950 系列的 2 TB/s。</p>
+
+<h2>2. 整机架：GB200 → GB300 → Vera Rubin NVL72</h2>
+<div style="overflow-x:auto"><table>
+<caption>表 2 &mdash; 整机架（NVL72）与再上一级。NVFP4 单位为 PFLOPS（稀疏 / 稠密）。功耗与整机数字来自厂商/分析机构，非实测。</caption>
+<thead><tr><th>机架</th><th>GPU</th><th>显存</th><th>带宽</th><th>NVFP4</th><th>NVLink</th><th>年份</th></tr></thead>
+<tbody><tr><td>GB200 NVL72</td><td>72 Blackwell</td><td>13.4 TB HBM3E</td><td>576 TB/s</td><td>1,440 稀疏 / 720 稠密</td><td>130 TB/s &middot; NVLink 5</td><td>2024-25</td></tr><tr><td>GB300 NVL72</td><td>72 Blackwell Ultra</td><td>20 TB HBM3E</td><td>576 TB/s</td><td>1,440 / 1,080</td><td>130 TB/s &middot; NVLink 5</td><td>2025</td></tr><tr><td>Vera Rubin NVL72</td><td>72 Rubin</td><td>20.7 TB HBM4</td><td>1,400 TB/s</td><td>3,600 稀疏</td><td>216 TB/s &middot; NVLink 6</td><td>2026</td></tr><tr><td>Rubin Ultra NVL576</td><td>576 Rubin Ultra（8 机柜）</td><td>4.6 PB HBM4e</td><td>&mdash;</td><td>GB300 NVL72 的 14 倍（口径见文）</td><td>1.5 PB/s &middot; NVLink 7</td><td>2027 H2*</td></tr></tbody></table></div>
+<p>这里的“机架”指 72 颗 GPU 加 36 颗 Arm CPU。三代之间真正变的是三个数：显存 13.4 → 20 → 20.7 TB，显存带宽 576 → 576 → 1,400 TB/s，NVLink 带宽 130 → 130 → 216 TB/s。GB300 到 Rubin 的跃升主要在带宽和 CPU（Grace 换成 Vera，88 核、合计 3,168 核），不在容量。</p>
+
+<p>命名上注意：NVL144 数的是 GPU die（每颗 Rubin 两个 die），NVL72 数的是封装，同一台机器。</p>
+
+<h2>3. 超节点：华为大得多的 scale-up 域</h2>
+<div style="overflow-x:auto"><table>
+<caption>表 3 &mdash; 超节点。华为的 scale-up 域比 NVIDIA 大 5&ndash;100 倍，但单卡带宽小 2&ndash;6 倍。</caption>
+<thead><tr><th>超节点</th><th>卡数</th><th>scale-up 互联</th><th>单卡带宽</th><th>聚合带宽</th><th>FP8</th><th>显存</th></tr></thead>
+<tbody><tr><td>昇腾 384</td><td>384 &times; 910C</td><td>MatrixLink / UB 全对等，光模块</td><td>392 GB/s 单向</td><td>269 TB/s</td><td>300（FP16）</td><td>约 49 TB</td></tr><tr><td>Atlas 950 SuperPoD</td><td>8,192 &times; 950DT</td><td>灵衢 UnifiedBus 全光</td><td>2 TB/s</td><td>未公布</td><td>约 8.2 EFLOPS</td><td>约 1.18 PB</td></tr><tr><td>Atlas 960 SuperPoD</td><td>4,096 &times; 960DT</td><td>灵衢 + NPO</td><td>2 TB/s</td><td>未公布</td><td>8 EFLOPS</td><td>约 1.18 PB</td></tr><tr><td>Vera Rubin NVL72</td><td>72 &times; Rubin</td><td>NVLink 6，铜</td><td>3 TB/s</td><td>216 TB/s</td><td>1,260 稠密</td><td>20.7 TB</td></tr><tr><td>Rubin Ultra NVL576</td><td>576 &times; Rubin Ultra</td><td>NVLink 7，柜内铜、柜间 CPO</td><td>&mdash;</td><td>1.5 PB/s</td><td>&mdash;</td><td>4.6 PB</td></tr></tbody></table></div>
+<p>结构性差异在域的大小。英伟达把 scale-up 域停在 72 颗，跨机柜走 InfiniBand/以太网做 scale-out；华为的域从 384 到 8,192，再回到调整后的 4,096（Atlas 950 以 64 卡/柜为单位）。表里的取舍很清楚：华为单卡链路从 910C 的 392 GB/s 到 950 的 2 TB/s，后面还要追英伟达的 1.8–3 TB/s；但卡数多得多，所以聚合更大。</p>
+
+<p>有两个数字容易被误读。<strong>Atlas 950 SuperPoD 的 FP8 约 8.2 EFLOPS</strong>（8,192 × 1 PFLOPS），是 GB200 NVL72 标称 720 PFLOPS 的约 11.4 倍——但那个 720 是稀疏口径；换成同为稠密，是 25 倍。<strong>Atlas 960 SuperPoD</strong> 用一半的卡（4,096）配合翻倍的单卡算力，总 FP8 基本不变（8 EFLOPS）；这是“缩”，不是“扩”，官方给出的原因是近封装光学（NPO）。早期说 960 SuperPoD 能到 15,488 颗，已被正式发布的口径取代。</p>
+
+<h2>4. 铜与光</h2>
+
+<p>一直到 Rubin，规则都是：<strong>机架内铜，机架间光。</strong>一个 Rubin NVL72 机柜里有五千多根同轴铜缆，总长 3.2 公里左右。光在 scale-out 那一层：Spectrum-X Ethernet Photonics 与 Quantum-X InfiniBand Photonics，共封装光学（CPO）、200G SerDes、单台交换机最高 409.6 Tb/s。英伟达称比可插拔模块能效高 5 倍、可靠性高 15 倍、延迟低 10%；首批客户包括 CoreWeave、Lambda、Meta、Microsoft、Oracle Cloud Infrastructure，其中 Lambda 被英伟达称为首个大规模 CPO 部署。</p>
+
+<p>Rubin Ultra 的 <strong>NVL576</strong> 是第一个把光用进 scale-up 的产品：八个 NVL72 机柜，柜间用 CPO 在 NVSwitch 之间做两层 all-to-all，柜内仍是铜。幻灯片上的数字是：576 颗 GPU、NVLink 7 聚合 1.5 PB/s、ConnectX-9 115.2 TB/s、4.6 PB HBM4e、单机柜约 600 kW，时间点是 2027 下半年。SemiAnalysis 报道称其底座的 Kyber 机柜可能推迟到 2028，NVL576 也可能延期或小批量；英伟达尚未确认。</p>
+
+<p>华为在光这一侧更早。昇腾 384 已用定制光模块（单卡 392 GB/s，延迟低于 1 µs，华为对比 RoCE 约 10 µs）；Atlas 950 是灵衢全光；Atlas 960 引入 NPO。华为被迫更早用光，是因为它的单卡带宽更低。</p>
+
+<h2>5. 为什么 FP4 的差距看起来比算力差距大</h2>
+
+<p>两边都是 FP4 = 2 × FP8。所以 960DT 的 FP4（4 PFLOPS）对 Rubin 的 FP4（35 PFLOPS 稠密），和它们 FP8 的差距是同一个 8.75 倍。这个差距并不是 FP4 特有的。来源有四层：台积电 N3P 的晶体管密度约为中芯 N+3 的两倍（224 对 113 MTr/mm²）；英伟达的 FP4 支持早了一代（Blackwell，2025）而华为从 950 才开始；华为把资源优先给了 HBM 和互联，不在峰值算力上硬拼；以及两家在稀疏上的标注习惯不同。</p>
+
+<p>实际影响是：解码阶段按显存带宽走，9.6 对 19.2 TB/s 是约 2 倍，不是 8.75 倍；训练和长 prefill 属于 compute-bound，8.75 倍是真实的。</p>
+
+<h2>6. 一张表看倍数</h2>
+<div style="overflow-x:auto"><table>
+<caption>表 4 &mdash; 放到一起时真正重要的几个倍数。</caption>
+<thead><tr><th>对比</th><th>倍数</th></tr></thead>
+<tbody>
+<tr><td>Rubin 对 B200 显存带宽</td><td>19.2 / 8 = <strong>2.4 倍</strong></td></tr>
+<tr><td>Rubin 对 B200 FP8（稠密）</td><td>17.5 / 4.5 = <strong>3.9 倍</strong></td></tr>
+<tr><td>Rubin 对 B200 FP4（稠密）</td><td>35 / 9 = <strong>3.9 倍</strong></td></tr>
+<tr><td>Rubin 对 H200 FP8（稠密）</td><td>17.5 / 1.98 = <strong>8.8 倍</strong></td></tr>
+<tr><td>昇腾 960DT 对 Rubin FP8（稠密）</td><td>2 / 17.5 = 落后 <strong>8.75 倍</strong></td></tr>
+<tr><td>昇腾 960DT 对 Rubin FP4（稠密）</td><td>4 / 35 = 落后 <strong>8.75 倍</strong></td></tr>
+<tr><td>昇腾 950 SuperPoD 对 GB200 NVL72 FP8</td><td>8.2 EFLOPS / 720 = <strong>11.4 倍</strong></td></tr>
+<tr><td>&hellip; 换成同为稠密口径</td><td>8,192 / 324 = <strong>25 倍</strong></td></tr>
+<tr><td>华为 384 对 NVL72 的 scale-up 聚合带宽</td><td>269 / 130 = <strong>2.1 倍</strong></td></tr>
+<tr><td>Vera Rubin NVL72 对 GB200 NVL72 显存带宽</td><td>1,400 / 576 = <strong>2.4 倍</strong></td></tr>
+</tbody></table></div>
+<h2>7. 口径与不确定性</h2>
+<ul>
+<li><strong>稀疏。</strong>英伟达的 FP4（以及常被引用的 FP8）是稀疏口径；华为不标。对比前务必先对齐。</li>
+<li><strong>第三方估算。</strong>910C 的约 780 TFLOPS FP16 以及 128 GB / 3.2 TB/s 来自第三方汇总，不是华为规格书。</li>
+<li><strong>时间点。</strong>950PR 标 2026 H1、950DT 2026 H2；960DT 2027 Q1、960PR 2027 Q3。路线图以前也改过。</li>
+<li><strong>NVL576。</strong>2027 H2 是目标；Kyber 推迟的报道未获确认，先当作暂定。</li>
+<li><strong>互联口径。</strong>单卡 NVLink 是双向；华为的 392 GB/s 是单向。聚合带宽的测量条件（二分、all-to-all）未必一致。</li>
+</ul>
+
+<div class="divider">&middot; &middot; &middot;</div>
+
+<h2>数据来源</h2>
+<ul>
+<li><a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/" target="_blank">NVIDIA Vera Rubin NVL72 &mdash; 规格页</a></li>
+<li><a href="https://www.nvidia.com/en-us/data-center/gb200-nvl72/" target="_blank">NVIDIA GB200 NVL72 &mdash; 规格页</a></li>
+<li><a href="https://www.nvidia.com/en-us/data-center/gb300-nvl72/" target="_blank">NVIDIA GB300 NVL72 &mdash; 规格页</a></li>
+<li><a href="https://www.nvidia.com/en-us/data-center/hgx/" target="_blank">NVIDIA HGX B200 / B300 &mdash; 规格页</a></li>
+<li><a href="https://www.nvidia.com/en-us/data-center/h200/" target="_blank">NVIDIA H200 &mdash; 规格页</a></li>
+<li><a href="https://www.nvidia.com/en-us/networking/products/silicon-photonics/" target="_blank">NVIDIA Silicon Photonics / CPO</a></li>
+<li><a href="https://www.silicon.co.uk/cloud/datacenter/huawei-ai-clusters-631619" target="_blank">华为 Atlas 950 / 960 SuperPoD（Silicon UK）</a></li>
+<li><a href="http://www.c114.net.cn/module/132960.html" target="_blank">NVL576：柜内铜、柜间光（c114）</a></li>
+<li><a href="https://newsletter.semianalysis.com/p/nvidia-the-inference-kingdom-expands" target="_blank">SemiAnalysis &mdash; GTC 2026，Rubin Ultra / NVL576</a></li>
+<li><a href="https://www.datacenterdynamics.com/en/news/nvidias-rubin-ultra-nvl576-rack-expected-to-be-600kw-coming-second-half-of-2027/" target="_blank">DCD &mdash; Rubin Ultra NVL576，600 kW</a></li>
+<li><a href="https://www.sdxcentral.com/news/huawei-to-release-3-ascend-ai-chips-by-2028-with-nvidia-beating-supernode/" target="_blank">SDxCentral &mdash; 昇腾 950/960 路线图</a></li>
+</ul>
+</div>
+<footer>
+  <div class="container" style="padding-top:0; padding-bottom:0;">
+    <p>&copy; 2026 Deli Chen &middot; <a href="index.html">Homepage</a></p>
+  </div>
+</footer>
+
+<script>
+function switchLang(lang) {
+  document.querySelectorAll('.lang-en, .lang-zh').forEach(function (el) { el.classList.remove('active'); });
+  document.querySelectorAll('.lang-' + lang).forEach(function (el) { el.classList.add('active'); });
+  document.querySelectorAll('.lang-btn').forEach(function (btn) { btn.classList.toggle('active', btn.getAttribute('data-lang') === lang); });
+  document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+  if (history.replaceState) { history.replaceState(null, '', '#' + lang); }
+}
+(function () {
+  var h = (location.hash || '').replace('#', '');
+  var lang = (h === 'zh' || h === 'en') ? h
+    : ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  switchLang(lang);
+})();
+</script>
+
+</body>
+</html>
